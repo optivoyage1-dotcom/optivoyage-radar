@@ -1,5 +1,5 @@
 """OptiVoyage public promotion collector, no paid API, no login.
-Fail closed: missing/ambiguous dates, access errors and unverified prizes are omitted.
+Fail closed for new or invalid offers. A recent, proven contest can survive a temporary access failure for at most 24 h, with its original verification date.
 """
 import datetime as dt
 import html
@@ -28,6 +28,7 @@ MAX_BYTES=2_000_000
 MAX_PAGES=100
 MAX_RUNTIME=480
 MAX_DETAILS=18
+CONTEST_GRACE=dt.timedelta(hours=24)
 MONTHS={m:i for i,names in enumerate(["janvier janv january jan","fevrier fevr february feb","mars march mar","avril avr april apr","mai may","juin june jun","juillet juil july jul","aout august aug","septembre sept september sep","octobre oct october","novembre nov november","decembre dec december dec"],1) for m in names.split()}
 M="(?:"+"|".join(sorted(MONTHS,key=len,reverse=True))+")"
 DATE=r"(?:\d{1,2}\s*(?:er|st|nd|rd|th)?\s+"+M+r"\.?\s+20\d{2}|"+M+r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,)?\s+20\d{2})"
@@ -301,10 +302,60 @@ def official_leads(page, base, sources):
             new.update(url=urllib.parse.urlunparse(parsed._replace(query="",fragment="")),discover=False)
             result.append(new);break
     return result
+def contest_key(row):
+    return (row.get("source",row.get("name")),row.get("url","").rstrip("/"))
+
+def temporary_error(error):
+    if isinstance(error,urllib.error.HTTPError):
+        return error.code in (401,403,408,425,429) or 500<=error.code<600
+    if isinstance(error,(urllib.error.URLError,TimeoutError,ConnectionError,subprocess.SubprocessError)):
+        return True
+    return str(error) in ("robots.txt interdit ou inaccessible","règlement hors périmètre ou robots interdit","contenu non HTML","format du règlement non reconnu","règlement trop volumineux")
+
+def verified_time(row):
+    if row.get("lastVerifiedAt"):
+        try:return dt.datetime.fromisoformat(row["lastVerifiedAt"])
+        except (ValueError,TypeError):return None
+    try:return dt.datetime.strptime(row["verified"],"%Y-%m-%d %H:%M HE").replace(tzinfo=TZ)
+    except (ValueError,TypeError,KeyError):return None
+
+def retained_contests(previous, fresh, outcomes, allowed, now):
+    """Retain only recent, eligible, previously published contests after an inconclusive access attempt.
+    An explicit negative result, removed authorization, elapsed cutoff or changed campaign wins.
+    Never refresh lastVerifiedAt or extend the deadline on a failed check.
+    """
+    keep=[];current={contest_key(x) for x in fresh}
+    for old in previous:
+        key=contest_key(old)
+        if old.get("kind")!="contest" or key in current or key not in allowed or outcomes.get(key) not in ("temporary",None):continue
+        if any(x.get("source")==old.get("source") and norm(x.get("title",""))==norm(old.get("title","")) for x in fresh):continue
+        try:
+            ts=verified_time(old);end=dt.datetime.fromisoformat(old["endAt"]);start=dt.datetime.fromisoformat(old["startAt"]);draw=dt.date.fromisoformat(old["drawAt"])
+            if not ts or not dt.timedelta(0)<=now-ts<CONTEST_GRACE or not start<=now<end or draw<end.date():continue
+            if not valid_url(old["url"]) or not valid_url(old["rules"]):continue
+        except (ValueError,TypeError,KeyError):continue
+        keep.append(dict(old,lastVerifiedAt=ts.isoformat(),verificationState="recheck_pending",retainUntil=min(end,ts+CONTEST_GRACE).isoformat(),desc="Vérifié précédemment; contrôle récent impossible. Vérifiez les conditions chez l’organisateur avant de participer."))
+        current.add(key)
+    return keep
+
 def run():
     started=time.monotonic()
     now=dt.datetime.now(TZ);queue=json.loads((ROOT/"sources.json").read_text(encoding="utf-8")); seen=set(); records=[];report=[];discovery=[];rule_cache={}
-    sources=list(queue); detail_pool={}; detail_count=0
+    sources=list(queue);detail_pool={};detail_count=0;outcomes={}
+    try:previous=json.loads((ROOT/"feed.json").read_text(encoding="utf-8")).get("offers",[])
+    except (OSError,ValueError,TypeError):previous=[]
+    # Previously confirmed exact campaign URLs are revisited before rotating discovery leads.
+    allowed={contest_key(x) for x in sources if x["kind"]=="contest"}
+    for old in previous:
+        if old.get("kind")!="contest" or contest_key(old) in allowed:continue
+        if not valid_url(old.get("url","")):continue
+        host=urllib.parse.urlparse(old["url"]).hostname
+        src=next((x for x in sources if x["kind"]=="contest" and x["name"]==old.get("source") and host in x["hosts"] and not x.get("review") and not x.get("exact_url")),None)
+        if src and len(queue)<MAX_PAGES-20:
+            candidate={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url")}
+            candidate.update(url=old["url"],discover=False);queue.append(candidate);allowed.add(contest_key(candidate))
+    # Protect the known contest checks from a long unresponsive directory.
+    queue.sort(key=lambda x:0 if x["kind"]=="contest" and contest_key(x) in {contest_key(o) for o in previous} else 1)
     while (queue or detail_pool) and len(seen)<MAX_PAGES and time.monotonic()-started<MAX_RUNTIME:
         if not queue:
             if detail_count>=MAX_DETAILS:break
@@ -314,7 +365,7 @@ def run():
             queue.append(detail_pool.pop(key));detail_count+=1
         src=queue.pop(0); url=src["url"]
         if url in seen:continue
-        seen.add(url)
+        seen.add(url);key=contest_key(src);outcomes[key]="invalid";unavailable=False
         try:
             if not permitted(url):raise ValueError("robots.txt interdit ou inaccessible")
             text,final=get_page(url,set(src["hosts"]));page=Page();page.feed(text)
@@ -356,6 +407,7 @@ def run():
                     draw_page=rules
                 except Exception as e:
                     row=None
+                    unavailable=temporary_error(e) and not (INVALID.search(norm(" ".join(page.text))) or QC_EXCLUDED.search(norm(" ".join(page.text))))
                     report.append({"source":src["name"],"status":"règlement non vérifié","reason":str(e)[:140]})
             if row and row["kind"]=="contest":
                 draw=row.get("drawAt") or draw_date(draw_page,row["endAt"])
@@ -371,6 +423,7 @@ def run():
                             draw_page=rules
                             if draw:row["rules"]=rule_final
                         except Exception as e:
+                            unavailable=temporary_error(e)
                             report.append({"source":src["name"],"status":"tirage non vérifié","reason":str(e)[:140]})
                 if draw and not row.get("drawAt"):
                     row.update(draw=draw,drawAt=draw,drawApprox=bool(re.search(r"tirage au sort le ou vers le",norm(" ".join(draw_page.text)))),participation=participation_policy(draw_page,src["name"]))
@@ -378,7 +431,10 @@ def run():
                 else:
                     row=None
                     report.append({"source":src["name"],"status":"date de tirage non confirmée"})
-            if row:records.append(row)
+            if row:
+                row.update(lastVerifiedAt=now.isoformat(),verificationState="confirmed")
+                records.append(row);outcomes[key]="confirmed"
+            elif unavailable:outcomes[key]="temporary"
             report.append({"source":src["name"],"status":"confirmée" if row else "aucune offre datée clairement reconnue"})
             # Discovery is intentionally bounded and restricted to official provider domains.
             if src.get("discover"):
@@ -392,10 +448,16 @@ def run():
                     if any(c["url"]==candidate for c in queue):continue
                     queue.append(dict({k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url")},url=candidate,discover=False));n+=1
                     if n>=2:break
-        except Exception as e:report.append({"source":src["name"],"status":"non vérifiée", "reason":str(e)[:140]})
+        except Exception as e:
+            outcomes[key]="temporary" if temporary_error(e) else "invalid"
+            report.append({"source":src["name"],"status":"non vérifiée","reason":str(e)[:140]})
         time.sleep(1)
     unique=deduplicate(records)
-    feed={"version":1,"generatedAt":now.isoformat(),"sourcesChecked":len(seen),"offers":unique,"report":report,"discovery":list({d["url"]:d for d in discovery}.values())}
+    retained=retained_contests(previous,unique,outcomes,allowed,dt.datetime.now(TZ))
+    unique.extend(retained)
+    report.extend({"source":r["source"],"status":"dernière validation conservée — nouvelle vérification en attente","reason":"Maximum 24 h; échéance inchangée"} for r in retained)
+    approved_urls=sorted({u for r in unique for u in (r.get("url"),r.get("rules")) if u and valid_url(u)})
+    feed={"version":1,"generatedAt":now.isoformat(),"sourcesChecked":len(seen),"offers":unique,"approvedUrls":approved_urls,"report":report,"discovery":list({d["url"]:d for d in discovery}.values())}
     # Audit only affects the pending counter, never which pages are scanned.
     try:
         audit=json.loads((ROOT/"lead-audit.json").read_text(encoding="utf-8"))
@@ -404,5 +466,5 @@ def run():
             feed["discovery"]=[x for x in feed["discovery"] if x["url"] not in done]
     except (OSError,ValueError,KeyError,TypeError):pass
     path=ROOT/"feed.json";temp=path.with_suffix(".tmp");temp.write_text(json.dumps(feed,ensure_ascii=False,indent=2),encoding="utf-8");temp.replace(path)
-    print(f"{len(feed['offers'])} offres confirmées sur {len(seen)} pages; aucun tarif inventé.")
+    print(f"{len(unique)-len(retained)} offres revérifiées, {len(retained)} concours conservés temporairement, {len(seen)} pages; aucun tarif inventé.")
 if __name__=="__main__":run()
