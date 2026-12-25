@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T10:56:32.107434-05:00",
-  "sourcesChecked": 83,
+  "generatedAt": "2026-12-25T11:01:34.081926-05:00",
+  "sourcesChecked": 87,
   "offers": [
     {
       "kind": "contest",
@@ -167,6 +167,90 @@
       "drawApprox": false,
       "participation": {
         "mode": "conditional"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Auberge Godefroy",
+      "title": "Concours Séjour des Fêtes",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://www.aubergegodefroy.com/fr/concours/",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:01 HE",
+      "startAt": "2026-12-25T11:01:34.081926-05:00",
+      "endAt": "2026-12-31T00:00:00-05:00",
+      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
+      "rules": "https://www.aubergegodefroy.com/fichiersUpload/fichiers/20261102112519-reoeglements-concours-2026-05-sejour-des-fetes.pdf",
+      "entry": "Conditions sur la source",
+      "draw": "2027-01-05",
+      "drawAt": "2027-01-05",
+      "drawApprox": false,
+      "participation": {
+        "mode": "once"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Équipe St-Pierre — immobilier",
+      "title": "Concours : gagnez un voyage au Costa Rica de 5 000 $",
+      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
+      "url": "https://equipestpierre.com/concours-voyage/",
+      "status": "Concours voyage",
+      "img": "resort",
+      "verified": "2026-12-25 11:01 HE",
+      "startAt": "2026-12-25T11:01:34.081926-05:00",
+      "endAt": "2026-12-31T00:00:00-05:00",
+      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
+      "rules": "https://equipestpierre.com/concours-voyage/",
+      "entry": "Conditions sur la source",
+      "draw": "2027-01-15",
+      "drawAt": "2027-01-15",
+      "drawApprox": false,
+      "participation": {
+        "mode": "unknown"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "MIA Bijoux",
+      "title": "Concours : gagnez un voyage en Grèce de 10 000 $",
+      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
+      "url": "https://mia-bijoux.ca/fr/pages/contest",
+      "status": "Concours voyage",
+      "img": "europe",
+      "verified": "2026-12-25 11:01 HE",
+      "startAt": "2026-12-25T11:01:34.081926-05:00",
+      "endAt": "2026-12-31T23:59:00-05:00",
+      "deadline": "2026-12-31 à 23 h 59 HE",
+      "rules": "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
+      "entry": "Sans achat requis",
+      "draw": "2027-01-07",
+      "drawAt": "2027-01-07",
+      "drawApprox": false,
+      "participation": {
+        "mode": "conditional"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Coca-Cola Canada",
+      "title": "Concours : gagnez un voyage au Canada avec Coca-Cola",
+      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
+      "url": "https://www.coca-cola.com/ca/fr/offres/portefeuille/the-des-fetes-2026",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:01 HE",
+      "startAt": "2026-12-25T11:01:34.081926-05:00",
+      "endAt": "2027-01-02T23:59:00-05:00",
+      "deadline": "2027-01-02 à 23 h 59 HE",
+      "rules": "https://www.coca-cola.com/ca/fr/legal/the-des-fetes-2026",
+      "entry": "Sans achat requis",
+      "draw": "2027-01-05",
+      "drawAt": "2027-01-05",
+      "drawApprox": true,
+      "participation": {
+        "mode": "daily"
       }
     }
   ],
@@ -539,6 +623,22 @@
       "source": "Contest Canada — voyages",
       "status": "fiche de découverte consultée",
       "candidates": 0
+    },
+    {
+      "source": "Auberge Godefroy",
+      "status": "confirmée — contrôle ciblé du règlement officiel"
+    },
+    {
+      "source": "Équipe St-Pierre — immobilier",
+      "status": "confirmée — contrôle ciblé du règlement officiel"
+    },
+    {
+      "source": "MIA Bijoux",
+      "status": "confirmée — contrôle ciblé du règlement officiel"
+    },
+    {
+      "source": "Coca-Cola Canada",
+      "status": "confirmée — contrôle ciblé du règlement officiel"
     }
   ],
   "discovery": [
