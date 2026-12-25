@@ -1,0 +1,219 @@
+[
+  {
+    "name": "Pièces d’auto Supra-Z",
+    "kind": "contest",
+    "url": "https://supraz.ca/concours-croisiere/",
+    "hosts": [
+      "supraz.ca",
+      "www.supraz.ca"
+    ],
+    "discover": false,
+    "img": "cruise"
+  },
+  {
+    "name": "Vacances Sunwing",
+    "kind": "promotion",
+    "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
+    "hosts": [
+      "www.sunwing.ca",
+      "sunwing.ca"
+    ],
+    "discover": true,
+    "img": "resort"
+  },
+  {
+    "name": "Vacances Air Canada",
+    "kind": "promotion",
+    "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
+    "hosts": [
+      "vacations.aircanada.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Air Canada",
+    "kind": "promotion",
+    "url": "https://www.aircanada.com/en-ca/",
+    "hosts": [
+      "www.aircanada.com",
+      "aircanada.com"
+    ],
+    "discover": true,
+    "img": "europe"
+  },
+  {
+    "name": "Air Transat",
+    "kind": "promotion",
+    "url": "https://www.airtransat.com/fr-CA/offres-speciales",
+    "hosts": [
+      "www.airtransat.com",
+      "airtransat.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Transat",
+    "kind": "promotion",
+    "url": "https://www.transat.com/fr-CA/offres-speciales",
+    "hosts": [
+      "www.transat.com",
+      "transat.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "WestJet",
+    "kind": "promotion",
+    "url": "https://www.westjet.com/en-ca/deals",
+    "hosts": [
+      "www.westjet.com",
+      "westjet.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Flair Airlines",
+    "kind": "promotion",
+    "url": "https://flights.flyflair.com/fr-ca/offres",
+    "hosts": [
+      "flights.flyflair.com",
+      "flyflair.com",
+      "www.flyflair.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Porter",
+    "kind": "promotion",
+    "url": "https://www.flyporter.com/fr-ca/special-offers/seat-sale",
+    "hosts": [
+      "www.flyporter.com",
+      "flyporter.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Allegiant",
+    "kind": "promotion",
+    "url": "https://www.allegiantair.com/en/flights-from-plattsburgh",
+    "hosts": [
+      "www.allegiantair.com",
+      "allegiantair.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Club Med",
+    "kind": "promotion",
+    "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
+    "hosts": [
+      "www.clubmed.ca",
+      "clubmed.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Club Med Charlevoix",
+    "kind": "promotion",
+    "url": "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA",
+    "hosts": [
+      "www.clubmed.ca",
+      "clubmed.ca"
+    ],
+    "discover": false,
+    "img": "coach"
+  },
+  {
+    "name": "RedTag",
+    "kind": "promotion",
+    "url": "https://www.redtag.ca/boxing-week/",
+    "hosts": [
+      "redtag.ca",
+      "www.redtag.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Voyages Bergeron",
+    "kind": "promotion",
+    "url": "https://www.voyagesbergeron.com/promotions",
+    "hosts": [
+      "www.voyagesbergeron.com",
+      "voyagesbergeron.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Voyages Bergeron",
+    "kind": "contest",
+    "url": "https://www.voyagesbergeron.com/concours",
+    "hosts": [
+      "www.voyagesbergeron.com",
+      "voyagesbergeron.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Les Voyages Simon Pelletier",
+    "kind": "contest",
+    "url": "https://lesvoyagessimonpelletier.com/concours",
+    "hosts": [
+      "lesvoyagessimonpelletier.com",
+      "www.lesvoyagessimonpelletier.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Groupe Voyages Québec",
+    "kind": "contest",
+    "url": "https://gvq.ca/fr/concours/529-gagnez-2-billets-d-avion-air-canada-video-7",
+    "hosts": [
+      "gvq.ca",
+      "www.gvq.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Tourisme Laurentides",
+    "kind": "contest",
+    "url": "https://www.laurentides.com/concours-un-hiver-de-souvenirs/",
+    "hosts": [
+      "www.laurentides.com",
+      "laurentides.com"
+    ],
+    "discover": true,
+    "img": "coach"
+  },
+  {
+    "name": "MIA × La Forfaiterie",
+    "kind": "contest",
+    "url": "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
+    "hosts": [
+      "mia-bijoux.ca",
+      "www.mia-bijoux.ca"
+    ],
+    "discover": false,
+    "img": "europe"
+  },
+  {
+    "name": "Rouge FM",
+    "kind": "contest",
+    "url": "https://www.rougefm.ca/quebec/concours/",
+    "hosts": [
+      "www.rougefm.ca",
+      "rougefm.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Voyages Gendron",
+    "kind": "promotion",
+    "url": "https://www.voyagesgendron.com/tours/autocar/",
+    "hosts": [
+      "www.voyagesgendron.com",
+      "voyagesgendron.com"
+    ],
+    "discover": true,
+    "img": "coach"
+  }
+]
