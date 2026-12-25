@@ -84,4 +84,16 @@ class Test(unittest.TestCase):
  def test_english_directory(self):
   p=Page();p.feed('<a href="/win-a-trip-to-paris/?tracking=1">OK</a><a href="/win-a-tv/">NO</a>')
   self.assertEqual(directory_links(p,{"hosts":["directory.test"]},"https://directory.test/"),["https://directory.test/win-a-trip-to-paris/"])
+ def test_linked_campaign_name_in_image(self):
+  p=Page();p.feed('<h1>Concours des thés de la saison</h1><a href="/rules">Règlement</a>')
+  r=Page();r.feed("<h1>Peace Tea</h1><p>Période du concours : le concours débute le 1er novembre 2026 et se termine le 2 janvier 2027. Comment participer : Prix : voyage.</p>")
+  src=dict(SRC,campaign="Peace Tea",label="Concours : gagnez un voyage")
+  self.assertIsNotNone(rule_record(p,r,src,"https://example.test/a","https://example.test/rules",NOW))
+  self.assertIsNone(rule_record(p,r,src,"https://example.test/a","https://example.test/other",NOW))
+ def test_mia_duration(self):
+  p=Page();p.text=["Grèce"]
+  r=Page();r.text=["Grèce. Durée du concours : Le concours débute le 1er novembre 2026 à 0 h 00 min 01 s (HE) et se termine le 31 décembre 2026 à 23 h 59 min 59 s (HE). Admissibilité. Sans achat : remplir formulaire. Limite d’une (1) participation par personne selon ce mode. Prix : crédit voyage. Tirage du grand prix : la personne gagnante du grand prix sera tirée au sort parmi les finalistes et dévoilée lors d’un événement en direct le 7 janvier 2027."]
+  src=dict(SRC,campaign="Grèce",label="Concours : gagnez un voyage en Grèce")
+  row=rule_record(p,r,src,"https://example.test/a","https://example.test/rules",NOW)
+  self.assertIsNotNone(row);self.assertIn("23:59",row["endAt"]);self.assertEqual(draw_date(r,row["endAt"]),"2027-01-07");self.assertEqual(participation_policy(r)["mode"],"conditional")
 if __name__=='__main__':unittest.main()
