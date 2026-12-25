@@ -244,27 +244,6 @@
     "discover": true
   },
   {
-    "name": "Club Med Charlevoix",
-    "kind": "promotion",
-    "url": "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA",
-    "hosts": [
-      "www.clubmed.ca",
-      "clubmed.ca"
-    ],
-    "discover": false,
-    "img": "coach"
-  },
-  {
-    "name": "RedTag",
-    "kind": "promotion",
-    "url": "https://www.redtag.ca/boxing-week/",
-    "hosts": [
-      "redtag.ca",
-      "www.redtag.ca"
-    ],
-    "discover": true
-  },
-  {
     "name": "Voyages Bergeron",
     "kind": "promotion",
     "url": "https://www.voyagesbergeron.com/promotions",
@@ -727,5 +706,685 @@
       "once": "limit of one \\(1\\) entry per person during the entire contest period",
       "description": "Deux voyages à Toronto avec hôtel et billets des Raptors. Une seule participation, reportée au deuxième tirage si admissible. Clients : application MyRogers; non-clients : courriel selon la section 4 du règlement. Aucun achat requis."
     }
+  },
+  {
+    "name": "RedTag",
+    "url": "https://www.redtag.ca/boxing-week/",
+    "kind": "promotion",
+    "hosts": [
+      "www.redtag.ca"
+    ],
+    "discover": false,
+    "img": "resort",
+    "category": "Forfait · Promotion",
+    "promotion_review": {
+      "title": "Boxing Week : jusqu’à 400 $ de rabais",
+      "description": "Code BOXING. Rabais variable selon le prix du forfait éligible; maximum à partir de 8 999 $ par personne avant taxes. Conditions et exclusions sur le site.",
+      "required": [
+        "promo code discount boxing",
+        "\\$400 discount",
+        "\\$8999"
+      ],
+      "booking": "promo code discount boxing.{0,230}?between (?P<month>december) (?P<first>\\d+)\\s*-\\s*(?P<last>\\d+), (?P<year>20\\d{2})",
+      "short_range": true
+    }
+  },
+  {
+    "name": "RedTag",
+    "url": "https://www.redtag.ca/exclusive-deals/",
+    "kind": "promotion",
+    "hosts": [
+      "www.redtag.ca"
+    ],
+    "discover": false,
+    "img": "resort",
+    "category": "Forfait · Promotion",
+    "promotion_review": {
+      "title": "Code RED : jusqu’à 300 $ de rabais",
+      "description": "Rabais variable sur certains forfaits réservés en ligne; maximum à partir de 6 999 $ par personne avant taxes.",
+      "required": [
+        "promo code discount red",
+        "\\$300 discount",
+        "\\$6999"
+      ],
+      "booking": "promo code discount red.{0,240}?between {DATE} - {DATE}"
+    }
+  },
+  {
+    "name": "SellOffVacations",
+    "url": "https://www.selloffvacations.com/en/vacation-packages/boxing-week-deals",
+    "kind": "promotion",
+    "hosts": [
+      "www.selloffvacations.com"
+    ],
+    "discover": false,
+    "img": "resort",
+    "category": "Forfait · Promotion",
+    "promotion_review": {
+      "title": "Boxing Week : jusqu’à 400 $ de rabais",
+      "description": "Forfaits soleil et croisières admissibles; code BW50, BW100, BW200 ou BW400 selon conditions et seuil d’achat. Maximum pour 8 999 $ minimum par personne avant taxes.",
+      "required": [
+        "instant savings of up to \\$400 per booking",
+        "promo code bw50, bw100, bw200, or bw400",
+        "\\$8,999 per person"
+      ],
+      "booking": "applies to select sun package vacation and cruise bookings made between {DATE} and {DATE}"
+    }
+  },
+  {
+    "name": "Club Med Charlevoix",
+    "url": "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA",
+    "kind": "promotion",
+    "hosts": [
+      "www.clubmed.ca"
+    ],
+    "discover": false,
+    "img": "resort",
+    "category": "Tout inclus · Promotion",
+    "promotion_review": {
+      "title": "Une nuit offerte au Club Med Charlevoix",
+      "description": "Séjours de 3 à 5 nuits en semaine, entre le dimanche et le vendredi, pour arrivées à partir du 10 janvier et départ au plus tard le 4 février 2027.",
+      "required": [
+        "profitez d.une nuit offerte au club med quebec charlevoix",
+        "3 a 5 nuits",
+        "10 janvier 2027",
+        "4 fevrier 2027"
+      ],
+      "booking": "nouvelle reservation effectuee du {DATE} au {DATE}"
+    }
+  },
+  {
+    "name": "Celebrity Cruises",
+    "url": "https://www.celebritycruises.com/ca/terms-and-conditions/promotions",
+    "kind": "promotion",
+    "hosts": [
+      "www.celebritycruises.com"
+    ],
+    "discover": false,
+    "img": "cruise",
+    "category": "Croisière · Promotion",
+    "promotion_review": {
+      "title": "Jusqu’à 800 $ US de rabais par cabine",
+      "description": "Sur certaines croisières : montant selon catégorie de cabine et durée. Maximum pour certaines suites de 6 nuits et plus.",
+      "required": [
+        "up to \\$800 savings offer",
+        "\\$800 usd for suites",
+        "6 nights or longer"
+      ],
+      "booking": "up to \\$800 savings offer applies.{0,200}?rates from {DATE} through {DATE}"
+    }
+  },
+  {
+    "name": "Norwegian Cruise Line",
+    "url": "https://www.ncl.com/ca/en/cruise-deals/promotion-terms",
+    "kind": "promotion",
+    "hosts": [
+      "www.ncl.com"
+    ],
+    "discover": false,
+    "img": "cruise",
+    "category": "Croisière · Promotion",
+    "promotion_review": {
+      "title": "50 % de rabais annoncé sur les croisières",
+      "description": "Offre NCL pour les nouvelles réservations admissibles, conditions selon le tarif et la cabine. Taxes, extras et disponibilité à reconfirmer.",
+      "required": [
+        "50% off all cruises booking window:",
+        "applicable sailings: all open for sale"
+      ],
+      "booking": "50% off all cruises booking window: {DATE} 12:00 am\\s*-\\s*{DATE} 11:59 pm est",
+      "time_confirmed": "50% off all cruises booking window:.{0,120}11:59 pm est"
+    }
+  },
+  {
+    "name": "MSC Cruises",
+    "url": "https://www.msccruises.ca/cruise-deals/promo-terms-and-conditions",
+    "kind": "promotion",
+    "hosts": [
+      "www.msccruises.ca"
+    ],
+    "discover": false,
+    "img": "cruise",
+    "category": "Croisière · Promotion",
+    "promotion_review": {
+      "title": "Solde des Fêtes : jusqu’à 30 % sur les croisières",
+      "description": "Résidents canadiens; rabais sur les deux premiers passagers, départs sélectionnés. Taxes et frais gouvernementaux inclus selon les conditions.",
+      "required": [
+        "up to 30% off cruises",
+        "offer is valid for can residents only",
+        "new bookings only"
+      ],
+      "booking": "holiday sale \\* terms and conditions: offer valid through {DATE}",
+      "end_only": true,
+      "scope": "(holiday sale \\* terms and conditions:.{0,4000}?epic europe sale)"
+    }
+  },
+  {
+    "name": "G Adventures",
+    "url": "https://www.gadventures.com/terms-conditions/great-adventure-sale/",
+    "kind": "promotion",
+    "hosts": [
+      "www.gadventures.com"
+    ],
+    "discover": false,
+    "img": "coach",
+    "category": "Circuit · Promotion",
+    "promotion_review": {
+      "title": "Great Adventure Sale : jusqu’à 27 % de rabais",
+      "description": "Circuits en petits groupes et dates sélectionnées. Codes différents selon les dates et itinéraires; consulter les conditions officielles.",
+      "required": [
+        "27% off per person",
+        "must quote promo code g27gav027adv01gas for 27% off"
+      ],
+      "booking": "must be booked between {DATE} and {DATE} at 23:59 est\\. valid only when applied to new bookings\\. must quote promo code g27gav027adv01gas",
+      "time_confirmed": "at 23:59 est"
+    }
+  },
+  {
+    "name": "Cosmos",
+    "url": "https://legacy.cosmosvacations.ca/Special-Offers/",
+    "kind": "promotion",
+    "hosts": [
+      "legacy.cosmosvacations.ca"
+    ],
+    "discover": false,
+    "img": "coach",
+    "category": "Circuit · Promotion",
+    "promotion_review": {
+      "title": "450 $ de rabais par couple sur des circuits 2027",
+      "description": "Circuits Cosmos sélectionnés; conditions et dates du fournisseur.",
+      "required": [
+        "\\$450 off per couple on select 2027 cosmos tours worldwide"
+      ],
+      "booking": "\\$450 off per couple on select 2027 cosmos tours worldwide\\*? booking window: {DATE} through {DATE}"
+    }
+  },
+  {
+    "name": "Holland America Line",
+    "url": "https://www.hollandamerica.com/en/us/news/2026/December/news-12-18-wave-season-sale",
+    "kind": "promotion",
+    "hosts": [
+      "www.hollandamerica.com"
+    ],
+    "discover": false,
+    "img": "cruise",
+    "category": "Croisière · Promotion",
+    "promotion_review": {
+      "title": "Start Your Journey : jusqu’à 30 % de rabais",
+      "description": "Certaines croisières, surclassements de cabine et avantages possibles selon les conditions; devises et admissibilité Canada à vérifier avant réservation.",
+      "required": [
+        "start your journey",
+        "savings of up to 30%",
+        "complimentary balcony upgrades"
+      ],
+      "booking": "available on bookings made from {DATE} through {DATE}"
+    }
+  },
+  {
+    "name": "Air Canada — offres",
+    "url": "https://www.aircanada.com/fr-ca/",
+    "kind": "promotion",
+    "hosts": [
+      "www.aircanada.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Air Canada — soldes",
+    "url": "https://www.aircanada.com/content/aircanada/ca/fr/aco/home/book/special-offers/seat-sale.html",
+    "kind": "promotion",
+    "hosts": [
+      "www.aircanada.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Flair Airlines",
+    "url": "https://flights.flyflair.com/en-ca/",
+    "kind": "promotion",
+    "hosts": [
+      "flights.flyflair.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "WestJet Vacations",
+    "url": "https://www.westjet.com/fr-ca/vacances/offres.page",
+    "kind": "promotion",
+    "hosts": [
+      "www.westjet.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Forfait · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "American Airlines",
+    "url": "https://www.aa.com/fr-ca/vols",
+    "kind": "promotion",
+    "hosts": [
+      "www.aa.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Delta Air Lines",
+    "url": "https://www.delta.com/us/en/flight-deals/canada-flights",
+    "kind": "promotion",
+    "hosts": [
+      "www.delta.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "United Airlines",
+    "url": "https://www.united.com/en/ca",
+    "kind": "promotion",
+    "hosts": [
+      "www.united.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Air France",
+    "url": "https://wwws.airfrance.ca/en-ca/flight-deals",
+    "kind": "promotion",
+    "hosts": [
+      "wwws.airfrance.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "KLM",
+    "url": "https://www.klm.ca/information/deals",
+    "kind": "promotion",
+    "hosts": [
+      "www.klm.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Lufthansa",
+    "url": "https://www.lufthansa.com/ca/en/homepage.html",
+    "kind": "promotion",
+    "hosts": [
+      "www.lufthansa.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "British Airways",
+    "url": "https://www.britishairways.com/content/flights",
+    "kind": "promotion",
+    "hosts": [
+      "www.britishairways.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Corsair",
+    "url": "https://www.flycorsair.com/fr/information/avant-voyage/informations-sur-les-avoirs-et-codes-de-reduction",
+    "kind": "promotion",
+    "hosts": [
+      "www.flycorsair.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "JetBlue",
+    "url": "https://www.jetblue.com/help/promo-codes",
+    "kind": "promotion",
+    "hosts": [
+      "www.jetblue.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Breeze Airways",
+    "url": "https://www.flybreeze.com/",
+    "kind": "promotion",
+    "hosts": [
+      "www.flybreeze.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Sun Country Airlines",
+    "url": "https://www.suncountry.com/",
+    "kind": "promotion",
+    "hosts": [
+      "www.suncountry.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Porter Airlines",
+    "url": "https://www.flyporter.com/en-ca/special-offers/seat-sale",
+    "kind": "promotion",
+    "hosts": [
+      "www.flyporter.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Allegiant — actualités",
+    "url": "https://newsroom.allegiantair.com/",
+    "kind": "promotion",
+    "hosts": [
+      "newsroom.allegiantair.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Tunisair",
+    "url": "https://www.tunisair.com/index.php/en/header",
+    "kind": "promotion",
+    "hosts": [
+      "www.tunisair.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Vol · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Voyages Gendron — offres",
+    "url": "https://www.voyagesgendron.com/soleil/offres-exclusives/",
+    "kind": "promotion",
+    "hosts": [
+      "www.voyagesgendron.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Forfait · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Groupe Voyages Québec",
+    "url": "https://agent.gvq.ca/fr/nouvelles",
+    "kind": "promotion",
+    "hosts": [
+      "agent.gvq.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Circuit · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Vacances Dragon",
+    "url": "https://www.vacancesdragon.com/fr",
+    "kind": "promotion",
+    "hosts": [
+      "www.vacancesdragon.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Autocar · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Tours Chanteclerc",
+    "url": "https://www.tourschanteclerc.com/espace-voyageurs",
+    "kind": "promotion",
+    "hosts": [
+      "www.tourschanteclerc.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Circuit · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Tripcentral",
+    "url": "https://www.tripcentral.ca/promos/offers-of-the-week.html",
+    "kind": "promotion",
+    "hosts": [
+      "www.tripcentral.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Forfait · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "itravel2000",
+    "url": "https://www.itravel2000.com/boxing-week",
+    "kind": "promotion",
+    "hosts": [
+      "www.itravel2000.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Forfait · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Expedia",
+    "url": "https://www.expedia.ca/",
+    "kind": "promotion",
+    "hosts": [
+      "www.expedia.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Forfait · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Travelocity",
+    "url": "https://www.travelocity.ca/deals",
+    "kind": "promotion",
+    "hosts": [
+      "www.travelocity.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Forfait · Promotion",
+    "img": "resort"
+  },
+  {
+    "name": "Globus",
+    "url": "https://www.globusjourneys.ca/deals/",
+    "kind": "promotion",
+    "hosts": [
+      "www.globusjourneys.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Circuit · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Trafalgar",
+    "url": "https://www.trafalgar.com/en-ca/deals/last-minute-deals",
+    "kind": "promotion",
+    "hosts": [
+      "www.trafalgar.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Circuit · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Intrepid Travel",
+    "url": "https://www.intrepidtravel.com/ca/world-sale",
+    "kind": "promotion",
+    "hosts": [
+      "www.intrepidtravel.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Circuit · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Contiki",
+    "url": "https://www.contiki.com/en-ca/deals/last-minute-deals/europe",
+    "kind": "promotion",
+    "hosts": [
+      "www.contiki.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Circuit · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Avalon Waterways",
+    "url": "https://www.avalonwaterways.ca/deals/",
+    "kind": "promotion",
+    "hosts": [
+      "www.avalonwaterways.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Croisière · Promotion",
+    "img": "cruise"
+  },
+  {
+    "name": "Viking",
+    "url": "https://www.vikingrivercruisescanada.com/search-cruisesads.html",
+    "kind": "promotion",
+    "hosts": [
+      "www.vikingrivercruisescanada.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Croisière · Promotion",
+    "img": "cruise"
+  },
+  {
+    "name": "Royal Caribbean",
+    "url": "https://www.royalcaribbean.com/terms-and-conditions/promotions/dec-dash-for-deals-850-is-1211-dec-2026",
+    "kind": "promotion",
+    "hosts": [
+      "www.royalcaribbean.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Croisière · Promotion",
+    "img": "cruise"
+  },
+  {
+    "name": "Princess Cruises",
+    "url": "https://www.princess.com/cruise-search/search/results",
+    "kind": "promotion",
+    "hosts": [
+      "www.princess.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Croisière · Promotion",
+    "img": "cruise"
+  },
+  {
+    "name": "Carnival",
+    "url": "https://www.carnival.com/",
+    "kind": "promotion",
+    "hosts": [
+      "www.carnival.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Croisière · Promotion",
+    "img": "cruise"
+  },
+  {
+    "name": "VIA Rail",
+    "url": "https://www.viarail.ca/fr/offres/rabais-promotions",
+    "kind": "promotion",
+    "hosts": [
+      "www.viarail.ca"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Train · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Orléans Express",
+    "url": "https://orleansexpress.com/fr/codes-promos/",
+    "kind": "promotion",
+    "hosts": [
+      "orleansexpress.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Autocar · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "Megabus",
+    "url": "https://ca.megabus.com/fall-sale",
+    "kind": "promotion",
+    "hosts": [
+      "ca.megabus.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Autocar · Promotion",
+    "img": "coach"
+  },
+  {
+    "name": "G Adventures — offres",
+    "url": "https://www.gadventures.com/travel-deals/",
+    "kind": "promotion",
+    "hosts": [
+      "www.gadventures.com"
+    ],
+    "discover": false,
+    "watch": true,
+    "category": "Circuit · Promotion",
+    "img": "coach"
   }
 ]
