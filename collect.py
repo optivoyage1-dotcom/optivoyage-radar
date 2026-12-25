@@ -194,8 +194,33 @@ def participation_policy(page, source=""):
     if once:return {"mode":"once"}
     return {"mode":"unknown"}
 
+def reviewed_record(page,rules,src,url,rule_url,now):
+    """Explicit campaign-specific evidence: never publish a configured date without extracting it."""
+    spec=src["review"]
+    t=norm(" ".join(rules.text));pt=norm(" ".join(page.text))
+    marker=norm(src["campaign"])
+    linked=any(urllib.parse.urljoin(url,h).split("#")[0].rstrip("/")==rule_url.rstrip("/") for h in page.links)
+    cited=url.rstrip("/") in t and (urllib.parse.urlparse(url).path.rstrip("/") or "/") in t
+    if marker not in t or (marker not in pt and not linked and not cited):return None
+    if INVALID.search(pt) or INVALID.search(t) or QC_EXCLUDED.search(t):return None
+    if not all(re.search(pattern,t) for pattern in spec["required"]):return None
+    def date_for(key):
+        matches=list(re.finditer(spec[key].replace("{DATE}","("+DATE+")"),t))
+        dates={parse_date(m.group(1)) for m in matches}
+        return next(iter(dates)) if len(dates)==1 and None not in dates else None
+    start,end,draw=(date_for(k) for k in ("start","end","draw"))
+    if not start or not end or not draw or start>now.date() or draw<end:return None
+    minute=dt.time(23,59) if spec.get("time_confirmed") and re.search(spec["time_confirmed"].replace("{DATE}","("+DATE+")"),t) else dt.time(0)
+    deadline=dt.datetime.combine(end,minute,tzinfo=TZ)
+    if deadline<=now:return None
+    mode=participation_policy(rules,src["name"])
+    if spec.get("once") and re.search(spec["once"],t):mode={"mode":"once"}
+    if spec.get("conditional") and re.search(spec["conditional"],t):mode={"mode":"conditional"}
+    return {"kind":"contest","source":src["name"],"title":src["label"],"desc":"Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.","url":url,"rules":rule_url,"status":"Concours voyage","img":src.get("img","resort"),"verified":now.strftime("%Y-%m-%d %H:%M HE"),"startAt":now.isoformat(),"endAt":deadline.isoformat(),"deadline":end.isoformat()+(" à 23 h 59 HE" if minute.hour else " (heure exacte non confirmée; retrait préventif à minuit)"),"entry":"Sans achat requis (conditions au règlement)","draw":draw.isoformat(),"drawAt":draw.isoformat(),"drawApprox":bool(spec.get("approx") and re.search(spec["approx"],t)),"participation":mode}
+
 def rule_record(page, rules, src, url, rule_url, now):
     """Only a curated official campaign whose identity is visible in BOTH documents."""
+    if src.get("review"):return reviewed_record(page,rules,src,url,rule_url,now)
     marker=norm(src["campaign"])
     page_text=norm(" ".join(page.text))
     rule_text=norm(" ".join(rules.text))
@@ -252,6 +277,7 @@ def directory_links(page,src,base):
         parsed=urllib.parse.urlparse(u)
         if not valid_url(u) or parsed.hostname not in src["hosts"]:continue
         path=parsed.path.lower()
+        if re.search(r"/(?:comment-page-\d+|page/\d+)/?$",path) or path.rstrip("/") in ("/win-vacation-trips","/win-cruise","/voyages-sejours"):continue
         if re.search(r"/concours/(?:voyages|croisieres)/?$",path):continue
         if not re.search(r"concours-(?:gagnez|gagner|win)|concours-voyages/concours-|/concours/[^/]+|/concours-web/\d+_|/(?:win|enter|gagnez|gagner|remportez|contest|giveaway)-",path):continue
         if not (TRAVEL.search(norm(path.replace("-"," ").replace("_"," "))) or ("/concours-web/categories/voyages" in base and re.search(r"/concours-web/\d+_",path))):continue
@@ -268,9 +294,10 @@ def official_leads(page, base, sources):
         parsed=urllib.parse.urlparse(u)
         if not re.search(r"concours|contest|giveaway|sweepstakes|winatrip|/win(?:/|$)|gagnez",parsed.path,re.I):continue
         for src in sources:
-            if src["kind"]!="contest" or parsed.hostname not in src["hosts"]:continue
+            if src["kind"]!="contest" or src.get("review") or parsed.hostname not in src["hosts"]:continue
+            if src.get("exact_url") and u.rstrip("/")!=src["url"].rstrip("/"):continue
             # Campaign-specific rules never carry over to other pages.
-            new={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign")}
+            new={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url")}
             new.update(url=urllib.parse.urlunparse(parsed._replace(query="",fragment="")),discover=False)
             result.append(new);break
     return result
@@ -323,7 +350,7 @@ def run():
             if src.get("rules_url"):
                 try:
                     ru=src["rules_url"]
-                    if ru not in rule_cache:rule_cache[ru]=get_rules(ru,set(src.get("rules_hosts",src["hosts"])))
+                    if ru not in rule_cache:rule_cache[ru]=(page,final) if ru==final else get_rules(ru,set(src.get("rules_hosts",src["hosts"])))
                     rules,rule_final=rule_cache[ru]
                     row=rule_record(page,rules,src,final,rule_final,now)
                     draw_page=rules
@@ -331,7 +358,7 @@ def run():
                     row=None
                     report.append({"source":src["name"],"status":"règlement non vérifié","reason":str(e)[:140]})
             if row and row["kind"]=="contest":
-                draw=draw_date(draw_page,row["endAt"])
+                draw=row.get("drawAt") or draw_date(draw_page,row["endAt"])
                 if not src.get("rules_url"):
                     # Follow explicitly linked, reviewed official rules only.
                     ru=src.get("draw_rules_url")
@@ -345,8 +372,9 @@ def run():
                             if draw:row["rules"]=rule_final
                         except Exception as e:
                             report.append({"source":src["name"],"status":"tirage non vérifié","reason":str(e)[:140]})
-                if draw:
+                if draw and not row.get("drawAt"):
                     row.update(draw=draw,drawAt=draw,drawApprox=bool(re.search(r"tirage au sort le ou vers le",norm(" ".join(draw_page.text)))),participation=participation_policy(draw_page,src["name"]))
+                elif draw:pass
                 else:
                     row=None
                     report.append({"source":src["name"],"status":"date de tirage non confirmée"})
@@ -362,12 +390,19 @@ def run():
                     pattern=r"concours|contest|giveaway" if src["kind"]=="contest" else r"promotion|offres-speciales|special-offers|boxing|deals|solde"
                     if not re.search(pattern,path):continue
                     if any(c["url"]==candidate for c in queue):continue
-                    queue.append(dict({k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign")},url=candidate,discover=False));n+=1
+                    queue.append(dict({k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url")},url=candidate,discover=False));n+=1
                     if n>=2:break
         except Exception as e:report.append({"source":src["name"],"status":"non vérifiée", "reason":str(e)[:140]})
         time.sleep(1)
     unique=deduplicate(records)
     feed={"version":1,"generatedAt":now.isoformat(),"sourcesChecked":len(seen),"offers":unique,"report":report,"discovery":list({d["url"]:d for d in discovery}.values())}
+    # Audit only affects the pending counter, never which pages are scanned.
+    try:
+        audit=json.loads((ROOT/"lead-audit.json").read_text(encoding="utf-8"))
+        if now-dt.datetime.fromisoformat(audit["checkedAt"])<dt.timedelta(days=7):
+            done={x["url"] for x in audit["leads"] if x["status"] not in ("à revoir","à venir")}
+            feed["discovery"]=[x for x in feed["discovery"] if x["url"] not in done]
+    except (OSError,ValueError,KeyError,TypeError):pass
     path=ROOT/"feed.json";temp=path.with_suffix(".tmp");temp.write_text(json.dumps(feed,ensure_ascii=False,indent=2),encoding="utf-8");temp.replace(path)
     print(f"{len(feed['offers'])} offres confirmées sur {len(seen)} pages; aucun tarif inventé.")
 if __name__=="__main__":run()
