@@ -1,5 +1,5 @@
 import datetime as dt, unittest
-from collect import Page,make_record,TZ,deduplicate,directory_links,rule_record,draw_date,participation_policy
+from collect import Page,make_record,TZ,deduplicate,directory_links,rule_record,draw_date,participation_policy,official_leads
 NOW=dt.datetime(2026,12,24,12,tzinfo=TZ)
 SRC={'name':'Source de test','kind':'contest'}
 def run(s,kind='contest'):
@@ -65,4 +65,23 @@ class Test(unittest.TestCase):
  def test_conflicting_frequency(self):
   p=Page();p.text=["Une participation par personne par jour. Une participation par personne est permise pendant toute la durée du concours."]
   self.assertEqual(participation_policy(p)["mode"],"unknown")
+ def test_timed_period_and_daily(self):
+  p=Page();p.text=["Fuze et Peace Tea"]
+  r=Page();r.text=["Peace Tea. Période du concours : Le Concours commence à 10 h 30, heure de l’Est (« HE »), le 2 novembre 2026 et se termine à 23 h 59, HE, le 2 janvier 2027. Comment participer : Une limite d’une (1) seule participation par participant et par jour s’applique. Prix : voyage. Tirage au sort le ou vers le 5 janvier 2027."]
+  src=dict(SRC,campaign="Peace Tea",label="Concours : gagnez un voyage")
+  row=rule_record(p,r,src,"https://example.test/a","https://example.test/rules",NOW)
+  self.assertIsNotNone(row);self.assertEqual(draw_date(r,row["endAt"]),"2027-01-05")
+  self.assertEqual(participation_policy(r)["mode"],"daily")
+ def test_nontourism_and_qc_exclusion(self):
+  row=run("<h1>Concours de voyage d'une valeur de 5 000$</h1><p>Période du concours : du 1 janvier 2026 au 31 décembre 2026. Tirage au sort : le 15 janvier 2027.</p>")
+  self.assertIsNotNone(row)
+  self.assertIsNone(run("<h1>Concours : gagnez un voyage</h1><p>Se termine le 31 décembre 2026. Residents of Quebec are not eligible.</p>"))
+ def test_official_leads(self):
+  p=Page();p.feed('<a href="https://brand.test/contest-new/">OK</a><a href="https://brand.test.evil.test/contest-new/">NO</a><a href="https://brand.test:444/contest-new/">NO</a>')
+  src=dict(SRC,hosts=["brand.test"],rules_url="https://brand.test/old",campaign="old")
+  result=official_leads(p,"https://directory.test/",[src])
+  self.assertEqual(len(result),1);self.assertNotIn("rules_url",result[0])
+ def test_english_directory(self):
+  p=Page();p.feed('<a href="/win-a-trip-to-paris/?tracking=1">OK</a><a href="/win-a-tv/">NO</a>')
+  self.assertEqual(directory_links(p,{"hosts":["directory.test"]},"https://directory.test/"),["https://directory.test/win-a-trip-to-paris/"])
 if __name__=='__main__':unittest.main()
