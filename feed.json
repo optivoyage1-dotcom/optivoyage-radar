@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T10:25:08.467878-05:00",
-  "sourcesChecked": 38,
+  "generatedAt": "2026-12-25T10:27:49.672425-05:00",
+  "sourcesChecked": 45,
   "offers": [
     {
       "kind": "contest",
@@ -11,8 +11,8 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-25 10:25 HE",
-      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "verified": "2026-12-25 10:27 HE",
+      "startAt": "2026-12-25T10:27:49.672425-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
@@ -27,8 +27,8 @@
       "url": "https://www.aubergegodefroy.com/fr/concours/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:25 HE",
-      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "verified": "2026-12-25 10:27 HE",
+      "startAt": "2026-12-25T10:27:49.672425-05:00",
       "endAt": "2026-12-31T00:00:00-05:00",
       "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://www.aubergegodefroy.com/fr/concours/",
@@ -43,8 +43,8 @@
       "url": "https://concoursstmethode.com/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:25 HE",
-      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "verified": "2026-12-25 10:27 HE",
+      "startAt": "2026-12-25T10:27:49.672425-05:00",
       "endAt": "2027-01-05T23:59:00-05:00",
       "deadline": "2027-01-05 à 23 h 59 HE",
       "rules": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
@@ -59,8 +59,8 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:25 HE",
-      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "verified": "2026-12-25 10:27 HE",
+      "startAt": "2026-12-25T10:27:49.672425-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -72,8 +72,8 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:25 HE",
-      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "verified": "2026-12-25 10:27 HE",
+      "startAt": "2026-12-25T10:27:49.672425-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -85,8 +85,8 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:25 HE",
-      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "verified": "2026-12-25 10:27 HE",
+      "startAt": "2026-12-25T10:27:49.672425-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
     }
@@ -95,6 +95,43 @@
     {
       "source": "Pièces d’auto Supra-Z",
       "status": "confirmée"
+    },
+    {
+      "source": "Concours du Jour — nouveautés",
+      "status": "répertoire consulté",
+      "candidates": 6
+    },
+    {
+      "source": "Concours Québec Gratuits (.ca)",
+      "status": "répertoire consulté",
+      "candidates": 3
+    },
+    {
+      "source": "Québec Concours Gratuits (.com) — nouveautés",
+      "status": "répertoire consulté",
+      "candidates": 4
+    },
+    {
+      "source": "Concours en ligne",
+      "status": "répertoire consulté",
+      "candidates": 14
+    },
+    {
+      "source": "Groupe Voyages Québec — répertoire officiel",
+      "status": "répertoire officiel consulté",
+      "candidates": 4
+    },
+    {
+      "source": "Groupe Voyages Québec",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Groupe Voyages Québec",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Groupe Voyages Québec",
+      "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "Auberge Godefroy",
@@ -115,7 +152,7 @@
     {
       "source": "Concours du Jour",
       "status": "répertoire consulté",
-      "candidates": 3
+      "candidates": 4
     },
     {
       "source": "Québec Concours Gratuits",
@@ -228,6 +265,10 @@
       "status": "confirmée"
     },
     {
+      "source": "Vacances Air Canada",
+      "status": "confirmée"
+    },
+    {
       "source": "WestJet",
       "status": "aucune offre datée clairement reconnue"
     },
@@ -241,14 +282,6 @@
     },
     {
       "source": "RedTag",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Voyages Bergeron",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Voyages Bergeron",
       "status": "aucune offre datée clairement reconnue"
     }
   ],
@@ -269,6 +302,36 @@
       "status": "À vérifier auprès de l’organisateur"
     },
     {
+      "directory": "Concours du Jour — nouveautés",
+      "url": "https://www.concoursdujour.com/concours-gagnez-2-nuits-en-couple-au-chalet-nox-dune-valeur-de-650/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour — nouveautés",
+      "url": "https://www.concoursdujour.com/concours-gagnez-lun-des-trois-sejours-de-ski-pour-deux-de-7500-avec-halls/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour",
+      "url": "https://www.concoursdujour.com/concours/voyages/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours Québec Gratuits (.ca)",
+      "url": "https://www.concoursquebecgratuits.ca/concours/voyages",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours Québec Gratuits (.ca)",
+      "url": "https://www.concoursquebecgratuits.ca/concours/concours-ski-lafleur-par-olymel-un-sejour-de-ski-a-bromont-pour-quatre-personnes-1-800",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours Québec Gratuits (.ca)",
+      "url": "https://www.concoursquebecgratuits.ca/concours/concours-chalets-wow-dans-les-laurentides-une-escapade-de-3-nuits-d-une-valeur-de-2-000",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
       "directory": "Québec Concours Gratuits",
       "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-air-transat-radio-canada-voyage-mexique-zel-cozumel.html",
       "status": "À vérifier auprès de l’organisateur"
@@ -286,6 +349,76 @@
     {
       "directory": "Québec Concours Gratuits",
       "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-les-toiles-st-felix-supertube-escapade-mont-tremblant-tubes-neige.html",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/36623_concours-radio-canada-en-direct-du-jour-de-lan",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/36569_concours-gagnez-un-voyage-pour-deux-a-san-francisco",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/36554_concours-gagnez-un-voyage-pour-voir-le-canadiens-c-panthers-au-amerant-bank-arena-le-6-avril-2027",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/36465_concours-gagnez-un-voyage-au-super-bowl-lxi",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/36242_concours-gagnez-un-voyage-pour-vous-et-votre-equipe-a-la-coupe-memorial",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/36054_concours-gagnez-un-voyage-pour-quatre-vers-la-destination-canadienne-de-votre-choix",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/35914_concours-gagnez-un-voyage-de-ski-pour-deux-personnes-a-revelstoke-mountain-resort-en-colombie-britannique",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/35804_concours-gagnez-deux-billets-pour-le-super-bowl-lxi-avec-les-vols-aller-retour-et-un-sejour-de-trois-nuits-a-lhotel",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/35658_concours-gagnez-un-voyage-en-grece",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/35629_concours-gagnez-216-000-en-voyages-de-reve-ou-lun-des-24-prix-secondaires-avec-passeport-de-reve-enfants-soleil",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/35307_concours-gagnez-des-vacances-a-orlando",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/34864_concours-gagnez-un-sejour-pour-deux-a-la-jamaique-au-bahia-principe-escape-runaway-bay-5",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/34379_concours-gagnez-une-escapade-pour-deux-au-costa-rica",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours en ligne",
+      "url": "https://concours-en-ligne.ca/concours-web/34322_concours-gagnez-un-voyage-en-train-panoramique-de-luxe-dans-les-rocheuses",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
