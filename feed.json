@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T10:22:25.032244-05:00",
-  "sourcesChecked": 30,
+  "generatedAt": "2026-12-25T10:25:08.467878-05:00",
+  "sourcesChecked": 38,
   "offers": [
     {
       "kind": "contest",
@@ -11,11 +11,43 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-25 10:22 HE",
-      "startAt": "2026-12-25T10:22:25.032244-05:00",
+      "verified": "2026-12-25 10:25 HE",
+      "startAt": "2026-12-25T10:25:08.467878-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
+      "entry": "Sans achat requis",
+      "draw": "Voir le règlement"
+    },
+    {
+      "kind": "contest",
+      "source": "Auberge Godefroy",
+      "title": "Concours Séjour des Fêtes",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://www.aubergegodefroy.com/fr/concours/",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 10:25 HE",
+      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "endAt": "2026-12-31T00:00:00-05:00",
+      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
+      "rules": "https://www.aubergegodefroy.com/fr/concours/",
+      "entry": "Conditions sur la source",
+      "draw": "Voir le règlement"
+    },
+    {
+      "kind": "contest",
+      "source": "Boulangerie St-Méthode",
+      "title": "Gagnez un séjour en chalet en famille",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://concoursstmethode.com/",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 10:25 HE",
+      "startAt": "2026-12-25T10:25:08.467878-05:00",
+      "endAt": "2027-01-05T23:59:00-05:00",
+      "deadline": "2027-01-05 à 23 h 59 HE",
+      "rules": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
       "entry": "Sans achat requis",
       "draw": "Voir le règlement"
     },
@@ -27,8 +59,8 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:22 HE",
-      "startAt": "2026-12-25T10:22:25.032244-05:00",
+      "verified": "2026-12-25 10:25 HE",
+      "startAt": "2026-12-25T10:25:08.467878-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -40,8 +72,8 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:22 HE",
-      "startAt": "2026-12-25T10:22:25.032244-05:00",
+      "verified": "2026-12-25 10:25 HE",
+      "startAt": "2026-12-25T10:25:08.467878-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -53,29 +85,42 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:22 HE",
-      "startAt": "2026-12-25T10:22:25.032244-05:00",
+      "verified": "2026-12-25 10:25 HE",
+      "startAt": "2026-12-25T10:25:08.467878-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
-    },
-    {
-      "kind": "promotion",
-      "source": "Vacances Air Canada",
-      "title": "Boxing Week Travel Deals | Save with Air Canada Vacations",
-      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
-      "url": "https://vacations.aircanada.com/en/all-deals/boxing-week-packages",
-      "status": "Promotion publiée",
-      "img": "resort",
-      "verified": "2026-12-25 10:22 HE",
-      "startAt": "2026-12-25T10:22:25.032244-05:00",
-      "endAt": "2027-01-03T00:00:00-05:00",
-      "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     }
   ],
   "report": [
     {
       "source": "Pièces d’auto Supra-Z",
       "status": "confirmée"
+    },
+    {
+      "source": "Auberge Godefroy",
+      "status": "confirmée"
+    },
+    {
+      "source": "Boulangerie St-Méthode",
+      "status": "confirmée"
+    },
+    {
+      "source": "Voyages en direct",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "La Boutique du Vin",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Concours du Jour",
+      "status": "répertoire consulté",
+      "candidates": 3
+    },
+    {
+      "source": "Québec Concours Gratuits",
+      "status": "répertoire consulté",
+      "candidates": 7
     },
     {
       "source": "Vacances Sunwing",
@@ -162,6 +207,15 @@
       "status": "aucune offre datée clairement reconnue"
     },
     {
+      "source": "Auberge Godefroy",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Auberge Godefroy",
+      "status": "non vérifiée",
+      "reason": "contenu non HTML"
+    },
+    {
       "source": "Vacances Sunwing",
       "status": "aucune offre datée clairement reconnue"
     },
@@ -196,6 +250,58 @@
     {
       "source": "Voyages Bergeron",
       "status": "aucune offre datée clairement reconnue"
+    }
+  ],
+  "discovery": [
+    {
+      "directory": "Concours du Jour",
+      "url": "https://www.concoursdujour.com/concours-gagnez-une-escapade-gastronomique-et-hivernale-a-bromont-avec-laurent-perrier/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour",
+      "url": "https://www.concoursdujour.com/concours-gagnez-un-sejour-detente-pour-deux-de-1200-a-lauberge-godefroy/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour",
+      "url": "https://www.concoursdujour.com/concours-gagnez-un-voyage-a-san-francisco-pour-deux-avec-exzo/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Québec Concours Gratuits",
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-air-transat-radio-canada-voyage-mexique-zel-cozumel.html",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Québec Concours Gratuits",
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-auberge-godefroy-sejour-detente-1200.html",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Québec Concours Gratuits",
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-laurent-perrier-escapade-gastronomique-hivernale-bromont.html",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Québec Concours Gratuits",
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-les-toiles-st-felix-supertube-escapade-mont-tremblant-tubes-neige.html",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Québec Concours Gratuits",
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-exzo-gagnez-un-voyage-pour-deux-a-san-francisco.html",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Québec Concours Gratuits",
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-satq-gagnez-un-sejour-au-microtel-inn-suites-mont-tremblant.html",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Québec Concours Gratuits",
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-bastien-carriere-gagnez-une-escapade-bien-etre-pour-deux-a-saint-sauveur.html",
+      "status": "À vérifier auprès de l’organisateur"
     }
   ]
 }
