@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25T16:25:45.715301+00:00",
+  "checkedAt": "2026-12-25T16:51:00.231225+00:00",
   "leads": [
     {
       "url": "https://www.concoursdujour.com/concours-gagnez-une-escapade-gastronomique-et-hivernale-a-bromont-avec-laurent-perrier/",
@@ -214,8 +214,8 @@
     {
       "url": "https://www.contestcanada.net/2026/12/20/win-1-of-2-2-night-trips-to-toronto-with-flights-hotel-raptors-tickets-valued-at-3500-or-1-of-680-pairs-of-raptors-tickets-valued-at-500/",
       "title": "Win 1 of 2 2-night trips to Toronto, with flights, hotel & Raptors tickets valued at $3,500 or 1 of 680 pairs of Raptors tickets valued at $500 – Contest Canada",
-      "status": "à revoir",
-      "reason": "Rogers : deux tirages, ventilation des prix à intégrer"
+      "status": "ajouté",
+      "reason": "Règlement Rogers validé : deux tirages de voyage, participation unique non-clients par courriel"
     },
     {
       "url": "https://www.contestcanada.net/2026/12/19/win-a-3-person-heli-skiing-package-valued-at-19472-or-a-3-night-trip-to-utah-valued-at-14961-or-a-7125-travel-voucher/",
@@ -233,7 +233,7 @@
       "url": "https://www.contestcanada.net/2026/12/20/win-1-of-2-2-night-trips-to-toronto-with-flights-hotel-raptors-tickets-valued-at-3500-or-1-of-680-pairs-of-raptors-tickets-valued-at-500/comment-page-1/",
       "title": "Win 1 of 2 2-night trips to Toronto, with flights, hotel & Raptors tickets valued at $3,500 or 1 of 680 pairs of Raptors tickets valued at $500 – Contest Canada",
       "status": "doublon",
-      "reason": "Même concours que la piste 36"
+      "reason": "Même concours Rogers validé"
     },
     {
       "url": "https://www.contestcanada.net/2026/10/20/win-a-5-night-trip-to-orlando-florida-for-4-people-with-flights-hotel-disney-experience-valued-at-15202/comment-page-1/",
