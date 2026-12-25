@@ -31,7 +31,7 @@ MAX_DETAILS=18
 CONTEST_GRACE=dt.timedelta(hours=24)
 MONTHS={m:i for i,names in enumerate(["janvier janv january jan","fevrier fevr february feb","mars march mar","avril avr april apr","mai may","juin june jun","juillet juil july jul","aout august aug","septembre sept september sep","octobre oct october","novembre nov november","decembre dec december dec"],1) for m in names.split()}
 M="(?:"+"|".join(sorted(MONTHS,key=len,reverse=True))+")"
-DATE=r"(?:\d{1,2}\s*(?:er|st|nd|rd|th)?\s+"+M+r"\.?\s+20\d{2}|"+M+r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,)?\s+20\d{2})"
+DATE=r"(?:\d{1,2}\s*(?:er|st|nd|rd|th)?\s+"+M+r"\.?,?\s+20\d{2}|"+M+r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,)?\s+20\d{2})"
 END=re.compile(r"(?:se termine(?:ra)?(?:\s+le)?|prend fin(?:\s+le)?|date limite(?:\s+(?:d'inscription|pour inscription|de participation))?(?:\s+le)?\s*:?|fin du concours\s*:?|reserv(?:ez|er)\s+(?:d(?:'|’)ici(?:\s+le)?|avant(?:\s+le)?|au plus tard(?:\s+le)?)|book\s+by|booking\s+deadline|ends?(?:\s+on)?|closes?(?:\s+on)?|jusqu(?:'|’)au|jusqu(?:'|’)a\s+(?:\d{1,2}\s*h\s*\d{0,2}\s*\([^)]*\)\s+)?le)\s*[:\-]?\s*("+DATE+r")",re.I)
 RANGE=re.compile(r"(?:(?:concours|contest)\s+(?:valide|ouvert|valid|open)|(?:periode|duree) du concours\s*:|(?:le )?concours se deroule)\s+(?:du|from)\s*("+DATE+r")\s+(?:au|to)\s*("+DATE+r")",re.I)
 PERIOD_TIMED=re.compile(r"(?:concours se deroule du|concours commence a)\s*(?:\d{1,2}\s*h\s*\d{2}.{0,65}?\ble\s+)?("+DATE+r").{0,100}?(?:jusqu'au|se termine(?: a \d{1,2}\s*h\s*\d{2}.{0,30}?\ble)?)\s*("+DATE+")",re.I)
@@ -217,7 +217,13 @@ def reviewed_record(page,rules,src,url,rule_url,now):
     mode=participation_policy(rules,src["name"])
     if spec.get("once") and re.search(spec["once"],t):mode={"mode":"once"}
     if spec.get("conditional") and re.search(spec["conditional"],t):mode={"mode":"conditional"}
-    return {"kind":"contest","source":src["name"],"title":src["label"],"desc":"Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.","url":url,"rules":rule_url,"status":"Concours voyage","img":src.get("img","resort"),"verified":now.strftime("%Y-%m-%d %H:%M HE"),"startAt":now.isoformat(),"endAt":deadline.isoformat(),"deadline":end.isoformat()+(" à 23 h 59 HE" if minute.hour else " (heure exacte non confirmée; retrait préventif à minuit)"),"entry":"Sans achat requis (conditions au règlement)","draw":draw.isoformat(),"drawAt":draw.isoformat(),"drawApprox":bool(spec.get("approx") and re.search(spec["approx"],t)),"participation":mode}
+    extra=[]
+    for key in spec.get("extra_draws",[]):
+        value=date_for(key)
+        if not value or not start<=value<draw:return None
+        extra.append(value.isoformat())
+    if len(set(extra))!=len(extra):return None
+    return {"kind":"contest","source":src["name"],"title":src["label"],"desc":spec.get("description","Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel."),"url":url,"rules":rule_url,"status":"Concours voyage","img":src.get("img","resort"),"verified":now.strftime("%Y-%m-%d %H:%M HE"),"startAt":now.isoformat(),"endAt":deadline.isoformat(),"deadline":end.isoformat()+(" à 23 h 59 HE" if minute.hour else " (heure exacte non confirmée; retrait préventif à minuit)"),"entry":"Sans achat requis (conditions au règlement)","draw":draw.isoformat(),"drawAt":draw.isoformat(),"drawDates":sorted(extra+[draw.isoformat()]),"drawApprox":bool(spec.get("approx") and re.search(spec["approx"],t)),"participation":mode}
 
 def rule_record(page, rules, src, url, rule_url, now):
     """Only a curated official campaign whose identity is visible in BOTH documents."""
@@ -368,7 +374,10 @@ def run():
         seen.add(url);key=contest_key(src);outcomes[key]="invalid";unavailable=False
         try:
             if not permitted(url):raise ValueError("robots.txt interdit ou inaccessible")
-            text,final=get_page(url,set(src["hosts"]));page=Page();page.feed(text)
+            if src.get("document_only") and src.get("review") and src.get("exact_url"):
+                page,final=get_rules(url,set(src["hosts"]))
+            else:
+                text,final=get_page(url,set(src["hosts"]));page=Page();page.feed(text)
             if src["kind"]=="official_index":
                 # Only the official domain's individual contest pages; never publish the index.
                 links=[]
