@@ -1,0 +1,281 @@
+{
+  "checkedAt": "2026-12-25T16:25:45.715301+00:00",
+  "leads": [
+    {
+      "url": "https://www.concoursdujour.com/concours-gagnez-une-escapade-gastronomique-et-hivernale-a-bromont-avec-laurent-perrier/",
+      "title": "Concours Gagnez une escapade gastronomique et hivernale à Bromont avec Laurent-Perrier!",
+      "status": "ajouté",
+      "reason": "Règlement Laurent-Perrier confirmé"
+    },
+    {
+      "url": "https://www.concoursdujour.com/concours-gagnez-un-sejour-detente-pour-deux-de-1200-a-lauberge-godefroy/",
+      "title": "Concours Gagnez un séjour détente pour deux de 1200$ à l’Auberge Godefroy!",
+      "status": "déjà affiché",
+      "reason": "Auberge Godefroy"
+    },
+    {
+      "url": "https://www.concoursdujour.com/concours-gagnez-un-voyage-a-san-francisco-pour-deux-avec-exzo/",
+      "title": "Concours Gagnez un voyage à San Francisco pour deux avec EXZO!",
+      "status": "non retenu",
+      "reason": "Promotion de produits réglementés; hors périmètre actuel"
+    },
+    {
+      "url": "https://www.concoursdujour.com/concours-gagnez-2-nuits-en-couple-au-chalet-nox-dune-valeur-de-650/",
+      "title": "Concours Gagnez 2 nuits en couple au Chalet NOX d’une valeur de 650$!",
+      "status": "à revoir",
+      "reason": "Règlement officiel et tirage non accessibles"
+    },
+    {
+      "url": "https://www.concoursdujour.com/concours-gagnez-lun-des-trois-sejours-de-ski-pour-deux-de-7500-avec-halls/",
+      "title": "Concours Gagnez l’un des trois séjours de ski pour deux de 7500$ avec Halls!",
+      "status": "ajouté",
+      "reason": "Règlement Halls confirmé"
+    },
+    {
+      "url": "https://www.concoursquebecgratuits.ca/concours/concours-ski-lafleur-par-olymel-un-sejour-de-ski-a-bromont-pour-quatre-personnes-1-800",
+      "title": "Ski à Bromont à gagner : concours Lafleur (1 800 $)",
+      "status": "ajouté",
+      "reason": "Règlement Lafleur confirmé; voie sans achat"
+    },
+    {
+      "url": "https://www.concoursquebecgratuits.ca/concours/concours-chalets-wow-dans-les-laurentides-une-escapade-de-3-nuits-d-une-valeur-de-2-000",
+      "title": "Concours Chalets WOW : 3 nuits dans les Laurentides",
+      "status": "ajouté",
+      "reason": "Règlement Chalets WOW confirmé"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-air-transat-radio-canada-voyage-mexique-zel-cozumel.html",
+      "title": "Concours Air Transat et Radio-Canada : Voyage au Mexique",
+      "status": "à venir",
+      "reason": "Ouverture annoncée le 31 décembre; règlement à revérifier"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-auberge-godefroy-sejour-detente-1200.html",
+      "title": "Concours Auberge Godefroy : Séjour détente de 1 200 $",
+      "status": "doublon",
+      "reason": "Même concours que la piste 2"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-laurent-perrier-escapade-gastronomique-hivernale-bromont.html",
+      "title": "Concours Laurent-Perrier : Escapade gastronomique à Bromont",
+      "status": "doublon",
+      "reason": "Même concours que la piste 1"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-les-toiles-st-felix-supertube-escapade-mont-tremblant-tubes-neige.html",
+      "title": "Concours Les Toiles St-Félix / SuperTube – Gagnez une escapade familiale à Mont-Tremblant et 4 tubes à neige - Québec Concours Gratuits",
+      "status": "à revoir",
+      "reason": "Règlement officiel et tirage non accessibles"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/36623_concours-radio-canada-en-direct-du-jour-de-lan",
+      "title": "Concours Radio-Canada - En direct du jour de l'An! | Concours en ligne Québec",
+      "status": "doublon",
+      "reason": "Même concours que la piste 8"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/36569_concours-gagnez-un-voyage-pour-deux-a-san-francisco",
+      "title": "Concours Gagnez un voyage pour deux à San Francisco! | Concours en ligne Québec",
+      "status": "doublon",
+      "reason": "Même concours que la piste 3"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/36554_concours-gagnez-un-voyage-pour-voir-le-canadiens-c-panthers-au-amerant-bank-arena-le-6-avril-2027",
+      "title": "Concours Gagnez un voyage pour voir le Canadiens c. Panthers au Amerant Bank Arena le 6 avril 2027! | Concours en ligne Québec",
+      "status": "ajouté",
+      "reason": "Règlement Molson confirmé; 21 ans et plus"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/36465_concours-gagnez-un-voyage-au-super-bowl-lxi",
+      "title": "Concours Gagnez un voyage au Super Bowl LXI! | Concours en ligne Québec",
+      "status": "à revoir",
+      "reason": "Heure de tirage antérieure à la clôture dans le règlement"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/36242_concours-gagnez-un-voyage-pour-vous-et-votre-equipe-a-la-coupe-memorial",
+      "title": "Concours Gagnez un voyage pour vous et votre équipe à la coupe Memorial! | Concours en ligne Québec",
+      "status": "à revoir",
+      "reason": "Règlement de Giuseppe non confirmé"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/36054_concours-gagnez-un-voyage-pour-quatre-vers-la-destination-canadienne-de-votre-choix",
+      "title": "Concours Gagnez un voyage pour quatre vers la destination canadienne de votre choix! | Concours en ligne Québec",
+      "status": "déjà affiché",
+      "reason": "Coca-Cola"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/35914_concours-gagnez-un-voyage-de-ski-pour-deux-personnes-a-revelstoke-mountain-resort-en-colombie-britannique",
+      "title": "Concours Gagnez un voyage de ski pour deux personnes à Revelstoke Mountain Resort, en Colombie-Britannique! | Concours en ligne Québec",
+      "status": "déjà affiché",
+      "reason": "Voyages Gendron"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/35804_concours-gagnez-deux-billets-pour-le-super-bowl-lxi-avec-les-vols-aller-retour-et-un-sejour-de-trois-nuits-a-lhotel",
+      "title": "Concours Gagnez deux billets pour le Super Bowl LXI avec les vols aller-retour et un séjour de trois nuits à l'hôtel! | Concours en ligne Québec",
+      "status": "à revoir",
+      "reason": "Règlement Mars derrière un contrôle d’âge"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/35658_concours-gagnez-un-voyage-en-grece",
+      "title": "Concours Gagnez un voyage en Grèce! | Concours en ligne Québec",
+      "status": "déjà affiché",
+      "reason": "La Belle Excuse"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/35629_concours-gagnez-216-000-en-voyages-de-reve-ou-lun-des-24-prix-secondaires-avec-passeport-de-reve-enfants-soleil",
+      "title": "Concours Gagnez 216 000$ en voyages de rêve ou l'un des 24 prix secondaires avec Passeport de rêve Enfants Soleil! | Concours en ligne Québec",
+      "status": "non retenu",
+      "reason": "Tirage avec billet payant"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/35307_concours-gagnez-des-vacances-a-orlando",
+      "title": "Concours Gagnez des vacances à Orlando! | Concours en ligne Québec",
+      "status": "à revoir",
+      "reason": "Règlement Tripadvisor inaccessible"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/34864_concours-gagnez-un-sejour-pour-deux-a-la-jamaique-au-bahia-principe-escape-runaway-bay-5",
+      "title": "Concours Gagnez un séjour pour deux à la Jamaïque au Bahia Principe Escape Runaway Bay 5! | Concours en ligne Québec",
+      "status": "à revoir",
+      "reason": "Page officielle sans règlement identifiable"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/34379_concours-gagnez-une-escapade-pour-deux-au-costa-rica",
+      "title": "Concours Gagnez une escapade pour deux au Costa Rica! | Concours en ligne Québec",
+      "status": "déjà affiché",
+      "reason": "Équipe St-Pierre"
+    },
+    {
+      "url": "https://concours-en-ligne.ca/concours-web/34322_concours-gagnez-un-voyage-en-train-panoramique-de-luxe-dans-les-rocheuses",
+      "title": "Concours Gagnez un voyage en train panoramique de luxe dans les Rocheuses! | Concours en ligne Québec",
+      "status": "à revoir",
+      "reason": "Tirage exact non confirmé dans le règlement Transitions"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-exzo-gagnez-un-voyage-pour-deux-a-san-francisco.html",
+      "title": "Concours EXZO - Gagnez un voyage pour deux à San Francisco - Québec Concours Gratuits",
+      "status": "doublon",
+      "reason": "Même concours que la piste 3"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-satq-gagnez-un-sejour-au-microtel-inn-suites-mont-tremblant.html",
+      "title": "Concours SATQ - Gagnez un séjour au Microtel Inn & Suites Mont-Tremblant - Québec Concours Gratuits",
+      "status": "ajouté",
+      "reason": "Règlement Microtel confirmé"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-bastien-carriere-gagnez-une-escapade-bien-etre-pour-deux-a-saint-sauveur.html",
+      "title": "Concours Bastien Carrière - Gagnez une escapade bien-être pour deux à Saint-Sauveur - Québec Concours Gratuits",
+      "status": "à revoir",
+      "reason": "Règlement officiel et tirage non accessibles"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/gagnez-5-voyages-en-floride-de-4-500-chacun.html",
+      "title": "Gagnez 5 voyages en Floride de 4 500 $ chacun - Québec Concours Gratuits",
+      "status": "doublon",
+      "reason": "Même concours que la piste 14"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/gagnez-un-voyage-en-train-de-luxe-dans-les-rocheuses-16-000.html",
+      "title": "Gagnez un voyage en train de luxe dans les Rocheuses (16 000 $) - Québec Concours Gratuits",
+      "status": "doublon",
+      "reason": "Même concours que la piste 25"
+    },
+    {
+      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/gagnez-3-sejours-de-ski-de-7500-chacun-concours-halls.html",
+      "title": "Gagnez 3 séjours de ski de 7500 $ chacun - Concours Halls - Québec Concours Gratuits",
+      "status": "doublon",
+      "reason": "Même concours que la piste 5"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/24/win-a-travel-voucher-valued-at-5000-28/",
+      "title": "Win a travel voucher valued at $5,000 – Contest Canada",
+      "status": "déjà affiché",
+      "reason": "AIRA+"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/24/win-1-of-3-2-night-accommodation-packages-at-manoir-du-lac-william-in-quebec-with-activity-package-valued-at-1250/",
+      "title": "Win 1 of 3 2-night accommodation packages at Manoir du lac William in Quebec with activity package valued at $1,250 – Contest Canada",
+      "status": "à revoir",
+      "reason": "Règlement Manoir du lac William inaccessible au collecteur"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/22/win-1-of-2-3-night-trips-to-new-york-city-with-flights-hotel-cash-2027-nhl-all-star-tickets-valued-at-8500/",
+      "title": "Win 1 of 2 3-night trips to New York City, with flights, hotel, cash & 2027 NHL All-star tickets valued at $8,500 – Contest Canada",
+      "status": "non retenu",
+      "reason": "Québec exclu par le règlement Tylenol"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/22/win-a-1-week-summer-camp-accommodation-package-at-muskoka-woods-ontario-valued-at-2250/",
+      "title": "Win a 1-week summer camp accommodation package at Muskoka Woods, Ontario valued at $2,250 – Contest Canada",
+      "status": "non retenu",
+      "reason": "Réservé à l’Ontario selon le répertoire"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/20/win-1-of-2-2-night-trips-to-toronto-with-flights-hotel-raptors-tickets-valued-at-3500-or-1-of-680-pairs-of-raptors-tickets-valued-at-500/",
+      "title": "Win 1 of 2 2-night trips to Toronto, with flights, hotel & Raptors tickets valued at $3,500 or 1 of 680 pairs of Raptors tickets valued at $500 – Contest Canada",
+      "status": "à revoir",
+      "reason": "Rogers : deux tirages, ventilation des prix à intégrer"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/19/win-a-3-person-heli-skiing-package-valued-at-19472-or-a-3-night-trip-to-utah-valued-at-14961-or-a-7125-travel-voucher/",
+      "title": "Win a 3-person heli-skiing package valued at $19,472 or a 3-night trip to Utah valued at $14,961 or a $7,125 travel voucher – Contest Canada",
+      "status": "à revoir",
+      "reason": "Admissibilité Québec non confirmée"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/19/win-a-3-night-trip-to-europe-with-flights-hotel-cash-valued-at-7000-or-1-of-108-terrys-chocolate-gift-cards-valued-at-28/",
+      "title": "Win a 3-night trip to Europe with flights, hotel & cash valued at $7,000 or 1 of 108 Terry’s Chocolate gift cards valued at $28 – Contest Canada",
+      "status": "à revoir",
+      "reason": "Règlement Terry’s inaccessible au collecteur"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/20/win-1-of-2-2-night-trips-to-toronto-with-flights-hotel-raptors-tickets-valued-at-3500-or-1-of-680-pairs-of-raptors-tickets-valued-at-500/comment-page-1/",
+      "title": "Win 1 of 2 2-night trips to Toronto, with flights, hotel & Raptors tickets valued at $3,500 or 1 of 680 pairs of Raptors tickets valued at $500 – Contest Canada",
+      "status": "doublon",
+      "reason": "Même concours que la piste 36"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/10/20/win-a-5-night-trip-to-orlando-florida-for-4-people-with-flights-hotel-disney-experience-valued-at-15202/comment-page-1/",
+      "title": "Win a 5-night trip to Orlando, Florida for 4-people with flights, hotel & Disney Experience valued at $15,202 – Contest Canada",
+      "status": "à revoir",
+      "reason": "Tirage W Network non confirmé"
+    },
+    {
+      "url": "https://www.contestcanada.net/2026/12/11/win-a-1-week-all-inclusive-trip-to-cancun-mexico-valued-at-4470-or-1-of-6-suitcases-valued-at-200/comment-page-1/",
+      "title": "Win a 1-week all-inclusive trip to Cancun, Mexico valued at $4,470 or 1 of 6 suitcases valued at $200 – Contest Canada",
+      "status": "expiré",
+      "reason": "Clôture indiquée le 20 décembre, page officielle sans concours actif confirmé"
+    },
+    {
+      "url": "https://www.contestscoop.com/win-vacation-trips/",
+      "title": "Travel Contests in Canada丨Win trips and Vacations (2026)",
+      "status": "répertoire",
+      "reason": "Index de recherche, pas un concours"
+    },
+    {
+      "url": "https://www.contestscoop.com/win-trip-to-tahiti-french-polynesia/",
+      "title": "Win a Trip to Mo’orea, Tahiti French Polynesia • Contest Scoop",
+      "status": "à revoir",
+      "reason": "Règlement Coral Gardeners et tirage non confirmés"
+    },
+    {
+      "url": "https://www.contestscoop.com/win-cruise/",
+      "title": "Win a Cruise Contests Canada 2027 Cruise Vacations",
+      "status": "répertoire",
+      "reason": "Index de recherche, pas un concours"
+    },
+    {
+      "url": "https://www.contestscoop.com/win-trip-juno-awards/",
+      "title": "Junos Award Contest: Win Trip to 2027 Junos in Winnipeg, Manitoba • Contest Scoop",
+      "status": "à revoir",
+      "reason": "Règlement JUNO et tirage non confirmés"
+    },
+    {
+      "url": "https://www.contestscoop.com/win-vacation-trips/page/2/",
+      "title": "Travel Contests in Canada丨Win trips and Vacations (2026)",
+      "status": "répertoire",
+      "reason": "Pagination de répertoire, pas un concours"
+    }
+  ]
+}
