@@ -156,3 +156,25 @@ class MultiDrawTests(unittest.TestCase):
   self.assertEqual(r["drawDates"],["2027-01-25","2027-04-01"]);self.assertEqual(r["drawAt"],"2027-04-01");self.assertEqual(r["participation"]["mode"],"once")
   p.text[0]=p.text[0].replace("Tirage intermédiaire le 25 january, 2027.","")
   self.assertIsNone(rule_record(p,p,src,url,url,NOW))
+
+class PromotionWatchTests(unittest.TestCase):
+ def test_reviewed_booking_window(self):
+  from collect import reviewed_promotion
+  src=dict(SRC,kind='promotion',promotion_review={'title':'Vols en solde','description':'Rabais vérifié','required':[r'20 % de rabais'],'booking':r'reservation du {DATE} au {DATE}'})
+  p=Page();p.feed('<h1>Vols : 20 % de rabais</h1><p>Réservation du 20 décembre 2026 au 31 décembre 2026.</p>')
+  self.assertIsNotNone(reviewed_promotion(p,src,'https://example.test/a',NOW))
+  self.assertIsNone(reviewed_promotion(p,src,'https://example.test/a',dt.datetime(2027,1,1,tzinfo=TZ)))
+  self.assertIsNone(reviewed_promotion(p,src,'https://example.test/a',dt.datetime(2026,12,19,tzinfo=TZ)))
+ def test_strict_requires_booking(self):
+  from collect import strict_promotion
+  p=Page();p.feed('<h1>Vols en solde : 20 % de rabais</h1><p>Voyagez le 31 décembre 2026.</p>')
+  self.assertIsNone(strict_promotion(p,SRC,'https://example.test/a',NOW))
+ def test_rotation_covers_sources(self):
+  from collect import rotating_promotion_sources
+  src=[dict(watch=True,id=i) for i in range(39)]
+  seen={x['id'] for h in (6,10,14,18,22) for x in rotating_promotion_sources(src,NOW.replace(hour=h))}
+  self.assertEqual(seen,set(range(39)))
+ def test_links_restrict_hosts(self):
+  from collect import promo_links
+  p=Page();p.feed('<a href="/offers/boxing-week">Offre</a><a href="https://outside.test/offers/boxing">Autre</a>')
+  self.assertEqual(promo_links(p,{'hosts':['example.test']},'https://example.test/offers'),['https://example.test/offers/boxing-week'])
