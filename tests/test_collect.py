@@ -97,3 +97,24 @@ class Test(unittest.TestCase):
   row=rule_record(p,r,src,"https://example.test/a","https://example.test/rules",NOW)
   self.assertIsNotNone(row);self.assertIn("23:59",row["endAt"]);self.assertEqual(draw_date(r,row["endAt"]),"2027-01-07");self.assertEqual(participation_policy(r)["mode"],"conditional")
 if __name__=='__main__':unittest.main()
+
+class ReviewedCampaignTests(unittest.TestCase):
+ def setUp(self):
+  self.page=Page();self.page.text=["Escapade exemple"]
+  self.rules=Page();self.rules.text=["Escapade exemple. Résidents du Québec. Aucun achat requis. Prix : séjour de deux nuits. Début le 1 décembre 2026. Fin le 31 décembre 2026 à 23 h 59. Tirage vers le 5 janvier 2027. Une participation par personne."]
+  self.src=dict(SRC,campaign="Escapade exemple",label="Concours voyage exemple",review={
+   "required":[r"residents du quebec",r"aucun achat requis",r"prix : sejour"],
+   "start":r"debut le {DATE}","end":r"fin le {DATE}","draw":r"tirage vers le {DATE}",
+   "time_confirmed":r"fin le {DATE} a 23 h 59","approx":r"tirage vers le","once":r"une participation par personne"})
+ def row(self):
+  return rule_record(self.page,self.rules,self.src,"https://example.test/contest","https://example.test/rules",NOW)
+ def test_reviewed_success(self):
+  r=self.row();self.assertIsNotNone(r);self.assertEqual(r["drawAt"],"2027-01-05");self.assertTrue(r["drawApprox"]);self.assertEqual(r["participation"]["mode"],"once")
+ def test_reviewed_removed_when_rule_changes(self):
+  for original,replacement in [("Aucun achat requis.",""),("Tirage vers le 5 janvier 2027.",""),("31 décembre 2026","23 décembre 2026")]:
+   old=self.rules.text[0];self.rules.text[0]=old.replace(original,replacement);self.assertIsNone(self.row());self.rules.text[0]=old
+ def test_reviewed_unrelated_page(self):
+  self.page.text=["Other campaign"];self.assertIsNone(self.row())
+ def test_index_and_comment_pages_ignored(self):
+  p=Page();p.feed('<a href="/win-vacation-trips/">Index</a><a href="/win-vacation-trips/page/2/">Page</a><a href="/win-trip/comment-page-1/">Comment</a>')
+  self.assertEqual(directory_links(p,{"hosts":["example.test"]},"https://example.test"),[])
