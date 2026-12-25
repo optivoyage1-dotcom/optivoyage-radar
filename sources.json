@@ -364,5 +364,160 @@
     ],
     "discover": true,
     "img": "coach"
+  },
+  {
+    "name": "Daily Contests Canada — voyages Québec",
+    "kind": "directory",
+    "url": "https://dailycontests.ca/travel-vacations/?dc_province=qc",
+    "hosts": [
+      "dailycontests.ca",
+      "www.dailycontests.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Contest Canada — voyages",
+    "kind": "directory",
+    "url": "https://www.contestcanada.net/category/travel-contests/",
+    "hosts": [
+      "www.contestcanada.net",
+      "contestcanada.net"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Contest Canada — Québec",
+    "kind": "directory",
+    "url": "https://www.contestcanada.net/tag/quebec-contests/",
+    "hosts": [
+      "www.contestcanada.net",
+      "contestcanada.net"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Contest Scoop — voyages",
+    "kind": "directory",
+    "url": "https://www.contestscoop.com/win-vacation-trips/",
+    "hosts": [
+      "www.contestscoop.com",
+      "contestscoop.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "ConcoursEnLigne.ca — voyages",
+    "kind": "directory",
+    "url": "https://www.concoursenligne.ca/voyages/",
+    "hosts": [
+      "www.concoursenligne.ca",
+      "concoursenligne.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Prix du jour — voyages et séjours",
+    "kind": "directory",
+    "url": "https://prixdujour.ca/voyages-sejours/",
+    "hosts": [
+      "prixdujour.ca",
+      "www.prixdujour.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Circulaire en ligne — concours Québec",
+    "kind": "directory",
+    "url": "https://www.circulaire-en-ligne.ca/concours-web-quebec",
+    "hosts": [
+      "www.circulaire-en-ligne.ca",
+      "circulaire-en-ligne.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "ContestGirl — Canada",
+    "kind": "directory",
+    "url": "https://www.contestgirl.com/",
+    "hosts": [
+      "www.contestgirl.com",
+      "contestgirl.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Équipe St-Pierre — immobilier",
+    "kind": "contest",
+    "url": "https://equipestpierre.com/concours-voyage/",
+    "hosts": [
+      "equipestpierre.com",
+      "www.equipestpierre.com"
+    ],
+    "discover": false,
+    "img": "resort"
+  },
+  {
+    "name": "AIRA+ — chauffage et climatisation",
+    "kind": "contest",
+    "url": "https://airaplus.ca/concours-voyage-2026/",
+    "hosts": [
+      "airaplus.ca",
+      "www.airaplus.ca"
+    ],
+    "discover": false,
+    "rules_url": "https://airaplus.ca/concours-voyage-2026/reglements/",
+    "campaign": "voyage de rêve aira+",
+    "label": "Concours : gagnez un crédit voyage de 5 000 $",
+    "img": "resort"
+  },
+  {
+    "name": "MIA Bijoux",
+    "kind": "contest",
+    "url": "https://mia-bijoux.ca/fr/pages/contest",
+    "hosts": [
+      "mia-bijoux.ca",
+      "www.mia-bijoux.ca"
+    ],
+    "discover": false,
+    "rules_url": "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
+    "campaign": "grèce",
+    "label": "Concours : voyage en Grèce de 10 000 $",
+    "img": "europe"
+  },
+  {
+    "name": "Krown — antirouille",
+    "kind": "contest",
+    "url": "https://winatrip.krown.com/",
+    "hosts": [
+      "winatrip.krown.com",
+      "www.winatrip.krown.com"
+    ],
+    "discover": false,
+    "img": "resort"
+  },
+  {
+    "name": "Coca-Cola Canada",
+    "kind": "contest",
+    "url": "https://www.coca-cola.com/ca/fr/offres/portefeuille/the-des-fetes-2026",
+    "hosts": [
+      "www.coca-cola.com",
+      "coca-cola.com"
+    ],
+    "discover": false,
+    "img": "coach",
+    "rules_url": "https://www.coca-cola.com/ca/fr/legal/the-des-fetes-2026",
+    "campaign": "peace tea",
+    "label": "Concours : gagnez un voyage au Canada avec Coca-Cola"
+  },
+  {
+    "name": "CF Montréal",
+    "kind": "contest",
+    "url": "https://www.cfmontreal.com/concours_airtransat",
+    "hosts": [
+      "www.cfmontreal.com",
+      "cfmontreal.com"
+    ],
+    "discover": false,
+    "img": "resort"
   }
 ]
