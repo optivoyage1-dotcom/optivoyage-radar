@@ -1,5 +1,5 @@
 import datetime as dt, unittest
-from collect import Page,make_record,TZ,deduplicate,directory_links,rule_record,draw_date
+from collect import Page,make_record,TZ,deduplicate,directory_links,rule_record,draw_date,participation_policy
 NOW=dt.datetime(2026,12,24,12,tzinfo=TZ)
 SRC={'name':'Source de test','kind':'contest'}
 def run(s,kind='contest'):
@@ -57,4 +57,12 @@ class Test(unittest.TestCase):
    p=Page();p.text=[sentence];self.assertEqual(draw_date(p,"2027-03-30T00:00:00-04:00"),"2027-03-31")
   p=Page();p.text=["Tirage le 31 mars 2027 et tirage le 1er avril 2027"];self.assertIsNone(draw_date(p,"2027-03-30T00:00:00-04:00"))
   p.text=["Le gagnant doit voyager avant le 31 mars 2027"];self.assertIsNone(draw_date(p,"2027-03-30T00:00:00-04:00"))
+ def test_participation_frequency(self):
+  tests=[("Limite d'un (1) bulletin de participation électronique par personne, par jour.","","daily"),("Une (1) participation par personne est permise pendant toute la durée du Concours.","","once"),("Les participations sont limitées à une participation par personne.","","once"),("Limite d'inscription : une inscription par personne par adresse de courriel valide pour toute la durée du concours.","","once"),("Limite d’une (1) participation par formulaire de participation par personne, pour un maximum de 7 participations.","Groupe Voyages Québec","forms"),("Une seule participation sans achat est permise par personne pendant toute la durée du concours.","Pièces d’auto Supra-Z","conditional"),("Une participation par personne par semaine.","","weekly"),("Dix chances de gagner!","","unknown")]
+  for phrase,source,mode in tests:
+   p=Page();p.text=[phrase]
+   self.assertEqual(participation_policy(p,source)["mode"],mode,phrase)
+ def test_conflicting_frequency(self):
+  p=Page();p.text=["Une participation par personne par jour. Une participation par personne est permise pendant toute la durée du concours."]
+  self.assertEqual(participation_policy(p)["mode"],"unknown")
 if __name__=='__main__':unittest.main()
