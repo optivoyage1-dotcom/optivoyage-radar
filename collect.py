@@ -6,6 +6,7 @@ import html
 import json
 import re
 import time
+import subprocess
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -23,7 +24,7 @@ except ZoneInfoNotFoundError:
     # Windows without IANA zone data: timezone of the Quebec PC is used.
     TZ=dt.datetime.now().astimezone().tzinfo
 MAX_BYTES=2_000_000
-MAX_PAGES=45
+MAX_PAGES=58
 MONTHS={m:i for i,names in enumerate(["janvier janv january jan","fevrier fevr february feb","mars march mar","avril avr april apr","mai may","juin june jun","juillet juil july jul","aout august aug","septembre sept september sep","octobre oct october","novembre nov november","decembre dec december dec"],1) for m in names.split()}
 M="(?:"+"|".join(sorted(MONTHS,key=len,reverse=True))+")"
 DATE=r"(?:\d{1,2}\s*(?:er|st|nd|rd|th)?\s+"+M+r"\.?\s+20\d{2}|"+M+r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,)?\s+20\d{2})"
@@ -101,7 +102,7 @@ def make_record(page,src,url,now):
     close=None
     for m in END.finditer(t):
         if parse_date(m.group(1))!=days[0]:continue
-        h=re.match(r"\s*,?\s*(?:a\s+)?(\d{1,2})\s*h\s*(\d{2})\s*\(?(?:heure de l.est|he\b|hne\b|hae\b|heure du quebec)",t[m.end():])
+        h=re.match(r"\s*[,()]?\s*(?:a\s+)?(\d{1,2})\s*h\s*(\d{2})\s*[,()]?\s*(?:heure (?:avancee |normale )?de l.est|he\b|hne\b|hae\b|heure du quebec)",t[m.end():])
         if h and int(h[1])<24 and int(h[2])<60:close=dt.time(int(h[1]),int(h[2]))
     if close:end=dt.datetime.combine(days[0],close,tzinfo=TZ)
     if end<=now:return None
@@ -123,7 +124,7 @@ def make_record(page,src,url,now):
             candidate=urllib.parse.urljoin(url,href).split("#")[0]
             if valid_url(candidate) and urllib.parse.urlparse(candidate).hostname in src.get("hosts",[]) and re.search(r"reglement|rules|terms-and-conditions",norm(candidate)):
                 rules=candidate;break
-        obj.update(rules=rules,entry="Sans achat requis" if re.search(r"aucun achat requis|sans achat obligatoire|no purchase necessary",t) else "Conditions sur la source",draw="Voir le règlement")
+        obj.update(rules=rules,entry="Sans achat requis" if re.search(r"aucun achat (?:n.est )?requis|sans achat obligatoire|no purchase necessary",t) else "Conditions sur la source",draw="Voir le règlement")
     return obj
 def get_page(url,allowed):
     if not valid_url(url) or urllib.parse.urlparse(url).hostname not in allowed:raise ValueError("URL hors périmètre")
@@ -146,6 +147,46 @@ def permitted(url):
             robots[origin]=True if e.code==404 else False
         except Exception:robots[origin]=False
     rp=robots[origin]; return rp if isinstance(rp,bool) else rp.can_fetch(UA,url)
+
+def rule_record(page, rules, src, url, rule_url, now):
+    """Only a curated official campaign whose identity is visible in BOTH documents."""
+    marker=norm(src["campaign"])
+    page_text=norm(" ".join(page.text))
+    rule_text=norm(" ".join(rules.text))
+    if marker not in page_text or marker not in rule_text or INVALID.search(page_text):
+        return None
+    if not (TRAVEL.search(rule_text) and PRIZE.search(rule_text)):
+        return None
+    # Retain only contest-specific expiry statements, not redemption/travel dates.
+    period=re.search(r"(?:periode|duree) du concours.{0,850}?(?=\b(?:admissibilite|eligibilite|modalites de participation|comment participer|description des prix)\b)",rule_text)
+    evidence=period.group(0) if period else rule_text
+    if not END.search(evidence) and not RANGE.search(evidence):return None
+    verified=Page()
+    verified.heads=[src["label"]]
+    verified.text=[src["label"],evidence, "aucun achat requis" if re.search(r"aucun achat (?:n.est )?requis|no purchase necessary",rule_text) else ""]
+    result=make_record(verified,src,url,now)
+    if result:
+        result["rules"]=rule_url
+        result["desc"]="Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix."
+    return result
+
+def get_rules(url, allowed):
+    if not valid_url(url) or urllib.parse.urlparse(url).hostname not in allowed or not permitted(url):
+        raise ValueError("règlement hors périmètre ou robots interdit")
+    req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/pdf,text/html"})
+    with urllib.request.urlopen(req,timeout=12) as response:
+        final=response.geturl()
+        if not valid_url(final) or urllib.parse.urlparse(final).hostname not in allowed:raise ValueError("redirection du règlement hors périmètre")
+        data=response.read(MAX_BYTES+1)
+        if len(data)>MAX_BYTES:raise ValueError("règlement trop volumineux")
+        if data.startswith(b"%PDF"):
+            result=subprocess.run(["pdftotext","-enc","UTF-8","-","-"],input=data,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=10,check=True)
+            page=Page();page.text=[result.stdout.decode("utf-8","replace")]
+        elif "html" in response.headers.get("Content-Type","").lower():
+            page=Page();page.feed(data.decode(response.headers.get_content_charset() or "utf-8","replace"))
+        else:raise ValueError("format du règlement non reconnu")
+        return page,final
+
 def deduplicate(records):
     out={}; aliases={"/fr/toutes-les-offres/solde-des-fetes-forfaits":"acv-boxing-week","/en/all-deals/boxing-week-packages":"acv-boxing-week"}
     for r in records:
@@ -162,13 +203,14 @@ def directory_links(page,src,base):
         parsed=urllib.parse.urlparse(u)
         if not valid_url(u) or parsed.hostname not in src["hosts"]:continue
         path=parsed.path.lower()
+        if re.search(r"/concours/(?:voyages|croisieres)/?$",path):continue
         if not re.search(r"concours-(?:gagnez|gagner|win)|concours-voyages/concours-|/concours/[^/]+|/concours-web/\d+_",path):continue
         if not (TRAVEL.search(norm(path.replace("-"," ").replace("_"," "))) or ("/concours-web/categories/voyages" in base and re.search(r"/concours-web/\d+_",path))):continue
         results[u]=True
         if len(results)>=20:break
     return list(results)
 def run():
-    now=dt.datetime.now(TZ);queue=json.loads((ROOT/"sources.json").read_text(encoding="utf-8")); seen=set(); records=[];report=[];discovery=[]
+    now=dt.datetime.now(TZ);queue=json.loads((ROOT/"sources.json").read_text(encoding="utf-8")); seen=set(); records=[];report=[];discovery=[];rule_cache={}
     while queue and len(seen)<MAX_PAGES:
         src=queue.pop(0); url=src["url"]
         if url in seen:continue
@@ -194,6 +236,15 @@ def run():
                 report.append({"source":src["name"],"status":"répertoire consulté","candidates":len(links)})
                 continue
             row=make_record(page,src,final,now)
+            if src.get("rules_url"):
+                try:
+                    ru=src["rules_url"]
+                    if ru not in rule_cache:rule_cache[ru]=get_rules(ru,set(src.get("rules_hosts",src["hosts"])))
+                    rules,rule_final=rule_cache[ru]
+                    row=rule_record(page,rules,src,final,rule_final,now)
+                except Exception as e:
+                    row=None
+                    report.append({"source":src["name"],"status":"règlement non vérifié","reason":str(e)[:140]})
             if row:records.append(row)
             report.append({"source":src["name"],"status":"confirmée" if row else "aucune offre datée clairement reconnue"})
             # Discovery is intentionally bounded and restricted to official provider domains.
