@@ -33,4 +33,9 @@ class Test(unittest.TestCase):
  def test_directory_candidates_not_offers(self):
   p=Page();p.feed('<a href="/concours-gagnez-un-voyage/">Voyage</a><a href="/concours-gagnez-une-tv/">TV</a><a href="https://untrusted.test/concours-gagnez-un-voyage/">Voyage</a>')
   self.assertEqual(directory_links(p,{'hosts':['directory.test']},'https://directory.test/'),['https://directory.test/concours-gagnez-un-voyage/'])
+ def test_other_directory_patterns(self):
+  p=Page();p.feed('<a href="/concours/gagnez-un-voyage">Voyage</a><a href="/concours/gagnez-une-tv">TV</a>')
+  self.assertEqual(directory_links(p,{'hosts':['directory.test']},'https://directory.test/concours'),['https://directory.test/concours/gagnez-un-voyage'])
+  p=Page();p.feed('<a href="/concours-web/36569_concours-radio-canada">Radio</a><a href="/concours-web/categories/voyages">Index</a>')
+  self.assertEqual(directory_links(p,{'hosts':['directory.test']},'https://directory.test/concours-web/categories/voyages'),['https://directory.test/concours-web/36569_concours-radio-canada'])
 if __name__=='__main__':unittest.main()
