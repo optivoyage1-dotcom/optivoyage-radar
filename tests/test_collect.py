@@ -1,5 +1,5 @@
 import datetime as dt, unittest
-from collect import Page,make_record,TZ,deduplicate,directory_links
+from collect import Page,make_record,TZ,deduplicate,directory_links,rule_record
 NOW=dt.datetime(2026,12,24,12,tzinfo=TZ)
 SRC={'name':'Source de test','kind':'contest'}
 def run(s,kind='contest'):
@@ -38,4 +38,18 @@ class Test(unittest.TestCase):
   self.assertEqual(directory_links(p,{'hosts':['directory.test']},'https://directory.test/concours'),['https://directory.test/concours/gagnez-un-voyage'])
   p=Page();p.feed('<a href="/concours-web/36569_concours-radio-canada">Radio</a><a href="/concours-web/categories/voyages">Index</a>')
   self.assertEqual(directory_links(p,{'hosts':['directory.test']},'https://directory.test/concours-web/categories/voyages'),['https://directory.test/concours-web/36569_concours-radio-canada'])
+ def test_rules_crosscheck(self):
+  p=Page();p.feed("<h1>La Grèce de La Belle Excuse</h1>")
+  r=Page();r.feed("<h1>La Grèce de La Belle Excuse</h1><p>Aucun achat requis. Période du concours : Le concours débute le 1er octobre 2026 et se termine le 31 janvier 2027 à 23 h 59, heure de l’Est (HE). Admissibilité. Prix : voyage pour deux en Grèce. Utilisation avant le 1er juin 2028.</p>")
+  src=dict(SRC,campaign="La Grèce de La Belle Excuse",label="Concours : gagnez un voyage en Grèce")
+  out=rule_record(p,r,src,"https://example.test/a","https://example.test/rules",NOW)
+  self.assertIsNotNone(out);self.assertIn("23:59",out["endAt"]);self.assertEqual(out["entry"],"Sans achat requis")
+  self.assertIsNone(rule_record(p,r,dict(src,campaign="autre campagne"),"https://example.test/a","https://example.test/rules",NOW))
+  self.assertIsNone(rule_record(p,r,src,"https://example.test/a","https://example.test/rules",dt.datetime(2027,2,1,tzinfo=TZ)))
+ def test_pdf_style_gvq(self):
+  p=Page();p.feed("<h1>Gagnez 2 billets d’avion Air Canada</h1>")
+  r=Page();r.text=["Concours des Fêtes - Gagnez 2 billets d'avion Air Canada! PÉRIODE DU CONCOURS Le concours débute le 8 décembre 2026 et se termine le 31 décembre 2026 à 23h59, heure avancée de l’Est. ADMISSIBILITÉ. Aucun achat n’est requis. Prix : deux billets d’avion."]
+  src=dict(SRC,campaign="Gagnez 2 billets d'avion Air Canada",label="Concours : gagnez 2 billets d’avion Air Canada")
+  out=rule_record(p,r,src,"https://example.test/a","https://example.test/rules.pdf",NOW)
+  self.assertIsNotNone(out);self.assertIn("23:59",out["endAt"])
 if __name__=='__main__':unittest.main()
