@@ -454,7 +454,10 @@
       "www.equipestpierre.com"
     ],
     "discover": false,
-    "img": "resort"
+    "img": "resort",
+    "rules_url": "https://equipestpierre.com/concours-voyage/",
+    "campaign": "escapade au costa rica",
+    "label": "Concours : gagnez un voyage au Costa Rica de 5 000 $"
   },
   {
     "name": "AIRA+ — chauffage et climatisation",
@@ -481,7 +484,7 @@
     "discover": false,
     "rules_url": "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
     "campaign": "grèce",
-    "label": "Concours : voyage en Grèce de 10 000 $",
+    "label": "Concours : gagnez un voyage en Grèce de 10 000 $",
     "img": "europe"
   },
   {
