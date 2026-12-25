@@ -3,6 +3,7 @@ Fail closed: missing/ambiguous dates, access errors and unverified prizes are om
 """
 import datetime as dt
 import html
+import hashlib
 import json
 import re
 import time
@@ -24,18 +25,22 @@ except ZoneInfoNotFoundError:
     # Windows without IANA zone data: timezone of the Quebec PC is used.
     TZ=dt.datetime.now().astimezone().tzinfo
 MAX_BYTES=2_000_000
-MAX_PAGES=58
+MAX_PAGES=100
+MAX_RUNTIME=480
+MAX_DETAILS=18
 MONTHS={m:i for i,names in enumerate(["janvier janv january jan","fevrier fevr february feb","mars march mar","avril avr april apr","mai may","juin june jun","juillet juil july jul","aout august aug","septembre sept september sep","octobre oct october","novembre nov november","decembre dec december dec"],1) for m in names.split()}
 M="(?:"+"|".join(sorted(MONTHS,key=len,reverse=True))+")"
 DATE=r"(?:\d{1,2}\s*(?:er|st|nd|rd|th)?\s+"+M+r"\.?\s+20\d{2}|"+M+r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,)?\s+20\d{2})"
 END=re.compile(r"(?:se termine(?:ra)?(?:\s+le)?|prend fin(?:\s+le)?|date limite(?:\s+(?:d'inscription|pour inscription|de participation))?(?:\s+le)?\s*:?|fin du concours\s*:?|reserv(?:ez|er)\s+(?:d(?:'|’)ici(?:\s+le)?|avant(?:\s+le)?|au plus tard(?:\s+le)?)|book\s+by|booking\s+deadline|ends?(?:\s+on)?|closes?(?:\s+on)?|jusqu(?:'|’)au|jusqu(?:'|’)a\s+(?:\d{1,2}\s*h\s*\d{0,2}\s*\([^)]*\)\s+)?le)\s*[:\-]?\s*("+DATE+r")",re.I)
-RANGE=re.compile(r"(?:concours|contest)\s+(?:valide|ouvert|valid|open)\s+(?:du|from)\s*("+DATE+r")\s+(?:au|to)\s*("+DATE+r")",re.I)
+RANGE=re.compile(r"(?:(?:concours|contest)\s+(?:valide|ouvert|valid|open)|(?:periode|duree) du concours\s*:|(?:le )?concours se deroule)\s+(?:du|from)\s*("+DATE+r")\s+(?:au|to)\s*("+DATE+r")",re.I)
+PERIOD_TIMED=re.compile(r"(?:concours se deroule du|concours commence a)\s*(?:\d{1,2}\s*h\s*\d{2}.{0,65}?\ble\s+)?("+DATE+r").{0,100}?(?:jusqu'au|se termine(?: a \d{1,2}\s*h\s*\d{2}.{0,30}?\ble)?)\s*("+DATE+")",re.I)
+QC_EXCLUDED=re.compile(r"excluant (?:les residents? (?:du|de la province du) )?quebec|excluding (?:residents of )?quebec|residents of quebec are not eligible|residents? du quebec (?:ne sont pas admissibles|sont exclus)|except (?:for )?(?:residents of )?quebec")
 START=re.compile(r"(?:debute(?:ra)?(?:\s+le)?|commence(?:\s+le)?|starts?(?:\s+on)?|begins?(?:\s+on)?)\s*("+DATE+")",re.I)
 # Travel/prize words must appear together with an explicit contest or sale headline.
 TRAVEL=re.compile(r"\b(voyages?|vols?|billets? d'avion|sejours?|forfaits?|vacances|croisieres?|hotels?|chalets?|escapades?|excursions?|travel|flights?|vacations?|cruise|resort|getaway|trip|airfare|accommodation)\b")
 PROMO=re.compile(r"\b(promotion|aubaines?|rabais|economis|economies|solde|liquidation|offre|deal|sale|discount|save|savings|gratuit|offerte)\w*")
 CONTEST=re.compile(r"\b(concours|contest|giveaway|sweepstakes|gagnez|remportez|win)\b")
-PRIZE=re.compile(r"\b(gagnez|gagner|remportez|remporter|prix|credit voyage|win|prize|reward)\b")
+PRIZE=re.compile(r"\b(gagnez|gagner|remportez|remporter|prix|credit voyage|valeur de|win|prize|reward)\b")
 INVALID=re.compile(r"(concours termine|inscriptions? (?:sont )?cloturees?|promotion expiree|offre expiree|contest (?:is )?closed|contest ended|sale ended|aucun concours|aucune promotion|pas de promotions pour le moment|no current promotions)")
 GENERIC=re.compile(r"^(?:concours(?: de voyage)?|promotions?|offres(?: speciales)?|deals|contests?|travel deals|special offers|accueil|home|gagnez un voyage|offres de vols|vacances)\s*$")
 def norm(v):
@@ -71,12 +76,14 @@ class Page(HTMLParser):
         if self.heading is not None:self.heading.append(data)
         self.text.append(data)
 def valid_url(v):
-    u=urllib.parse.urlparse(v)
-    return u.scheme=="https" and bool(u.hostname) and not u.username and not u.password
+    try:
+        u=urllib.parse.urlparse(v)
+        return u.scheme=="https" and bool(u.hostname) and not u.username and not u.password and u.port in (None,443)
+    except ValueError:return False
 def make_record(page,src,url,now):
     raw=" ".join(" ".join(page.text).split())
     t=norm(raw)
-    if INVALID.search(t):return None
+    if INVALID.search(t) or (src["kind"]=="contest" and QC_EXCLUDED.search(t)):return None
     kind=src["kind"]
     if not TRAVEL.search(t):return None
     if kind=="contest" and not (CONTEST.search(t) and PRIZE.search(t)):return None
@@ -88,7 +95,7 @@ def make_record(page,src,url,now):
         if "jusqu" in m.group(0) and not re.search(r"(?:reservation|concours|offre|promotion|inscription|booking|book|participations? acceptees)\W{0,4}$",prefix):continue
         day=parse_date(m.group(1))
         if day:endings.append(day)
-    ranges=list(RANGE.finditer(t)) if kind=="contest" else []
+    ranges=[m for pattern in (RANGE,PERIOD_TIMED) for m in pattern.finditer(t)] if kind=="contest" else []
     for m in ranges:
         start_day,end_day=parse_date(m.group(1)),parse_date(m.group(2))
         if start_day and start_day>now.date():return None
@@ -104,6 +111,10 @@ def make_record(page,src,url,now):
         if parse_date(m.group(1))!=days[0]:continue
         h=re.match(r"\s*[,()]?\s*(?:a\s+)?(\d{1,2})\s*h\s*(\d{2})\s*[,()]?\s*(?:heure (?:avancee |normale )?de l.est|he\b|hne\b|hae\b|heure du quebec)",t[m.end():])
         if h and int(h[1])<24 and int(h[2])<60:close=dt.time(int(h[1]),int(h[2]))
+    for m in PERIOD_TIMED.finditer(t):
+        if parse_date(m.group(2))!=days[0]:continue
+        evidence=m.group(0)+" "+t[m.end():m.end()+60]
+        if re.search(r"23\s*h\s*59(?:\s*min\s*59\s*s)?\s*[,()]?\s*(?:he\b|heure de l.est)",evidence):close=dt.time(23,59)
     if close:end=dt.datetime.combine(days[0],close,tzinfo=TZ)
     if end<=now:return None
     heads=[h for h in page.heads if 6<len(h)<180 and not GENERIC.match(norm(h))]
@@ -126,10 +137,16 @@ def make_record(page,src,url,now):
                 rules=candidate;break
         obj.update(rules=rules,entry="Sans achat requis" if re.search(r"aucun achat (?:n.est )?requis|sans achat obligatoire|no purchase necessary",t) else "Conditions sur la source",draw="Voir le règlement")
     return obj
+class ScopedRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self,allowed):self.allowed=allowed
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if not valid_url(newurl) or urllib.parse.urlparse(newurl).hostname not in self.allowed:
+            raise ValueError("redirection hors périmètre")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
 def get_page(url,allowed):
     if not valid_url(url) or urllib.parse.urlparse(url).hostname not in allowed:raise ValueError("URL hors périmètre")
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"text/html,application/xhtml+xml"})
-    with urllib.request.urlopen(req,timeout=12) as r:
+    with urllib.request.build_opener(ScopedRedirect(allowed)).open(req,timeout=12) as r:
         final=r.geturl()
         if urllib.parse.urlparse(final).hostname not in allowed or not valid_url(final):raise ValueError("redirection hors périmètre")
         if "html" not in r.headers.get("Content-Type","").lower():raise ValueError("contenu non HTML")
@@ -148,12 +165,13 @@ def permitted(url):
         except Exception:robots[origin]=False
     rp=robots[origin]; return rp if isinstance(rp,bool) else rp.can_fetch(UA,url)
 
-DRAW_AFTER=re.compile(r"(?:\btirage(?: au sort)?(?: (?:du grand prix|final))?(?: (?:aura lieu|sera (?:effectue|realise|tenu)))?\s*(?:le|:)\s*|\b(?:gagnant(?:e)?|personne gagnante) sera (?:pigee?|selectionnee?) (?:le|en date du)\s*|\bdraw(?: will take place| will be held)? (?:on|:)\s*)(?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?("+DATE+")",re.I)
+DRAW_AFTER=re.compile(r"(?:\btirage(?: au sort)?(?: (?:du grand prix|final))?(?: (?:aura lieu|se tiendra|sera (?:effectue|realise|tenu)))?\s*(?::\s*)?(?:le\s*(?:ou vers le\s*)?)?|\b(?:gagnant(?:e)?|personne gagnante) sera (?:pigee?|selectionnee?) (?:le|en date du)\s*|\bdraw(?: will take place| will be held)? (?:on|:)\s*)(?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?("+DATE+")",re.I)
+DRAW_GRAND=re.compile(r"tirage du grand prix\s*:.{0,170}?\bdevoilee lors d.un evenement en direct le ("+DATE+")",re.I)
 DRAW_BEFORE=re.compile(r"\ble ("+DATE+r")(?:,? a \d{1,2}\s*h\s*\d{0,2}(?:\s*(?:he|hne|hae))?)?\s*,?\s*(?:un(?: \(1\))?|le) tirage(?: au sort)? sera (?:effectue|realise|tenu)",re.I)
 def draw_date(page, end_at):
     t=norm(" ".join(page.text))
     close=dt.datetime.fromisoformat(end_at).date()
-    dates={parse_date(m.group(1)) for pattern in (DRAW_AFTER,DRAW_BEFORE) for m in pattern.finditer(t)}
+    dates={parse_date(m.group(1)) for pattern in (DRAW_AFTER,DRAW_BEFORE,DRAW_GRAND) for m in pattern.finditer(t)}
     dates={d for d in dates if d and d>=close}
     return next(iter(dates)).isoformat() if len(dates)==1 else None
 
@@ -163,11 +181,11 @@ def participation_policy(page, source=""):
     t=norm(" ".join(page.text))
     if source=="Groupe Voyages Québec" and re.search(r"une?\s*\(1\) participation par formulaire de participation par personne",t) and re.search(r"maximum\s+(?:de\s+)?(?:sept\s*\(7\)|7) participations",t):
         return {"mode":"forms","max":7}
-    if source=="Pièces d’auto Supra-Z" and re.search(r"une seule participation sans achat est permise par personne",t):
+    if re.search(r"une seule participation sans achat est permise par personne",t):
         return {"mode":"conditional"}
-    one=r"(?:une?\s*\(1\)|une? seule|une?|1|one\s*\(1\)|one|single)"
+    one=r"(?:une?\s*\(1\)(?: seule)?|une? seule|une?|1|one\s*\(1\)|one|single)"
     entry=r"(?:bulletin de participation(?: electronique)?|participation|inscription|entry)"
-    day=bool(re.search(r"\b"+one+r"\s+"+entry+r"\s+(?:par personne\s*,?\s*)?(?:par jour|per day|daily)\b",t) or re.search(r"\b"+one+r"\s+entry per (?:person|entrant) per day\b",t))
+    day=bool(re.search(r"\b"+one+r"\s+"+entry+r"\s+(?:par (?:personne|participant)\s*,?\s*(?:et\s+)?)?(?:par jour|per day|daily)\b",t) or re.search(r"\b"+one+r"\s+entry per (?:person|entrant) per day\b",t))
     week=bool(re.search(r"\b"+one+r"\s+"+entry+r"\s+(?:par personne\s*,?\s*)?(?:par semaine|per week)\b",t))
     once=bool(re.search(r"\b"+one+r"\s+"+entry+r"\s+(?:par personne|per (?:person|entrant))(?!\s*[,;]?\s*(?:par jour|par semaine|per day|per week))(?=\s*(?:[.,;]|est permise|pour toute|pendant toute|par adresse|during|for the|$))",t))
     if sum((day,week,once))>1:return {"mode":"unknown"}
@@ -181,14 +199,14 @@ def rule_record(page, rules, src, url, rule_url, now):
     marker=norm(src["campaign"])
     page_text=norm(" ".join(page.text))
     rule_text=norm(" ".join(rules.text))
-    if marker not in page_text or marker not in rule_text or INVALID.search(page_text):
+    if marker not in page_text or marker not in rule_text or INVALID.search(page_text) or QC_EXCLUDED.search(rule_text):
         return None
     if not (TRAVEL.search(rule_text) and PRIZE.search(rule_text)):
         return None
     # Retain only contest-specific expiry statements, not redemption/travel dates.
     period=re.search(r"(?:periode|duree) du concours.{0,850}?(?=\b(?:admissibilite|eligibilite|modalites de participation|comment participer|description des prix)\b)",rule_text)
-    evidence=period.group(0) if period else rule_text
-    if not END.search(evidence) and not RANGE.search(evidence):return None
+    evidence=period.group(0) if period and any(pattern.search(period.group(0)) for pattern in (END,RANGE,PERIOD_TIMED)) else rule_text
+    if not any(pattern.search(evidence) for pattern in (END,RANGE,PERIOD_TIMED)):return None
     verified=Page()
     verified.heads=[src["label"]]
     verified.text=[src["label"],evidence, "aucun achat requis" if re.search(r"aucun achat (?:n.est )?requis|no purchase necessary",rule_text) else ""]
@@ -202,7 +220,7 @@ def get_rules(url, allowed):
     if not valid_url(url) or urllib.parse.urlparse(url).hostname not in allowed or not permitted(url):
         raise ValueError("règlement hors périmètre ou robots interdit")
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/pdf,text/html"})
-    with urllib.request.urlopen(req,timeout=12) as response:
+    with urllib.request.build_opener(ScopedRedirect(allowed)).open(req,timeout=12) as response:
         final=response.geturl()
         if not valid_url(final) or urllib.parse.urlparse(final).hostname not in allowed:raise ValueError("redirection du règlement hors périmètre")
         data=response.read(MAX_BYTES+1)
@@ -232,14 +250,38 @@ def directory_links(page,src,base):
         if not valid_url(u) or parsed.hostname not in src["hosts"]:continue
         path=parsed.path.lower()
         if re.search(r"/concours/(?:voyages|croisieres)/?$",path):continue
-        if not re.search(r"concours-(?:gagnez|gagner|win)|concours-voyages/concours-|/concours/[^/]+|/concours-web/\d+_",path):continue
+        if not re.search(r"concours-(?:gagnez|gagner|win)|concours-voyages/concours-|/concours/[^/]+|/concours-web/\d+_|/(?:win|enter|gagnez|gagner|remportez|contest|giveaway)-",path):continue
         if not (TRAVEL.search(norm(path.replace("-"," ").replace("_"," "))) or ("/concours-web/categories/voyages" in base and re.search(r"/concours-web/\d+_",path))):continue
+        u=urllib.parse.urlunparse(parsed._replace(query="",fragment=""))
         results[u]=True
-        if len(results)>=20:break
+        if len(results)>=60:break
     return list(results)
+def official_leads(page, base, sources):
+    """A directory is a lead, not proof. Only reviewed organizer domains are followed."""
+    result=[]
+    for href in page.links:
+        u=urllib.parse.urljoin(base,href).split("#")[0]
+        if not valid_url(u):continue
+        parsed=urllib.parse.urlparse(u)
+        if not re.search(r"concours|contest|giveaway|sweepstakes|winatrip|/win(?:/|$)|gagnez",parsed.path,re.I):continue
+        for src in sources:
+            if src["kind"]!="contest" or parsed.hostname not in src["hosts"]:continue
+            # Campaign-specific rules never carry over to other pages.
+            new={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign")}
+            new.update(url=urllib.parse.urlunparse(parsed._replace(query="",fragment="")),discover=False)
+            result.append(new);break
+    return result
 def run():
+    started=time.monotonic()
     now=dt.datetime.now(TZ);queue=json.loads((ROOT/"sources.json").read_text(encoding="utf-8")); seen=set(); records=[];report=[];discovery=[];rule_cache={}
-    while queue and len(seen)<MAX_PAGES:
+    sources=list(queue); detail_pool={}; detail_count=0
+    while (queue or detail_pool) and len(seen)<MAX_PAGES and time.monotonic()-started<MAX_RUNTIME:
+        if not queue:
+            if detail_count>=MAX_DETAILS:break
+            # Rotate the leads daily and across the five scheduled scans.
+            slot=now.strftime("%Y-%m-%d")+str(now.hour//4)
+            key=min(detail_pool,key=lambda u:hashlib.sha256((slot+u).encode()).hexdigest())
+            queue.append(detail_pool.pop(key));detail_count+=1
         src=queue.pop(0); url=src["url"]
         if url in seen:continue
         seen.add(url)
@@ -261,7 +303,17 @@ def run():
             if src["kind"]=="directory":
                 links=directory_links(page,src,final)
                 discovery.extend({"directory":src["name"],"url":u,"status":"À vérifier auprès de l’organisateur"} for u in links)
+                for u in links:
+                    if u not in seen:detail_pool[u]=dict(src,url=u,kind="directory_detail",discover=False)
+                for entry in official_leads(page,final,sources):
+                    if entry["url"] not in seen and not any(c["url"]==entry["url"] for c in queue):queue.append(entry)
                 report.append({"source":src["name"],"status":"répertoire consulté","candidates":len(links)})
+                continue
+            if src["kind"]=="directory_detail":
+                leads=official_leads(page,final,sources)
+                for entry in leads:
+                    if entry["url"] not in seen and not any(c["url"]==entry["url"] for c in queue):queue.append(entry)
+                report.append({"source":src["name"],"status":"fiche de découverte consultée","candidates":len(leads)})
                 continue
             row=make_record(page,src,final,now)
             draw_page=page
@@ -290,7 +342,8 @@ def run():
                             if draw:row["rules"]=rule_final
                         except Exception as e:
                             report.append({"source":src["name"],"status":"tirage non vérifié","reason":str(e)[:140]})
-                if draw:row.update(draw=draw,drawAt=draw,participation=participation_policy(draw_page,src["name"]))
+                if draw:
+                    row.update(draw=draw,drawAt=draw,drawApprox=bool(re.search(r"tirage au sort le ou vers le",norm(" ".join(draw_page.text)))),participation=participation_policy(draw_page,src["name"]))
                 else:
                     row=None
                     report.append({"source":src["name"],"status":"date de tirage non confirmée"})
@@ -306,7 +359,7 @@ def run():
                     pattern=r"concours|contest|giveaway" if src["kind"]=="contest" else r"promotion|offres-speciales|special-offers|boxing|deals|solde"
                     if not re.search(pattern,path):continue
                     if any(c["url"]==candidate for c in queue):continue
-                    queue.append(dict(src,url=candidate,discover=False));n+=1
+                    queue.append(dict({k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign")},url=candidate,discover=False));n+=1
                     if n>=2:break
         except Exception as e:report.append({"source":src["name"],"status":"non vérifiée", "reason":str(e)[:140]})
         time.sleep(1)
