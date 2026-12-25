@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T10:19:34.032129-05:00",
+  "generatedAt": "2026-12-25T10:22:25.032244-05:00",
   "sourcesChecked": 30,
   "offers": [
     {
@@ -11,8 +11,8 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-25 10:19 HE",
-      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "verified": "2026-12-25 10:22 HE",
+      "startAt": "2026-12-25T10:22:25.032244-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
@@ -27,8 +27,8 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:19 HE",
-      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "verified": "2026-12-25 10:22 HE",
+      "startAt": "2026-12-25T10:22:25.032244-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -40,8 +40,8 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:19 HE",
-      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "verified": "2026-12-25 10:22 HE",
+      "startAt": "2026-12-25T10:22:25.032244-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -53,8 +53,8 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:19 HE",
-      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "verified": "2026-12-25 10:22 HE",
+      "startAt": "2026-12-25T10:22:25.032244-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -66,8 +66,8 @@
       "url": "https://vacations.aircanada.com/en/all-deals/boxing-week-packages",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:19 HE",
-      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "verified": "2026-12-25 10:22 HE",
+      "startAt": "2026-12-25T10:22:25.032244-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     }
