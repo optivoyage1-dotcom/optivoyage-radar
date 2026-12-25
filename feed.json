@@ -461,6 +461,141 @@
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)",
       "lastVerifiedAt": "2026-12-25T14:41:22.879265-05:00",
       "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "RedTag",
+      "title": "Boxing Week : jusqu’à 400 $ de rabais",
+      "desc": "Code BOXING. Rabais variable selon le prix du forfait éligible; maximum à partir de 8 999 $ par personne avant taxes. Conditions et exclusions sur le site.",
+      "url": "https://www.redtag.ca/boxing-week/",
+      "status": "Forfait · Promotion",
+      "img": "resort",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:22.062815-05:00",
+      "endAt": "2026-12-31T00:00:00-05:00",
+      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2026-12-25T15:37:22.062815-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "RedTag",
+      "title": "Code RED : jusqu’à 300 $ de rabais",
+      "desc": "Rabais variable sur certains forfaits réservés en ligne; maximum à partir de 6 999 $ par personne avant taxes.",
+      "url": "https://www.redtag.ca/exclusive-deals/",
+      "status": "Forfait · Promotion",
+      "img": "resort",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:22.144308-05:00",
+      "endAt": "2026-12-31T00:00:00-05:00",
+      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2026-12-25T15:37:22.144308-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "SellOffVacations",
+      "title": "Boxing Week : jusqu’à 400 $ de rabais",
+      "desc": "Forfaits soleil et croisières admissibles; code BW50, BW100, BW200 ou BW400 selon conditions et seuil d’achat. Maximum pour 8 999 $ minimum par personne avant taxes.",
+      "url": "https://www.selloffvacations.com/en/vacation-packages/boxing-week-deals",
+      "status": "Forfait · Promotion",
+      "img": "resort",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:20.668608-05:00",
+      "endAt": "2027-01-04T00:00:00-05:00",
+      "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2026-12-25T15:37:20.668608-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "Club Med Charlevoix",
+      "title": "Une nuit offerte au Club Med Charlevoix",
+      "desc": "Séjours de 3 à 5 nuits en semaine, entre le dimanche et le vendredi, pour arrivées à partir du 10 janvier et départ au plus tard le 4 février 2027.",
+      "url": "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA",
+      "status": "Tout inclus · Promotion",
+      "img": "resort",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:22.573710-05:00",
+      "endAt": "2027-01-31T00:00:00-05:00",
+      "deadline": "2027-01-31 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2026-12-25T15:37:22.573710-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "Celebrity Cruises",
+      "title": "Jusqu’à 800 $ US de rabais par cabine",
+      "desc": "Sur certaines croisières : montant selon catégorie de cabine et durée. Maximum pour certaines suites de 6 nuits et plus.",
+      "url": "https://www.celebritycruises.com/ca/terms-and-conditions/promotions",
+      "status": "Croisière · Promotion",
+      "img": "cruise",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:23.021169-05:00",
+      "endAt": "2026-12-28T00:00:00-05:00",
+      "deadline": "2026-12-28 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2026-12-25T15:37:23.021169-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "Norwegian Cruise Line",
+      "title": "50 % de rabais annoncé sur les croisières",
+      "desc": "Offre NCL pour les nouvelles réservations admissibles, conditions selon le tarif et la cabine. Taxes, extras et disponibilité à reconfirmer.",
+      "url": "https://www.ncl.com/ca/en/cruise-deals/promotion-terms",
+      "status": "Croisière · Promotion",
+      "img": "cruise",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:21.938763-05:00",
+      "endAt": "2026-12-27T23:59:00-05:00",
+      "deadline": "2026-12-27 à 23 h 59 HE",
+      "lastVerifiedAt": "2026-12-25T15:37:21.938763-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "G Adventures",
+      "title": "Great Adventure Sale : jusqu’à 27 % de rabais",
+      "desc": "Circuits en petits groupes et dates sélectionnées. Codes différents selon les dates et itinéraires; consulter les conditions officielles.",
+      "url": "https://www.gadventures.com/terms-conditions/great-adventure-sale/",
+      "status": "Circuit · Promotion",
+      "img": "coach",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:27.899473-05:00",
+      "endAt": "2027-02-10T23:59:00-05:00",
+      "deadline": "2027-02-10 à 23 h 59 HE",
+      "lastVerifiedAt": "2026-12-25T15:37:27.899473-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "Cosmos",
+      "title": "450 $ de rabais par couple sur des circuits 2027",
+      "desc": "Circuits Cosmos sélectionnés; conditions et dates du fournisseur.",
+      "url": "https://legacy.cosmosvacations.ca/Special-Offers/",
+      "status": "Circuit · Promotion",
+      "img": "coach",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:27.960212-05:00",
+      "endAt": "2027-01-02T00:00:00-05:00",
+      "deadline": "2027-01-02 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2026-12-25T15:37:27.960212-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "Holland America Line",
+      "title": "Start Your Journey : jusqu’à 30 % de rabais",
+      "desc": "Certaines croisières, surclassements de cabine et avantages possibles selon les conditions; devises et admissibilité Canada à vérifier avant réservation.",
+      "url": "https://www.hollandamerica.com/en/ca/news/2026/December/news-12-18-wave-season-sale",
+      "status": "Croisière · Promotion",
+      "img": "cruise",
+      "verified": "2026-12-25 15:37 HE",
+      "startAt": "2026-12-25T15:37:32.087704-05:00",
+      "endAt": "2027-02-25T00:00:00-05:00",
+      "deadline": "2027-02-25 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2026-12-25T15:37:32.087704-05:00",
+      "verificationState": "confirmed"
     }
   ],
   "approvedUrls": [
@@ -495,7 +630,16 @@
     "https://www.nhl.com/fr/canadiens/fans/contests/voyage-de-la-rivalite",
     "https://www.snackworks.ca/fr/hallsconcourshivernal/",
     "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
-    "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/"
+    "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
+    "https://www.redtag.ca/boxing-week/",
+    "https://www.redtag.ca/exclusive-deals/",
+    "https://www.selloffvacations.com/en/vacation-packages/boxing-week-deals",
+    "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA",
+    "https://www.celebritycruises.com/ca/terms-and-conditions/promotions",
+    "https://www.ncl.com/ca/en/cruise-deals/promotion-terms",
+    "https://www.gadventures.com/terms-conditions/great-adventure-sale/",
+    "https://legacy.cosmosvacations.ca/Special-Offers/",
+    "https://www.hollandamerica.com/en/ca/news/2026/December/news-12-18-wave-season-sale"
   ],
   "report": [
     {
@@ -903,6 +1047,51 @@
       "source": "Concours en ligne",
       "status": "fiche de découverte consultée",
       "candidates": 0
+    },
+    {
+      "source": "RedTag",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.redtag.ca/boxing-week/"
+    },
+    {
+      "source": "RedTag",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.redtag.ca/exclusive-deals/"
+    },
+    {
+      "source": "SellOffVacations",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.selloffvacations.com/en/vacation-packages/boxing-week-deals"
+    },
+    {
+      "source": "Club Med Charlevoix",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA"
+    },
+    {
+      "source": "Celebrity Cruises",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.celebritycruises.com/ca/terms-and-conditions/promotions"
+    },
+    {
+      "source": "Norwegian Cruise Line",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.ncl.com/ca/en/cruise-deals/promotion-terms"
+    },
+    {
+      "source": "G Adventures",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.gadventures.com/terms-conditions/great-adventure-sale/"
+    },
+    {
+      "source": "Cosmos",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://legacy.cosmosvacations.ca/Special-Offers/"
+    },
+    {
+      "source": "Holland America Line",
+      "status": "confirmée — contrôle ciblé de l’offre",
+      "url": "https://www.hollandamerica.com/en/ca/news/2026/December/news-12-18-wave-season-sale"
     }
   ],
   "discovery": [
