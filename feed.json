@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T10:32:30.401642-05:00",
+  "generatedAt": "2026-12-25T10:34:34.014943-05:00",
   "sourcesChecked": 54,
   "offers": [
     {
@@ -11,8 +11,8 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-25 10:32 HE",
-      "startAt": "2026-12-25T10:32:30.401642-05:00",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
@@ -22,14 +22,48 @@
     },
     {
       "kind": "contest",
+      "source": "Auberge Godefroy",
+      "title": "Concours Séjour des Fêtes",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://www.aubergegodefroy.com/fr/concours/",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "endAt": "2026-12-31T00:00:00-05:00",
+      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
+      "rules": "https://www.aubergegodefroy.com/fichiersUpload/fichiers/20261102112519-reoeglements-concours-2026-05-sejour-des-fetes.pdf",
+      "entry": "Conditions sur la source",
+      "draw": "2027-01-05",
+      "drawAt": "2027-01-05"
+    },
+    {
+      "kind": "contest",
+      "source": "Boulangerie St-Méthode",
+      "title": "Gagnez un séjour en chalet en famille",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://concoursstmethode.com/",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "endAt": "2027-01-05T23:59:00-05:00",
+      "deadline": "2027-01-05 à 23 h 59 HE",
+      "rules": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
+      "entry": "Sans achat requis",
+      "draw": "2027-01-06",
+      "drawAt": "2027-01-06"
+    },
+    {
+      "kind": "contest",
       "source": "La Belle Excuse",
       "title": "Concours : gagnez un voyage en Grèce",
       "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
       "url": "https://labelleexcuse.com/fr/pages/concours",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 10:32 HE",
-      "startAt": "2026-12-25T10:32:30.401642-05:00",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
       "endAt": "2027-01-31T23:59:00-05:00",
       "deadline": "2027-01-31 à 23 h 59 HE",
       "rules": "https://labelleexcuse.com/fr/pages/contest-rules",
@@ -45,8 +79,8 @@
       "url": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:32 HE",
-      "startAt": "2026-12-25T10:32:30.401642-05:00",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
       "endAt": "2027-01-15T23:59:00-05:00",
       "deadline": "2027-01-15 à 23 h 59 HE",
       "rules": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
@@ -62,8 +96,8 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:32 HE",
-      "startAt": "2026-12-25T10:32:30.401642-05:00",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -75,8 +109,8 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:32 HE",
-      "startAt": "2026-12-25T10:32:30.401642-05:00",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -88,10 +122,27 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:32 HE",
-      "startAt": "2026-12-25T10:32:30.401642-05:00",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
+    },
+    {
+      "kind": "contest",
+      "source": "Groupe Voyages Québec",
+      "title": "Concours : gagnez 2 billets d’avion Air Canada",
+      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
+      "url": "https://gvq.ca/fr/concours/529-gagnez-2-billets-d-avion-air-canada-video-7",
+      "status": "Concours voyage",
+      "img": "europe",
+      "verified": "2026-12-25 10:34 HE",
+      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "endAt": "2026-12-31T23:59:00-05:00",
+      "deadline": "2026-12-31 à 23 h 59 HE",
+      "rules": "https://cdn.ofsys.com/T/OFSYS/H/C1811/5319/x3Jwtb/reglement-concours-des-fetes-2-billets-avion-air-canada-a-gagner-dec26.pdf%20",
+      "entry": "Sans achat requis",
+      "draw": "2027-01-06",
+      "drawAt": "2027-01-06"
     }
   ],
   "report": [
@@ -138,29 +189,11 @@
     },
     {
       "source": "Auberge Godefroy",
-      "status": "tirage non vérifié",
-      "reason": "[Errno 2] No such file or directory: 'pdftotext'"
-    },
-    {
-      "source": "Auberge Godefroy",
-      "status": "date de tirage non confirmée"
-    },
-    {
-      "source": "Auberge Godefroy",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "Boulangerie St-Méthode",
-      "status": "tirage non vérifié",
-      "reason": "[Errno 2] No such file or directory: 'pdftotext'"
-    },
-    {
-      "source": "Boulangerie St-Méthode",
-      "status": "date de tirage non confirmée"
-    },
-    {
-      "source": "Boulangerie St-Méthode",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "Voyages en direct",
@@ -254,12 +287,7 @@
     },
     {
       "source": "Groupe Voyages Québec",
-      "status": "règlement non vérifié",
-      "reason": "[Errno 2] No such file or directory: 'pdftotext'"
-    },
-    {
-      "source": "Groupe Voyages Québec",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "Tourisme Laurentides",
