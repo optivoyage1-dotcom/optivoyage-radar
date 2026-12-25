@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T11:03:01.604280-05:00",
-  "sourcesChecked": 87,
+  "generatedAt": "2026-12-25T11:27:04.444547-05:00",
+  "sourcesChecked": 91,
   "offers": [
     {
       "kind": "contest",
@@ -11,8 +11,8 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
@@ -32,8 +32,8 @@
       "url": "https://www.aubergegodefroy.com/fr/concours/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2026-12-31T00:00:00-05:00",
       "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://www.aubergegodefroy.com/fichiersUpload/fichiers/20261102112519-reoeglements-concours-2026-05-sejour-des-fetes.pdf",
@@ -53,8 +53,8 @@
       "url": "https://concoursstmethode.com/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-05T23:59:00-05:00",
       "deadline": "2027-01-05 à 23 h 59 HE",
       "rules": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
@@ -74,8 +74,8 @@
       "url": "https://labelleexcuse.com/fr/pages/concours",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-31T23:59:00-05:00",
       "deadline": "2027-01-31 à 23 h 59 HE",
       "rules": "https://labelleexcuse.com/fr/pages/contest-rules",
@@ -95,8 +95,8 @@
       "url": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-15T23:59:00-05:00",
       "deadline": "2027-01-15 à 23 h 59 HE",
       "rules": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
@@ -116,8 +116,8 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -129,8 +129,8 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -142,8 +142,8 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -155,8 +155,8 @@
       "url": "https://gvq.ca/fr/concours/529-gagnez-2-billets-d-avion-air-canada-video-7",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2026-12-31T23:59:00-05:00",
       "deadline": "2026-12-31 à 23 h 59 HE",
       "rules": "https://cdn.ofsys.com/T/OFSYS/H/C1811/5319/x3Jwtb/reglement-concours-des-fetes-2-billets-avion-air-canada-a-gagner-dec26.pdf%20",
@@ -177,8 +177,8 @@
       "url": "https://equipestpierre.com/concours-voyage/",
       "status": "Concours voyage",
       "img": "resort",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2026-12-31T00:00:00-05:00",
       "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://equipestpierre.com/concours-voyage/",
@@ -198,8 +198,8 @@
       "url": "https://airaplus.ca/concours-voyage-2026/",
       "status": "Concours voyage",
       "img": "resort",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2026-12-31T23:59:00-05:00",
       "deadline": "2026-12-31 à 23 h 59 HE",
       "rules": "https://airaplus.ca/concours-voyage-2026/reglements/",
@@ -219,8 +219,8 @@
       "url": "https://mia-bijoux.ca/fr/pages/contest",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2026-12-31T23:59:00-05:00",
       "deadline": "2026-12-31 à 23 h 59 HE",
       "rules": "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
@@ -240,8 +240,8 @@
       "url": "https://www.coca-cola.com/ca/fr/offres/portefeuille/the-des-fetes-2026",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:03 HE",
-      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-02T23:59:00-05:00",
       "deadline": "2027-01-02 à 23 h 59 HE",
       "rules": "https://www.coca-cola.com/ca/fr/legal/the-des-fetes-2026",
@@ -262,8 +262,8 @@
       "rules": "https://www.lbv.vin/reglementsconcoursheritagelaurentperrier",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:24 HE",
-      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-01T23:59:00-05:00",
       "deadline": "2027-01-01 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -283,8 +283,8 @@
       "rules": "https://woobox.com/qr7ha4/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:24 HE",
-      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-03-01T00:00:00-05:00",
       "deadline": "2027-03-01 (heure exacte non confirmée; retrait préventif à minuit)",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -304,8 +304,8 @@
       "rules": "https://assets.ctfassets.net/diamqz8bnhjo/7nwZ9ijw4shyjG36lCSso6/346aded75f7d0ababfa290cad58aaff0/Halls_Mondelez_Canada_FR.pdf",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:24 HE",
-      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2026-12-31T23:59:00-05:00",
       "deadline": "2026-12-31 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -325,8 +325,8 @@
       "rules": "https://formulaires.satqfeq.com/reglements/Reglements_Concours_Microtel_Mont_Tremblant_12-2026.pdf",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:24 HE",
-      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-03T23:59:00-05:00",
       "deadline": "2027-01-03 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -346,8 +346,8 @@
       "rules": "https://ski.concoursolymel.com/reglements",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:24 HE",
-      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-13T23:59:00-05:00",
       "deadline": "2027-01-13 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -367,8 +367,8 @@
       "rules": "https://media.d3.nhle.com/image/private/t_document/prd/x7tpltdbtxnxclxzifhf.pdf",
       "status": "Concours voyage",
       "img": "resort",
-      "verified": "2026-12-25 11:24 HE",
-      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "verified": "2026-12-25 11:27 HE",
+      "startAt": "2026-12-25T11:27:04.444547-05:00",
       "endAt": "2027-01-11T23:59:00-05:00",
       "deadline": "2027-01-11 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -441,10 +441,6 @@
     {
       "source": "Voyages Gendron",
       "status": "confirmée"
-    },
-    {
-      "source": "La Boutique du Vin",
-      "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "Concours du Jour",
@@ -548,17 +544,17 @@
     {
       "source": "Contest Canada — voyages",
       "status": "répertoire consulté",
-      "candidates": 10
+      "candidates": 7
     },
     {
       "source": "Contest Canada — Québec",
       "status": "répertoire consulté",
-      "candidates": 5
+      "candidates": 2
     },
     {
       "source": "Contest Scoop — voyages",
       "status": "répertoire consulté",
-      "candidates": 5
+      "candidates": 2
     },
     {
       "source": "ConcoursEnLigne.ca — voyages",
@@ -603,6 +599,30 @@
     {
       "source": "CF Montréal",
       "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "La Boutique du Vin — Laurent-Perrier",
+      "status": "confirmée"
+    },
+    {
+      "source": "Chalets WOW",
+      "status": "confirmée"
+    },
+    {
+      "source": "Halls — Mondelēz",
+      "status": "confirmée"
+    },
+    {
+      "source": "Événements Attractions Québec — Microtel",
+      "status": "confirmée"
+    },
+    {
+      "source": "Lafleur — Olymel",
+      "status": "confirmée"
+    },
+    {
+      "source": "Canadiens de Montréal — Molson",
+      "status": "confirmée"
     },
     {
       "source": "Auberge Godefroy",
@@ -696,15 +716,6 @@
     {
       "source": "Québec Concours Gratuits",
       "status": "fiche de découverte consultée",
-      "candidates": 2
-    },
-    {
-      "source": "La Boutique du Vin",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Concours en ligne",
-      "status": "fiche de découverte consultée",
       "candidates": 0
     },
     {
@@ -713,7 +724,7 @@
       "candidates": 0
     },
     {
-      "source": "Contest Scoop — voyages",
+      "source": "Concours en ligne",
       "status": "fiche de découverte consultée",
       "candidates": 0
     },
@@ -729,11 +740,6 @@
     },
     {
       "source": "Québec Concours Gratuits",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
-      "source": "Contest Scoop — voyages",
       "status": "fiche de découverte consultée",
       "candidates": 0
     },
@@ -768,28 +774,14 @@
       "candidates": 0
     },
     {
-      "source": "La Boutique du Vin — Laurent-Perrier",
-      "status": "confirmée — contrôle ciblé du règlement"
+      "source": "Contest Scoop — voyages",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
     },
     {
-      "source": "Chalets WOW",
-      "status": "confirmée — contrôle ciblé du règlement"
-    },
-    {
-      "source": "Halls — Mondelēz",
-      "status": "confirmée — contrôle ciblé du règlement"
-    },
-    {
-      "source": "Événements Attractions Québec — Microtel",
-      "status": "confirmée — contrôle ciblé du règlement"
-    },
-    {
-      "source": "Lafleur — Olymel",
-      "status": "confirmée — contrôle ciblé du règlement"
-    },
-    {
-      "source": "Canadiens de Montréal — Molson",
-      "status": "confirmée — contrôle ciblé du règlement"
+      "source": "Concours en ligne",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
     }
   ],
   "discovery": [
@@ -864,11 +856,6 @@
       "status": "À vérifier auprès de l’organisateur"
     },
     {
-      "directory": "Contest Canada — Québec",
-      "url": "https://www.contestcanada.net/2026/10/20/win-a-5-night-trip-to-orlando-florida-for-4-people-with-flights-hotel-disney-experience-valued-at-15202/comment-page-1/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
       "directory": "Contest Scoop — voyages",
       "url": "https://www.contestscoop.com/win-trip-to-tahiti-french-polynesia/",
       "status": "À vérifier auprès de l’organisateur"
@@ -878,10 +865,5 @@
       "url": "https://www.contestscoop.com/win-trip-juno-awards/",
       "status": "À vérifier auprès de l’organisateur"
     }
-  ],
-  "leadAudit": {
-    "checkedAt": "2026-12-25T16:25:45.715301+00:00",
-    "checked": 46,
-    "added": 6
-  }
+  ]
 }
