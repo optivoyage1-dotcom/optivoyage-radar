@@ -252,6 +252,132 @@
       "participation": {
         "mode": "daily"
       }
+    },
+    {
+      "kind": "contest",
+      "source": "La Boutique du Vin — Laurent-Perrier",
+      "title": "Concours : escapade gastronomique à Bromont de 1 000 $",
+      "desc": "Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.",
+      "url": "https://www.lbv.vin/concoursheritagelaurentperrier",
+      "rules": "https://www.lbv.vin/reglementsconcoursheritagelaurentperrier",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:24 HE",
+      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "endAt": "2027-01-01T23:59:00-05:00",
+      "deadline": "2027-01-01 à 23 h 59 HE",
+      "entry": "Sans achat requis (conditions au règlement)",
+      "draw": "2027-01-05",
+      "drawAt": "2027-01-05",
+      "drawApprox": false,
+      "participation": {
+        "mode": "once"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Chalets WOW",
+      "title": "Concours : trois nuits dans les Laurentides",
+      "desc": "Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.",
+      "url": "https://woobox.com/qr7ha4/",
+      "rules": "https://woobox.com/qr7ha4/",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:24 HE",
+      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "endAt": "2027-03-01T00:00:00-05:00",
+      "deadline": "2027-03-01 (heure exacte non confirmée; retrait préventif à minuit)",
+      "entry": "Sans achat requis (conditions au règlement)",
+      "draw": "2027-03-03",
+      "drawAt": "2027-03-03",
+      "drawApprox": false,
+      "participation": {
+        "mode": "unknown"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Halls — Mondelēz",
+      "title": "Concours : gagnez un séjour de ski pour deux",
+      "desc": "Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.",
+      "url": "https://www.snackworks.ca/fr/hallsconcourshivernal/",
+      "rules": "https://assets.ctfassets.net/diamqz8bnhjo/7nwZ9ijw4shyjG36lCSso6/346aded75f7d0ababfa290cad58aaff0/Halls_Mondelez_Canada_FR.pdf",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:24 HE",
+      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "endAt": "2026-12-31T23:59:00-05:00",
+      "deadline": "2026-12-31 à 23 h 59 HE",
+      "entry": "Sans achat requis (conditions au règlement)",
+      "draw": "2027-01-05",
+      "drawAt": "2027-01-05",
+      "drawApprox": true,
+      "participation": {
+        "mode": "once"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Événements Attractions Québec — Microtel",
+      "title": "Concours : deux nuits au Microtel Mont-Tremblant",
+      "desc": "Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.",
+      "url": "https://formulaires.satqfeq.com/mynetforms.php?fid=9D889E4B-6709-47B9-8F8A-A8F74D208BD1",
+      "rules": "https://formulaires.satqfeq.com/reglements/Reglements_Concours_Microtel_Mont_Tremblant_12-2026.pdf",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:24 HE",
+      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "endAt": "2027-01-03T23:59:00-05:00",
+      "deadline": "2027-01-03 à 23 h 59 HE",
+      "entry": "Sans achat requis (conditions au règlement)",
+      "draw": "2027-01-04",
+      "drawAt": "2027-01-04",
+      "drawApprox": false,
+      "participation": {
+        "mode": "unknown"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Lafleur — Olymel",
+      "title": "Concours : séjour de ski à Bromont pour quatre",
+      "desc": "Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.",
+      "url": "https://ski.concoursolymel.com/",
+      "rules": "https://ski.concoursolymel.com/reglements",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:24 HE",
+      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "endAt": "2027-01-13T23:59:00-05:00",
+      "deadline": "2027-01-13 à 23 h 59 HE",
+      "entry": "Sans achat requis (conditions au règlement)",
+      "draw": "2027-01-14",
+      "drawAt": "2027-01-14",
+      "drawApprox": false,
+      "participation": {
+        "mode": "conditional"
+      }
+    },
+    {
+      "kind": "contest",
+      "source": "Canadiens de Montréal — Molson",
+      "title": "Concours : voyage de hockey en Floride pour deux",
+      "desc": "Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.",
+      "url": "https://www.nhl.com/fr/canadiens/fans/contests/voyage-de-la-rivalite",
+      "rules": "https://media.d3.nhle.com/image/private/t_document/prd/x7tpltdbtxnxclxzifhf.pdf",
+      "status": "Concours voyage",
+      "img": "resort",
+      "verified": "2026-12-25 11:24 HE",
+      "startAt": "2026-12-25T11:24:22.779341-05:00",
+      "endAt": "2027-01-11T23:59:00-05:00",
+      "deadline": "2027-01-11 à 23 h 59 HE",
+      "entry": "Sans achat requis (conditions au règlement)",
+      "draw": "2027-01-12",
+      "drawAt": "2027-01-12",
+      "drawApprox": false,
+      "participation": {
+        "mode": "once"
+      }
     }
   ],
   "report": [
@@ -640,42 +766,36 @@
       "source": "Contest Canada — voyages",
       "status": "fiche de découverte consultée",
       "candidates": 0
+    },
+    {
+      "source": "La Boutique du Vin — Laurent-Perrier",
+      "status": "confirmée — contrôle ciblé du règlement"
+    },
+    {
+      "source": "Chalets WOW",
+      "status": "confirmée — contrôle ciblé du règlement"
+    },
+    {
+      "source": "Halls — Mondelēz",
+      "status": "confirmée — contrôle ciblé du règlement"
+    },
+    {
+      "source": "Événements Attractions Québec — Microtel",
+      "status": "confirmée — contrôle ciblé du règlement"
+    },
+    {
+      "source": "Lafleur — Olymel",
+      "status": "confirmée — contrôle ciblé du règlement"
+    },
+    {
+      "source": "Canadiens de Montréal — Molson",
+      "status": "confirmée — contrôle ciblé du règlement"
     }
   ],
   "discovery": [
     {
-      "directory": "Concours du Jour",
-      "url": "https://www.concoursdujour.com/concours-gagnez-une-escapade-gastronomique-et-hivernale-a-bromont-avec-laurent-perrier/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours du Jour",
-      "url": "https://www.concoursdujour.com/concours-gagnez-un-sejour-detente-pour-deux-de-1200-a-lauberge-godefroy/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours du Jour",
-      "url": "https://www.concoursdujour.com/concours-gagnez-un-voyage-a-san-francisco-pour-deux-avec-exzo/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
       "directory": "Concours du Jour — nouveautés",
       "url": "https://www.concoursdujour.com/concours-gagnez-2-nuits-en-couple-au-chalet-nox-dune-valeur-de-650/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours du Jour — nouveautés",
-      "url": "https://www.concoursdujour.com/concours-gagnez-lun-des-trois-sejours-de-ski-pour-deux-de-7500-avec-halls/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours Québec Gratuits (.ca)",
-      "url": "https://www.concoursquebecgratuits.ca/concours/concours-ski-lafleur-par-olymel-un-sejour-de-ski-a-bromont-pour-quatre-personnes-1-800",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours Québec Gratuits (.ca)",
-      "url": "https://www.concoursquebecgratuits.ca/concours/concours-chalets-wow-dans-les-laurentides-une-escapade-de-3-nuits-d-une-valeur-de-2-000",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
@@ -685,32 +805,7 @@
     },
     {
       "directory": "Québec Concours Gratuits",
-      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-auberge-godefroy-sejour-detente-1200.html",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Québec Concours Gratuits",
-      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-laurent-perrier-escapade-gastronomique-hivernale-bromont.html",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Québec Concours Gratuits",
       "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-les-toiles-st-felix-supertube-escapade-mont-tremblant-tubes-neige.html",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/36623_concours-radio-canada-en-direct-du-jour-de-lan",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/36569_concours-gagnez-un-voyage-pour-deux-a-san-francisco",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/36554_concours-gagnez-un-voyage-pour-voir-le-canadiens-c-panthers-au-amerant-bank-arena-le-6-avril-2027",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
@@ -725,27 +820,7 @@
     },
     {
       "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/36054_concours-gagnez-un-voyage-pour-quatre-vers-la-destination-canadienne-de-votre-choix",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/35914_concours-gagnez-un-voyage-de-ski-pour-deux-personnes-a-revelstoke-mountain-resort-en-colombie-britannique",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
       "url": "https://concours-en-ligne.ca/concours-web/35804_concours-gagnez-deux-billets-pour-le-super-bowl-lxi-avec-les-vols-aller-retour-et-un-sejour-de-trois-nuits-a-lhotel",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/35658_concours-gagnez-un-voyage-en-grece",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/35629_concours-gagnez-216-000-en-voyages-de-reve-ou-lun-des-24-prix-secondaires-avec-passeport-de-reve-enfants-soleil",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
@@ -760,22 +835,7 @@
     },
     {
       "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/34379_concours-gagnez-une-escapade-pour-deux-au-costa-rica",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
       "url": "https://concours-en-ligne.ca/concours-web/34322_concours-gagnez-un-voyage-en-train-panoramique-de-luxe-dans-les-rocheuses",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Québec Concours Gratuits",
-      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-exzo-gagnez-un-voyage-pour-deux-a-san-francisco.html",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Québec Concours Gratuits",
-      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/concours-satq-gagnez-un-sejour-au-microtel-inn-suites-mont-tremblant.html",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
@@ -784,38 +844,8 @@
       "status": "À vérifier auprès de l’organisateur"
     },
     {
-      "directory": "Québec Concours Gratuits",
-      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/gagnez-5-voyages-en-floride-de-4-500-chacun.html",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Québec Concours Gratuits",
-      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/gagnez-un-voyage-en-train-de-luxe-dans-les-rocheuses-16-000.html",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Québec Concours Gratuits",
-      "url": "https://www.quebecconcoursgratuits.com/concours-voyages/gagnez-3-sejours-de-ski-de-7500-chacun-concours-halls.html",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Canada — Québec",
-      "url": "https://www.contestcanada.net/2026/12/24/win-a-travel-voucher-valued-at-5000-28/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
       "directory": "Contest Canada — Québec",
       "url": "https://www.contestcanada.net/2026/12/24/win-1-of-3-2-night-accommodation-packages-at-manoir-du-lac-william-in-quebec-with-activity-package-valued-at-1250/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Canada — voyages",
-      "url": "https://www.contestcanada.net/2026/12/22/win-1-of-2-3-night-trips-to-new-york-city-with-flights-hotel-cash-2027-nhl-all-star-tickets-valued-at-8500/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Canada — voyages",
-      "url": "https://www.contestcanada.net/2026/12/22/win-a-1-week-summer-camp-accommodation-package-at-muskoka-woods-ontario-valued-at-2250/",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
@@ -835,22 +865,7 @@
     },
     {
       "directory": "Contest Canada — Québec",
-      "url": "https://www.contestcanada.net/2026/12/20/win-1-of-2-2-night-trips-to-toronto-with-flights-hotel-raptors-tickets-valued-at-3500-or-1-of-680-pairs-of-raptors-tickets-valued-at-500/comment-page-1/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Canada — Québec",
       "url": "https://www.contestcanada.net/2026/10/20/win-a-5-night-trip-to-orlando-florida-for-4-people-with-flights-hotel-disney-experience-valued-at-15202/comment-page-1/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Canada — Québec",
-      "url": "https://www.contestcanada.net/2026/12/11/win-a-1-week-all-inclusive-trip-to-cancun-mexico-valued-at-4470-or-1-of-6-suitcases-valued-at-200/comment-page-1/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Scoop — voyages",
-      "url": "https://www.contestscoop.com/win-vacation-trips/",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
@@ -860,18 +875,13 @@
     },
     {
       "directory": "Contest Scoop — voyages",
-      "url": "https://www.contestscoop.com/win-cruise/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Scoop — voyages",
       "url": "https://www.contestscoop.com/win-trip-juno-awards/",
       "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Scoop — voyages",
-      "url": "https://www.contestscoop.com/win-vacation-trips/page/2/",
-      "status": "À vérifier auprès de l’organisateur"
     }
-  ]
+  ],
+  "leadAudit": {
+    "checkedAt": "2026-12-25T16:25:45.715301+00:00",
+    "checked": 46,
+    "added": 6
+  }
 }
