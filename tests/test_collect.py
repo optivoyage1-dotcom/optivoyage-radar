@@ -118,3 +118,31 @@ class ReviewedCampaignTests(unittest.TestCase):
  def test_index_and_comment_pages_ignored(self):
   p=Page();p.feed('<a href="/win-vacation-trips/">Index</a><a href="/win-vacation-trips/page/2/">Page</a><a href="/win-trip/comment-page-1/">Comment</a>')
   self.assertEqual(directory_links(p,{"hosts":["example.test"]},"https://example.test"),[])
+
+class RetentionTests(unittest.TestCase):
+ def setUp(self):
+  from collect import contest_key
+  self.old={"kind":"contest","source":"Test","title":"Concours séjour","url":"https://example.test/contest","rules":"https://example.test/rules","verified":"2026-12-24 10:00 HE","startAt":"2026-12-24T10:00:00-05:00","endAt":"2026-12-31T23:59:00-05:00","drawAt":"2027-01-05"}
+  self.k=contest_key(self.old)
+ def retained(self,state="temporary",now=NOW,allowed=True,fresh=None):
+  from collect import retained_contests
+  return retained_contests([self.old],fresh or [],{self.k:state} if state else {},{self.k} if allowed else set(),now)
+ def test_transient_failure_retains_without_refresh(self):
+  r=self.retained()[0];self.assertEqual(r["verificationState"],"recheck_pending");self.assertEqual(r["verified"],self.old["verified"]);self.assertEqual(r["endAt"],self.old["endAt"]);self.assertEqual(r["retainUntil"],"2026-12-25T10:00:00-05:00")
+ def test_unattempted_prior_source_retains(self):
+  self.assertEqual(len(self.retained(None)),1)
+ def test_authoritative_negative_or_removed_source_drops(self):
+  self.assertEqual(self.retained("invalid"),[]);self.assertEqual(self.retained(allowed=False),[])
+ def test_retention_never_renews_or_survives_expiry(self):
+  self.old=self.retained()[0];self.assertEqual(self.retained(now=dt.datetime(2026,12,25,10,tzinfo=TZ)),[])
+  self.old=dict(self.old,endAt="2026-12-24T11:00:00-05:00");self.assertEqual(self.retained(),[])
+ def test_fresh_result_wins_and_new_result_stays(self):
+  from collect import retained_contests
+  fresh=[dict(self.old,drawAt="2027-01-06"),dict(self.old,source="New",url="https://new.test/contest")]
+  self.assertEqual(retained_contests([self.old],fresh,{self.k:"temporary"},{self.k},NOW),[])
+  self.assertEqual(len(fresh),2)
+ def test_http_404_is_not_a_temporary_error(self):
+  import urllib.error
+  from collect import temporary_error
+  def error(code):return urllib.error.HTTPError(self.old["url"],code,"",None,None)
+  self.assertFalse(temporary_error(error(404)));self.assertTrue(temporary_error(error(503)))
