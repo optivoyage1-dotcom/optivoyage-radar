@@ -94,6 +94,31 @@
     "discover": false
   },
   {
+    "name": "La Belle Excuse",
+    "kind": "contest",
+    "url": "https://labelleexcuse.com/fr/pages/concours",
+    "hosts": [
+      "labelleexcuse.com",
+      "www.labelleexcuse.com"
+    ],
+    "rules_url": "https://labelleexcuse.com/fr/pages/contest-rules",
+    "campaign": "la grèce de la belle excuse",
+    "label": "Concours : gagnez un voyage en Grèce",
+    "img": "europe",
+    "discover": false
+  },
+  {
+    "name": "Voyages Gendron",
+    "kind": "contest",
+    "url": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
+    "hosts": [
+      "www.voyagesgendron.com",
+      "voyagesgendron.com"
+    ],
+    "img": "coach",
+    "discover": false
+  },
+  {
     "name": "La Boutique du Vin",
     "kind": "contest",
     "url": "https://www.lbv.vin/en/concoursheritagelaurentperrier",
@@ -285,7 +310,14 @@
       "gvq.ca",
       "www.gvq.ca"
     ],
-    "discover": true
+    "discover": false,
+    "rules_url": "https://cdn.ofsys.com/T/OFSYS/H/C1811/5319/x3Jwtb/reglement-concours-des-fetes-2-billets-avion-air-canada-a-gagner-dec26.pdf%20",
+    "rules_hosts": [
+      "cdn.ofsys.com"
+    ],
+    "campaign": "gagnez 2 billets d'avion air canada",
+    "label": "Concours : gagnez 2 billets d’avion Air Canada",
+    "img": "europe"
   },
   {
     "name": "Tourisme Laurentides",
