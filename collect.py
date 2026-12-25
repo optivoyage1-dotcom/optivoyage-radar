@@ -25,7 +25,8 @@ except ZoneInfoNotFoundError:
     # Windows without IANA zone data: timezone of the Quebec PC is used.
     TZ=dt.datetime.now().astimezone().tzinfo
 MAX_BYTES=2_000_000
-MAX_PAGES=100
+MAX_PAGES=120
+MAX_PROMO_WATCH=16
 MAX_RUNTIME=480
 MAX_DETAILS=18
 CONTEST_GRACE=dt.timedelta(hours=24)
@@ -304,7 +305,7 @@ def official_leads(page, base, sources):
             if src["kind"]!="contest" or src.get("review") or parsed.hostname not in src["hosts"]:continue
             if src.get("exact_url") and u.rstrip("/")!=src["url"].rstrip("/"):continue
             # Campaign-specific rules never carry over to other pages.
-            new={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url")}
+            new={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url","promotion_review")}
             new.update(url=urllib.parse.urlunparse(parsed._replace(query="",fragment="")),discover=False)
             result.append(new);break
     return result
@@ -344,10 +345,83 @@ def retained_contests(previous, fresh, outcomes, allowed, now):
         current.add(key)
     return keep
 
+def reviewed_promotion(page, src, url, now):
+    """Publish only a campaign whose current official booking conditions match the approved evidence."""
+    spec=src["promotion_review"];t=norm(" ".join(page.text))
+    if spec.get("scope"):
+        scopes=re.findall(spec["scope"],t)
+        if len(scopes)!=1:return None
+        t=scopes[0]
+    if INVALID.search(t) or not all(re.search(p,t) for p in spec["required"]):return None
+    matches=list(re.finditer(spec["booking"].replace("{DATE}","("+DATE+")"),t))
+    periods=set()
+    for m in matches:
+        try:
+            if spec.get("short_range"):
+                g=m.groupdict();month=MONTHS[g["month"]];year=int(g["year"]);start=dt.date(year,month,int(g["first"]));end=dt.date(year,month,int(g["last"]))
+            elif spec.get("end_only"):
+                start=now.date();end=parse_date(m.group(1))
+            else:start,end=parse_date(m.group(1)),parse_date(m.group(2))
+            if start and end:periods.add((start,end))
+        except (KeyError,ValueError,TypeError):continue
+    if len(periods)!=1:return None
+    start,end=next(iter(periods))
+    if start>now.date() or end<start:return None
+    close=dt.time(23,59) if spec.get("time_confirmed") and re.search(spec["time_confirmed"],t) else dt.time(0)
+    deadline=dt.datetime.combine(end,close,tzinfo=TZ)
+    if deadline<=now:return None
+    return {"kind":"promotion","source":src["name"],"title":spec["title"],"desc":spec["description"],"url":url,"status":src.get("category","Promotion publiée"),"img":src.get("img","resort"),"verified":now.strftime("%Y-%m-%d %H:%M HE"),"startAt":now.isoformat(),"endAt":deadline.isoformat(),"deadline":end.isoformat()+(" à 23 h 59 HE" if close.hour else " (heure non confirmée; retrait préventif à minuit)")}
+
+def strict_promotion(page,src,url,now):
+    """For previously unseen dedicated offer pages, a booking deadline and substantive savings must co-occur.
+    Reject generic catalogues, stale/multiple booking dates, and travel dates without booking evidence."""
+    t=norm(" ".join(page.text))
+    if INVALID.search(t):return None
+    dates=set();starts=set()
+    for pattern in (r"(?:book(?:ing)? by|reserv(?:ez|er) d.ici(?: le)?|reserve before|offer expires|offre expire le)\s*:?\s*({DATE})",):
+        for m in re.finditer(pattern.replace("{DATE}",DATE),t):
+            d=parse_date(m.group(1))
+            if d:dates.add(d)
+    for pattern in (r"(?:booking window|booking period|periode de reservation|periode promotionnelle)\s*:\s*({DATE})\s*(?:through|to|and|au|jusqu.au|-)\s*({DATE})",r"(?:bookings made|reservations effectuees)\s*(?:between|from|du|entre le)\s*({DATE})\s*(?:through|and|to|au|et le)\s*({DATE})"):
+        for m in re.finditer(pattern.replace("{DATE}",DATE),t):
+            a,b=parse_date(m.group(1)),parse_date(m.group(2))
+            if a and b:starts.add(a);dates.add(b)
+    if len(dates)!=1 or len(starts)>1 or any(a>now.date() for a in starts):return None
+    end=next(iter(dates));deadline=dt.datetime.combine(end,dt.time(0),tzinfo=TZ)
+    if deadline<=now:return None
+    heads=[h for h in page.heads if 8<len(h)<160 and not GENERIC.match(norm(h)) and PROMO.search(norm(h)) and (TRAVEL.search(norm(h)) or re.search(r"\d+\s*%|\$\s*\d+",h))]
+    if not heads:return None
+    if not re.search(r"(?:\d+\s*%\s*(?:off|de rabais)|(?:save|economisez|rabais|discount|savings)\s*(?:up to|jusqu.a|de)?\s*\$?\s*\d+|free (?:airfare|night|upgrade)|nuit offerte)",t):return None
+    if not TRAVEL.search(t):return None
+    return {"kind":"promotion","source":src["name"],"title":heads[0][:155],"desc":"Réduction et date limite de réservation publiées par le fournisseur. Conditions, devises et disponibilités à vérifier sur le site officiel.","url":url,"status":src.get("category","Promotion publiée"),"img":src.get("img","resort"),"verified":now.strftime("%Y-%m-%d %H:%M HE"),"startAt":now.isoformat(),"endAt":deadline.isoformat(),"deadline":end.isoformat()+" (heure non confirmée; retrait préventif à minuit)"}
+
+def rotating_promotion_sources(sources,now,limit=MAX_PROMO_WATCH):
+    """Five slots with deterministic rotation, each watch source gets a turn every day if <= 5*limit."""
+    watch=[s for s in sources if s.get("watch")]
+    if not watch:return []
+    # Fixed local-time slots; an update outside the schedule uses the most recent slot.
+    slots=(6,10,14,18,22);slot=max((i for i,h in enumerate(slots) if h<=now.hour),default=4)
+    start=(slot*limit)%len(watch)
+    return [watch[(start+i)%len(watch)] for i in range(min(limit,len(watch)))]
+
+def promo_links(page,src,base):
+    links={}
+    for h in page.links:
+        u=urllib.parse.urljoin(base,h).split("#")[0]
+        if not valid_url(u):continue
+        p=urllib.parse.urlparse(u);path=p.path.lower()
+        if p.hostname not in src["hosts"] or not re.search(r"(?:promotion|offers?|offres?|deals?|sale|solde|rabais|boxing|special)",path):continue
+        if re.search(r"casino|loyalty|reward|credit-card|carte-credit|rewards|login|account|agent|terms-of-use|privacy|past|expired",path):continue
+        if path.rstrip("/") in ("","/deals","/offers","/promotions","/fr/offres","/en-ca/deals"):continue
+        u=urllib.parse.urlunparse(p._replace(query="",fragment=""))
+        if u.rstrip("/")!=base.rstrip("/"):links[u]=True
+        if len(links)>=2:break
+    return list(links)
+
 def run():
     started=time.monotonic()
     now=dt.datetime.now(TZ);queue=json.loads((ROOT/"sources.json").read_text(encoding="utf-8")); seen=set(); records=[];report=[];discovery=[];rule_cache={}
-    sources=list(queue);detail_pool={};detail_count=0;outcomes={}
+    sources=list(queue);queue=[x for x in sources if not x.get("watch")]+rotating_promotion_sources(sources,now);detail_pool={};detail_count=0;outcomes={}
     try:previous=json.loads((ROOT/"feed.json").read_text(encoding="utf-8")).get("offers",[])
     except (OSError,ValueError,TypeError):previous=[]
     # Previously confirmed exact campaign URLs are revisited before rotating discovery leads.
@@ -358,10 +432,15 @@ def run():
         host=urllib.parse.urlparse(old["url"]).hostname
         src=next((x for x in sources if x["kind"]=="contest" and x["name"]==old.get("source") and host in x["hosts"] and not x.get("review") and not x.get("exact_url")),None)
         if src and len(queue)<MAX_PAGES-20:
-            candidate={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url")}
+            candidate={k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url","promotion_review")}
             candidate.update(url=old["url"],discover=False);queue.append(candidate);allowed.add(contest_key(candidate))
+    for old in previous:
+        if old.get("kind")!="promotion" or not valid_url(old.get("url","")) or any(x["url"]==old["url"] for x in queue):continue
+        source=next((x for x in sources if x.get("watch") and x["name"]==old.get("source") and urllib.parse.urlparse(old["url"]).hostname in x["hosts"]),None)
+        if source:queue.append(dict(source,url=old["url"],watch=False,strict_promotion=True,discover=False))
     # Protect the known contest checks from a long unresponsive directory.
-    queue.sort(key=lambda x:0 if x["kind"]=="contest" and contest_key(x) in {contest_key(o) for o in previous} else 1)
+    previous_keys={contest_key(o) for o in previous}
+    queue.sort(key=lambda x:0 if x["kind"]=="contest" and contest_key(x) in previous_keys else 1 if x.get("promotion_review") else 2 if x.get("watch") or (x["kind"]=="promotion" and contest_key(x) in previous_keys) else 3)
     while (queue or detail_pool) and len(seen)<MAX_PAGES and time.monotonic()-started<MAX_RUNTIME:
         if not queue:
             if detail_count>=MAX_DETAILS:break
@@ -405,7 +484,13 @@ def run():
                     if entry["url"] not in seen and not any(c["url"]==entry["url"] for c in queue):queue.append(entry)
                 report.append({"source":src["name"],"status":"fiche de découverte consultée","candidates":len(leads)})
                 continue
-            row=make_record(page,src,final,now)
+            if src.get("promotion_review"):row=reviewed_promotion(page,src,final,now)
+            elif src.get("watch") or src.get("strict_promotion"):row=strict_promotion(page,src,final,now)
+            else:row=make_record(page,src,final,now)
+            if src.get("watch"):
+                for candidate in promo_links(page,src,final):
+                    if candidate not in seen and not any(x["url"]==candidate for x in queue):
+                        queue.append(dict(src,url=candidate,watch=False,strict_promotion=True,discover=False))
             draw_page=page
             if src.get("rules_url"):
                 try:
@@ -455,7 +540,7 @@ def run():
                     pattern=r"concours|contest|giveaway" if src["kind"]=="contest" else r"promotion|offres-speciales|special-offers|boxing|deals|solde"
                     if not re.search(pattern,path):continue
                     if any(c["url"]==candidate for c in queue):continue
-                    queue.append(dict({k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url")},url=candidate,discover=False));n+=1
+                    queue.append(dict({k:v for k,v in src.items() if k not in ("rules_url","rules_hosts","draw_rules_url","label","campaign","review","exact_url","promotion_review")},url=candidate,discover=False));n+=1
                     if n>=2:break
         except Exception as e:
             outcomes[key]="temporary" if temporary_error(e) else "invalid"
