@@ -23,7 +23,7 @@ except ZoneInfoNotFoundError:
     # Windows without IANA zone data: timezone of the Quebec PC is used.
     TZ=dt.datetime.now().astimezone().tzinfo
 MAX_BYTES=2_000_000
-MAX_PAGES=38
+MAX_PAGES=45
 MONTHS={m:i for i,names in enumerate(["janvier janv january jan","fevrier fevr february feb","mars march mar","avril avr april apr","mai may","juin june jun","juillet juil july jul","aout august aug","septembre sept september sep","octobre oct october","novembre nov november","decembre dec december dec"],1) for m in names.split()}
 M="(?:"+"|".join(sorted(MONTHS,key=len,reverse=True))+")"
 DATE=r"(?:\d{1,2}\s*(?:er|st|nd|rd|th)?\s+"+M+r"\.?\s+20\d{2}|"+M+r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,)?\s+20\d{2})"
@@ -31,7 +31,7 @@ END=re.compile(r"(?:se termine(?:ra)?(?:\s+le)?|prend fin(?:\s+le)?|date limite(
 RANGE=re.compile(r"(?:concours|contest)\s+(?:valide|ouvert|valid|open)\s+(?:du|from)\s*("+DATE+r")\s+(?:au|to)\s*("+DATE+r")",re.I)
 START=re.compile(r"(?:debute(?:ra)?(?:\s+le)?|commence(?:\s+le)?|starts?(?:\s+on)?|begins?(?:\s+on)?)\s*("+DATE+")",re.I)
 # Travel/prize words must appear together with an explicit contest or sale headline.
-TRAVEL=re.compile(r"\b(voyage|vols?|billets? d'avion|sejours?|forfaits?|vacances|croisieres?|hotels?|chalet|escapade|excursions?|travel|flights?|vacations?|cruise|resort|getaway|trip|airfare|accommodation)\b")
+TRAVEL=re.compile(r"\b(voyages?|vols?|billets? d'avion|sejours?|forfaits?|vacances|croisieres?|hotels?|chalets?|escapades?|excursions?|travel|flights?|vacations?|cruise|resort|getaway|trip|airfare|accommodation)\b")
 PROMO=re.compile(r"\b(promotion|aubaines?|rabais|economis|economies|solde|liquidation|offre|deal|sale|discount|save|savings|gratuit|offerte)\w*")
 CONTEST=re.compile(r"\b(concours|contest|giveaway|sweepstakes|gagnez|remportez|win)\b")
 PRIZE=re.compile(r"\b(gagnez|gagner|remportez|remporter|prix|credit voyage|win|prize|reward)\b")
@@ -161,8 +161,9 @@ def directory_links(page,src,base):
         u=urllib.parse.urljoin(base,href).split("#")[0]
         parsed=urllib.parse.urlparse(u)
         if not valid_url(u) or parsed.hostname not in src["hosts"]:continue
-        if not re.search(r"concours-(?:gagnez|gagner|win)|concours-voyages/concours-",parsed.path.lower()):continue
-        if not TRAVEL.search(norm(parsed.path.replace("-"," "))):continue
+        path=parsed.path.lower()
+        if not re.search(r"concours-(?:gagnez|gagner|win)|concours-voyages/concours-|/concours/[^/]+|/concours-web/\d+_",path):continue
+        if not (TRAVEL.search(norm(path.replace("-"," ").replace("_"," "))) or ("/concours-web/categories/voyages" in base and re.search(r"/concours-web/\d+_",path))):continue
         results[u]=True
         if len(results)>=20:break
     return list(results)
@@ -175,6 +176,18 @@ def run():
         try:
             if not permitted(url):raise ValueError("robots.txt interdit ou inaccessible")
             text,final=get_page(url,set(src["hosts"]));page=Page();page.feed(text)
+            if src["kind"]=="official_index":
+                # Only the official domain's individual contest pages; never publish the index.
+                links=[]
+                for href in page.links:
+                    candidate=urllib.parse.urljoin(final,href).split("#")[0]
+                    path=urllib.parse.urlparse(candidate).path
+                    if valid_url(candidate) and urllib.parse.urlparse(candidate).hostname in src["hosts"] and re.search(r"/fr/concours/\d+-",path) and candidate not in links and candidate not in seen:
+                        links.append(candidate)
+                    if len(links)>=4:break
+                queue[:0]=[dict(src,name="Groupe Voyages Québec",kind="contest",url=u,discover=False) for u in links if not any(c["url"]==u for c in queue)]
+                report.append({"source":src["name"],"status":"répertoire officiel consulté","candidates":len(links)})
+                continue
             if src["kind"]=="directory":
                 links=directory_links(page,src,final)
                 discovery.extend({"directory":src["name"],"url":u,"status":"À vérifier auprès de l’organisateur"} for u in links)
@@ -198,7 +211,7 @@ def run():
         except Exception as e:report.append({"source":src["name"],"status":"non vérifiée", "reason":str(e)[:140]})
         time.sleep(1)
     unique=deduplicate(records)
-    feed={"version":1,"generatedAt":now.isoformat(),"sourcesChecked":len(seen),"offers":unique,"report":report,"discovery":discovery}
+    feed={"version":1,"generatedAt":now.isoformat(),"sourcesChecked":len(seen),"offers":unique,"report":report,"discovery":list({d["url"]:d for d in discovery}.values())}
     path=ROOT/"feed.json";temp=path.with_suffix(".tmp");temp.write_text(json.dumps(feed,ensure_ascii=False,indent=2),encoding="utf-8");temp.replace(path)
     print(f"{len(feed['offers'])} offres confirmées sur {len(seen)} pages; aucun tarif inventé.")
 if __name__=="__main__":run()
