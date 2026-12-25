@@ -11,6 +11,70 @@
     "img": "cruise"
   },
   {
+    "name": "Auberge Godefroy",
+    "kind": "contest",
+    "url": "https://www.aubergegodefroy.com/fr/concours/",
+    "hosts": [
+      "www.aubergegodefroy.com",
+      "aubergegodefroy.com"
+    ],
+    "discover": true,
+    "img": "coach"
+  },
+  {
+    "name": "Boulangerie St-Méthode",
+    "kind": "contest",
+    "url": "https://concoursstmethode.com/",
+    "hosts": [
+      "concoursstmethode.com",
+      "www.concoursstmethode.com"
+    ],
+    "discover": false,
+    "img": "coach"
+  },
+  {
+    "name": "Voyages en direct",
+    "kind": "contest",
+    "url": "https://concours.voyage/signup.php?iParentAgentID=0&sLanguage=fr",
+    "hosts": [
+      "concours.voyage",
+      "crm.voyagesendirect.com",
+      "voyagesendirect.com"
+    ],
+    "discover": false
+  },
+  {
+    "name": "La Boutique du Vin",
+    "kind": "contest",
+    "url": "https://www.lbv.vin/en/concoursheritagelaurentperrier",
+    "hosts": [
+      "www.lbv.vin",
+      "lbv.vin"
+    ],
+    "discover": false,
+    "img": "coach"
+  },
+  {
+    "name": "Concours du Jour",
+    "kind": "directory",
+    "url": "https://www.concoursdujour.com/concours/voyages/",
+    "hosts": [
+      "www.concoursdujour.com",
+      "concoursdujour.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Québec Concours Gratuits",
+    "kind": "directory",
+    "url": "https://www.quebecconcoursgratuits.com/concours-voyages",
+    "hosts": [
+      "www.quebecconcoursgratuits.com",
+      "quebecconcoursgratuits.com"
+    ],
+    "discover": true
+  },
+  {
     "name": "Vacances Sunwing",
     "kind": "promotion",
     "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
