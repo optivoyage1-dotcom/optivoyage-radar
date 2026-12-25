@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T11:01:34.081926-05:00",
+  "generatedAt": "2026-12-25T11:03:01.604280-05:00",
   "sourcesChecked": 87,
   "offers": [
     {
@@ -11,8 +11,8 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
@@ -26,14 +26,35 @@
     },
     {
       "kind": "contest",
+      "source": "Auberge Godefroy",
+      "title": "Concours Séjour des Fêtes",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://www.aubergegodefroy.com/fr/concours/",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "endAt": "2026-12-31T00:00:00-05:00",
+      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
+      "rules": "https://www.aubergegodefroy.com/fichiersUpload/fichiers/20261102112519-reoeglements-concours-2026-05-sejour-des-fetes.pdf",
+      "entry": "Conditions sur la source",
+      "draw": "2027-01-05",
+      "drawAt": "2027-01-05",
+      "drawApprox": false,
+      "participation": {
+        "mode": "once"
+      }
+    },
+    {
+      "kind": "contest",
       "source": "Boulangerie St-Méthode",
       "title": "Gagnez un séjour en chalet en famille",
       "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
       "url": "https://concoursstmethode.com/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-01-05T23:59:00-05:00",
       "deadline": "2027-01-05 à 23 h 59 HE",
       "rules": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
@@ -53,8 +74,8 @@
       "url": "https://labelleexcuse.com/fr/pages/concours",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-01-31T23:59:00-05:00",
       "deadline": "2027-01-31 à 23 h 59 HE",
       "rules": "https://labelleexcuse.com/fr/pages/contest-rules",
@@ -74,8 +95,8 @@
       "url": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-01-15T23:59:00-05:00",
       "deadline": "2027-01-15 à 23 h 59 HE",
       "rules": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
@@ -95,8 +116,8 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -108,8 +129,8 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -121,8 +142,8 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -134,8 +155,8 @@
       "url": "https://gvq.ca/fr/concours/529-gagnez-2-billets-d-avion-air-canada-video-7",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2026-12-31T23:59:00-05:00",
       "deadline": "2026-12-31 à 23 h 59 HE",
       "rules": "https://cdn.ofsys.com/T/OFSYS/H/C1811/5319/x3Jwtb/reglement-concours-des-fetes-2-billets-avion-air-canada-a-gagner-dec26.pdf%20",
@@ -150,56 +171,14 @@
     },
     {
       "kind": "contest",
-      "source": "AIRA+ — chauffage et climatisation",
-      "title": "Concours : gagnez un crédit voyage de 5 000 $",
-      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
-      "url": "https://airaplus.ca/concours-voyage-2026/",
-      "status": "Concours voyage",
-      "img": "resort",
-      "verified": "2026-12-25 10:56 HE",
-      "startAt": "2026-12-25T10:56:32.107434-05:00",
-      "endAt": "2026-12-31T23:59:00-05:00",
-      "deadline": "2026-12-31 à 23 h 59 HE",
-      "rules": "https://airaplus.ca/concours-voyage-2026/reglements/",
-      "entry": "Sans achat requis",
-      "draw": "2027-01-29",
-      "drawAt": "2027-01-29",
-      "drawApprox": false,
-      "participation": {
-        "mode": "conditional"
-      }
-    },
-    {
-      "kind": "contest",
-      "source": "Auberge Godefroy",
-      "title": "Concours Séjour des Fêtes",
-      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
-      "url": "https://www.aubergegodefroy.com/fr/concours/",
-      "status": "Concours voyage",
-      "img": "coach",
-      "verified": "2026-12-25 11:01 HE",
-      "startAt": "2026-12-25T11:01:34.081926-05:00",
-      "endAt": "2026-12-31T00:00:00-05:00",
-      "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
-      "rules": "https://www.aubergegodefroy.com/fichiersUpload/fichiers/20261102112519-reoeglements-concours-2026-05-sejour-des-fetes.pdf",
-      "entry": "Conditions sur la source",
-      "draw": "2027-01-05",
-      "drawAt": "2027-01-05",
-      "drawApprox": false,
-      "participation": {
-        "mode": "once"
-      }
-    },
-    {
-      "kind": "contest",
       "source": "Équipe St-Pierre — immobilier",
       "title": "Concours : gagnez un voyage au Costa Rica de 5 000 $",
       "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
       "url": "https://equipestpierre.com/concours-voyage/",
       "status": "Concours voyage",
       "img": "resort",
-      "verified": "2026-12-25 11:01 HE",
-      "startAt": "2026-12-25T11:01:34.081926-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2026-12-31T00:00:00-05:00",
       "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://equipestpierre.com/concours-voyage/",
@@ -213,14 +192,35 @@
     },
     {
       "kind": "contest",
+      "source": "AIRA+ — chauffage et climatisation",
+      "title": "Concours : gagnez un crédit voyage de 5 000 $",
+      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
+      "url": "https://airaplus.ca/concours-voyage-2026/",
+      "status": "Concours voyage",
+      "img": "resort",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
+      "endAt": "2026-12-31T23:59:00-05:00",
+      "deadline": "2026-12-31 à 23 h 59 HE",
+      "rules": "https://airaplus.ca/concours-voyage-2026/reglements/",
+      "entry": "Sans achat requis",
+      "draw": "2027-01-29",
+      "drawAt": "2027-01-29",
+      "drawApprox": false,
+      "participation": {
+        "mode": "conditional"
+      }
+    },
+    {
+      "kind": "contest",
       "source": "MIA Bijoux",
       "title": "Concours : gagnez un voyage en Grèce de 10 000 $",
       "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
       "url": "https://mia-bijoux.ca/fr/pages/contest",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 11:01 HE",
-      "startAt": "2026-12-25T11:01:34.081926-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2026-12-31T23:59:00-05:00",
       "deadline": "2026-12-31 à 23 h 59 HE",
       "rules": "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
@@ -240,8 +240,8 @@
       "url": "https://www.coca-cola.com/ca/fr/offres/portefeuille/the-des-fetes-2026",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 11:01 HE",
-      "startAt": "2026-12-25T11:01:34.081926-05:00",
+      "verified": "2026-12-25 11:03 HE",
+      "startAt": "2026-12-25T11:03:01.604280-05:00",
       "endAt": "2027-01-02T23:59:00-05:00",
       "deadline": "2027-01-02 à 23 h 59 HE",
       "rules": "https://www.coca-cola.com/ca/fr/legal/the-des-fetes-2026",
@@ -262,7 +262,7 @@
     {
       "source": "Concours du Jour — nouveautés",
       "status": "répertoire consulté",
-      "candidates": 0
+      "candidates": 5
     },
     {
       "source": "Concours Québec Gratuits (.ca)",
@@ -298,7 +298,7 @@
     },
     {
       "source": "Auberge Godefroy",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "Boulangerie St-Méthode",
@@ -323,7 +323,7 @@
     {
       "source": "Concours du Jour",
       "status": "répertoire consulté",
-      "candidates": 0
+      "candidates": 3
     },
     {
       "source": "Québec Concours Gratuits",
@@ -432,7 +432,7 @@
     {
       "source": "Contest Scoop — voyages",
       "status": "répertoire consulté",
-      "candidates": 0
+      "candidates": 5
     },
     {
       "source": "ConcoursEnLigne.ca — voyages",
@@ -451,12 +451,12 @@
     },
     {
       "source": "ContestGirl — Canada",
-      "status": "répertoire consulté",
-      "candidates": 0
+      "status": "non vérifiée",
+      "reason": "robots.txt interdit ou inaccessible"
     },
     {
       "source": "Équipe St-Pierre — immobilier",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "AIRA+ — chauffage et climatisation",
@@ -464,7 +464,7 @@
     },
     {
       "source": "MIA Bijoux",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "Krown — antirouille",
@@ -472,19 +472,32 @@
     },
     {
       "source": "Coca-Cola Canada",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "CF Montréal",
       "status": "aucune offre datée clairement reconnue"
     },
     {
+      "source": "Auberge Godefroy",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Auberge Godefroy",
+      "status": "non vérifiée",
+      "reason": "contenu non HTML"
+    },
+    {
       "source": "Vacances Sunwing",
       "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "Vacances Sunwing",
       "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Vacances Air Canada",
+      "status": "confirmée"
     },
     {
       "source": "Vacances Air Canada",
@@ -519,6 +532,10 @@
       "status": "aucune offre datée clairement reconnue"
     },
     {
+      "source": "Tourisme Laurentides",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
       "source": "Rouge FM",
       "status": "aucune offre datée clairement reconnue"
     },
@@ -532,6 +549,11 @@
     },
     {
       "source": "Québec Concours Gratuits",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
+    },
+    {
+      "source": "Contest Scoop — voyages",
       "status": "fiche de découverte consultée",
       "candidates": 0
     },
@@ -565,6 +587,11 @@
       "candidates": 0
     },
     {
+      "source": "Contest Scoop — voyages",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
+    },
+    {
       "source": "Québec Concours Gratuits",
       "status": "fiche de découverte consultée",
       "candidates": 0
@@ -576,6 +603,11 @@
     },
     {
       "source": "Québec Concours Gratuits",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
+    },
+    {
+      "source": "Contest Scoop — voyages",
       "status": "fiche de découverte consultée",
       "candidates": 0
     },
@@ -608,40 +640,34 @@
       "source": "Contest Canada — voyages",
       "status": "fiche de découverte consultée",
       "candidates": 0
-    },
-    {
-      "source": "Concours en ligne",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
-      "source": "Contest Canada — voyages",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
-      "source": "Contest Canada — voyages",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
-      "source": "Auberge Godefroy",
-      "status": "confirmée — contrôle ciblé du règlement officiel"
-    },
-    {
-      "source": "Équipe St-Pierre — immobilier",
-      "status": "confirmée — contrôle ciblé du règlement officiel"
-    },
-    {
-      "source": "MIA Bijoux",
-      "status": "confirmée — contrôle ciblé du règlement officiel"
-    },
-    {
-      "source": "Coca-Cola Canada",
-      "status": "confirmée — contrôle ciblé du règlement officiel"
     }
   ],
   "discovery": [
+    {
+      "directory": "Concours du Jour",
+      "url": "https://www.concoursdujour.com/concours-gagnez-une-escapade-gastronomique-et-hivernale-a-bromont-avec-laurent-perrier/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour",
+      "url": "https://www.concoursdujour.com/concours-gagnez-un-sejour-detente-pour-deux-de-1200-a-lauberge-godefroy/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour",
+      "url": "https://www.concoursdujour.com/concours-gagnez-un-voyage-a-san-francisco-pour-deux-avec-exzo/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour — nouveautés",
+      "url": "https://www.concoursdujour.com/concours-gagnez-2-nuits-en-couple-au-chalet-nox-dune-valeur-de-650/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Concours du Jour — nouveautés",
+      "url": "https://www.concoursdujour.com/concours-gagnez-lun-des-trois-sejours-de-ski-pour-deux-de-7500-avec-halls/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
     {
       "directory": "Concours Québec Gratuits (.ca)",
       "url": "https://www.concoursquebecgratuits.ca/concours/concours-ski-lafleur-par-olymel-un-sejour-de-ski-a-bromont-pour-quatre-personnes-1-800",
@@ -820,6 +846,31 @@
     {
       "directory": "Contest Canada — Québec",
       "url": "https://www.contestcanada.net/2026/12/11/win-a-1-week-all-inclusive-trip-to-cancun-mexico-valued-at-4470-or-1-of-6-suitcases-valued-at-200/comment-page-1/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Contest Scoop — voyages",
+      "url": "https://www.contestscoop.com/win-vacation-trips/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Contest Scoop — voyages",
+      "url": "https://www.contestscoop.com/win-trip-to-tahiti-french-polynesia/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Contest Scoop — voyages",
+      "url": "https://www.contestscoop.com/win-cruise/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Contest Scoop — voyages",
+      "url": "https://www.contestscoop.com/win-trip-juno-awards/",
+      "status": "À vérifier auprès de l’organisateur"
+    },
+    {
+      "directory": "Contest Scoop — voyages",
+      "url": "https://www.contestscoop.com/win-vacation-trips/page/2/",
       "status": "À vérifier auprès de l’organisateur"
     }
   ]
