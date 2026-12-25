@@ -148,6 +148,15 @@ def permitted(url):
         except Exception:robots[origin]=False
     rp=robots[origin]; return rp if isinstance(rp,bool) else rp.can_fetch(UA,url)
 
+DRAW_AFTER=re.compile(r"(?:\btirage(?: au sort)?(?: (?:du grand prix|final))?(?: (?:aura lieu|sera (?:effectue|realise|tenu)))?\s*(?:le|:)\s*|\b(?:gagnant(?:e)?|personne gagnante) sera (?:pigee?|selectionnee?) (?:le|en date du)\s*|\bdraw(?: will take place| will be held)? (?:on|:)\s*)(?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?("+DATE+")",re.I)
+DRAW_BEFORE=re.compile(r"\ble ("+DATE+r")(?:,? a \d{1,2}\s*h\s*\d{0,2}(?:\s*(?:he|hne|hae))?)?\s*,?\s*(?:un(?: \(1\))?|le) tirage(?: au sort)? sera (?:effectue|realise|tenu)",re.I)
+def draw_date(page, end_at):
+    t=norm(" ".join(page.text))
+    close=dt.datetime.fromisoformat(end_at).date()
+    dates={parse_date(m.group(1)) for pattern in (DRAW_AFTER,DRAW_BEFORE) for m in pattern.finditer(t)}
+    dates={d for d in dates if d and d>=close}
+    return next(iter(dates)).isoformat() if len(dates)==1 else None
+
 def rule_record(page, rules, src, url, rule_url, now):
     """Only a curated official campaign whose identity is visible in BOTH documents."""
     marker=norm(src["campaign"])
@@ -236,15 +245,35 @@ def run():
                 report.append({"source":src["name"],"status":"répertoire consulté","candidates":len(links)})
                 continue
             row=make_record(page,src,final,now)
+            draw_page=page
             if src.get("rules_url"):
                 try:
                     ru=src["rules_url"]
                     if ru not in rule_cache:rule_cache[ru]=get_rules(ru,set(src.get("rules_hosts",src["hosts"])))
                     rules,rule_final=rule_cache[ru]
                     row=rule_record(page,rules,src,final,rule_final,now)
+                    draw_page=rules
                 except Exception as e:
                     row=None
                     report.append({"source":src["name"],"status":"règlement non vérifié","reason":str(e)[:140]})
+            if row and row["kind"]=="contest":
+                draw=draw_date(draw_page,row["endAt"])
+                if not draw and not src.get("rules_url"):
+                    # Follow explicitly linked, reviewed official rules only.
+                    ru=src.get("draw_rules_url")
+                    links={urllib.parse.urljoin(final,h).split("#")[0] for h in page.links}
+                    if ru and ru in links:
+                        try:
+                            if ru not in rule_cache:rule_cache[ru]=get_rules(ru,set(src["hosts"]))
+                            rules,rule_final=rule_cache[ru]
+                            draw=draw_date(rules,row["endAt"])
+                            if draw:row["rules"]=rule_final
+                        except Exception as e:
+                            report.append({"source":src["name"],"status":"tirage non vérifié","reason":str(e)[:140]})
+                if draw:row.update(draw=draw,drawAt=draw)
+                else:
+                    row=None
+                    report.append({"source":src["name"],"status":"date de tirage non confirmée"})
             if row:records.append(row)
             report.append({"source":src["name"],"status":"confirmée" if row else "aucune offre datée clairement reconnue"})
             # Discovery is intentionally bounded and restricted to official provider domains.
