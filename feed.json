@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T10:34:34.014943-05:00",
-  "sourcesChecked": 54,
+  "generatedAt": "2026-12-25T10:38:41.372294-05:00",
+  "sourcesChecked": 53,
   "offers": [
     {
       "kind": "contest",
@@ -11,14 +11,17 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
       "entry": "Sans achat requis",
       "draw": "2027-03-31",
-      "drawAt": "2027-03-31"
+      "drawAt": "2027-03-31",
+      "participation": {
+        "mode": "unknown"
+      }
     },
     {
       "kind": "contest",
@@ -28,14 +31,17 @@
       "url": "https://www.aubergegodefroy.com/fr/concours/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2026-12-31T00:00:00-05:00",
       "deadline": "2026-12-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://www.aubergegodefroy.com/fichiersUpload/fichiers/20261102112519-reoeglements-concours-2026-05-sejour-des-fetes.pdf",
       "entry": "Conditions sur la source",
       "draw": "2027-01-05",
-      "drawAt": "2027-01-05"
+      "drawAt": "2027-01-05",
+      "participation": {
+        "mode": "once"
+      }
     },
     {
       "kind": "contest",
@@ -45,14 +51,17 @@
       "url": "https://concoursstmethode.com/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2027-01-05T23:59:00-05:00",
       "deadline": "2027-01-05 à 23 h 59 HE",
       "rules": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
       "entry": "Sans achat requis",
       "draw": "2027-01-06",
-      "drawAt": "2027-01-06"
+      "drawAt": "2027-01-06",
+      "participation": {
+        "mode": "daily"
+      }
     },
     {
       "kind": "contest",
@@ -62,14 +71,17 @@
       "url": "https://labelleexcuse.com/fr/pages/concours",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2027-01-31T23:59:00-05:00",
       "deadline": "2027-01-31 à 23 h 59 HE",
       "rules": "https://labelleexcuse.com/fr/pages/contest-rules",
       "entry": "Sans achat requis",
       "draw": "2027-02-01",
-      "drawAt": "2027-02-01"
+      "drawAt": "2027-02-01",
+      "participation": {
+        "mode": "once"
+      }
     },
     {
       "kind": "contest",
@@ -79,14 +91,17 @@
       "url": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2027-01-15T23:59:00-05:00",
       "deadline": "2027-01-15 à 23 h 59 HE",
       "rules": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
       "entry": "Sans achat requis",
       "draw": "2027-01-18",
-      "drawAt": "2027-01-18"
+      "drawAt": "2027-01-18",
+      "participation": {
+        "mode": "once"
+      }
     },
     {
       "kind": "promotion",
@@ -96,8 +111,8 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -109,8 +124,8 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -122,8 +137,8 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
     },
@@ -135,14 +150,18 @@
       "url": "https://gvq.ca/fr/concours/529-gagnez-2-billets-d-avion-air-canada-video-7",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-25 10:34 HE",
-      "startAt": "2026-12-25T10:34:34.014943-05:00",
+      "verified": "2026-12-25 10:38 HE",
+      "startAt": "2026-12-25T10:38:41.372294-05:00",
       "endAt": "2026-12-31T23:59:00-05:00",
       "deadline": "2026-12-31 à 23 h 59 HE",
       "rules": "https://cdn.ofsys.com/T/OFSYS/H/C1811/5319/x3Jwtb/reglement-concours-des-fetes-2-billets-avion-air-canada-a-gagner-dec26.pdf%20",
       "entry": "Sans achat requis",
       "draw": "2027-01-06",
-      "drawAt": "2027-01-06"
+      "drawAt": "2027-01-06",
+      "participation": {
+        "mode": "forms",
+        "max": 7
+      }
     }
   ],
   "report": [
@@ -321,10 +340,6 @@
     {
       "source": "Vacances Sunwing",
       "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Vacances Air Canada",
-      "status": "confirmée"
     },
     {
       "source": "Vacances Air Canada",
