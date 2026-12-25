@@ -687,5 +687,45 @@
       "time_confirmed": "se termine le {DATE} a 23h59 \\(hne\\)",
       "once": "une \\(1\\) participation par personne au concours est permise"
     }
+  },
+  {
+    "name": "Rogers — Raptors",
+    "url": "https://about.rogers.com/wp-content/uploads/Raptors-Contest-2026-RRs_EN.pdf",
+    "kind": "contest",
+    "hosts": [
+      "about.rogers.com"
+    ],
+    "discover": false,
+    "img": "coach",
+    "campaign": "2026-27 basketball ticket giveaways",
+    "label": "Concours : deux voyages à Toronto pour les Raptors (3 500 $ chacun)",
+    "rules_url": "https://about.rogers.com/wp-content/uploads/Raptors-Contest-2026-RRs_EN.pdf",
+    "rules_hosts": [
+      "about.rogers.com"
+    ],
+    "document_only": true,
+    "exact_url": true,
+    "review": {
+      "required": [
+        "a resident of canada who has reached the age of majority",
+        "tier 2 is open to eligible entrants across canada",
+        "no purchase is necessary to enter",
+        "email entry during the contest period",
+        "two \\(2\\) tier 2 trip prizes",
+        "three thousand five hundred canadian dollars",
+        "automatically be carried forward into the second trip prize entry period",
+        "no new entry is required"
+      ],
+      "start": "contest begins at 12:00 a.m. eastern time \\(et\\) on wednesday, {DATE}",
+      "end": "ends at 11:59:59 p.m. et on sunday, {DATE}",
+      "draw": "2\\. monday, 25 january, 2027 sunday, march 21, 2027 monday, {DATE}",
+      "first": "trip prize draw dates at about 10:00 a.m. et 1\\. wednesday, 21 october 2026 sunday, 24 january 2027 monday, {DATE}",
+      "extra_draws": [
+        "first"
+      ],
+      "time_confirmed": "ends at 11:59:59 p.m. et on sunday, {DATE}",
+      "once": "limit of one \\(1\\) entry per person during the entire contest period",
+      "description": "Deux voyages à Toronto avec hôtel et billets des Raptors. Une seule participation, reportée au deuxième tirage si admissible. Clients : application MyRogers; non-clients : courriel selon la section 4 du règlement. Aucun achat requis."
+    }
   }
 ]
