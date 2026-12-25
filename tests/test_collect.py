@@ -146,3 +146,13 @@ class RetentionTests(unittest.TestCase):
   from collect import temporary_error
   def error(code):return urllib.error.HTTPError(self.old["url"],code,"",None,None)
   self.assertFalse(temporary_error(error(404)));self.assertTrue(temporary_error(error(503)))
+
+class MultiDrawTests(unittest.TestCase):
+ def test_two_draws_one_campaign(self):
+  p=Page();p.text=["Escapade test. Résidents du Québec. Aucun achat requis. Prix : séjour. Début le 1 décembre 2026. Fin le 31 mars 2027 à 23 h 59. Tirage intermédiaire le 25 january, 2027. Tirage final le 1 avril 2027. Une participation par personne."]
+  src=dict(SRC,campaign="Escapade test",label="Concours séjour",review={"required":["residents du quebec","aucun achat requis","prix : sejour"],"start":"debut le {DATE}","end":"fin le {DATE}","draw":"tirage final le {DATE}","first":"tirage intermediaire le {DATE}","extra_draws":["first"],"time_confirmed":"fin le {DATE} a 23 h 59","once":"une participation par personne"})
+  url="https://example.test/rules"
+  r=rule_record(p,p,src,url,url,NOW)
+  self.assertEqual(r["drawDates"],["2027-01-25","2027-04-01"]);self.assertEqual(r["drawAt"],"2027-04-01");self.assertEqual(r["participation"]["mode"],"once")
+  p.text[0]=p.text[0].replace("Tirage intermédiaire le 25 january, 2027.","")
+  self.assertIsNone(rule_record(p,p,src,url,url,NOW))
