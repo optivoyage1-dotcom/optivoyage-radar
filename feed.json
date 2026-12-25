@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-25T10:19:34.032129-05:00",
+  "sourcesChecked": 30,
+  "offers": [
+    {
+      "kind": "contest",
+      "source": "Pièces d’auto Supra-Z",
+      "title": "GAGNEZ UNE CROISIÈRE DE RÊVE DE 10 000 $ POUR 2 PERSONNES🚢",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://supraz.ca/concours-croisiere/",
+      "status": "Concours voyage",
+      "img": "cruise",
+      "verified": "2026-12-25 10:19 HE",
+      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "endAt": "2027-03-31T00:00:00-04:00",
+      "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
+      "rules": "https://supraz.ca/concours-croisiere/",
+      "entry": "Sans achat requis",
+      "draw": "Voir le règlement"
+    },
+    {
+      "kind": "promotion",
+      "source": "Vacances Sunwing",
+      "title": "Aubaines d’Après-Noël 2026 – Économisez sur toutes les vacances | Sunwing.ca",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
+      "status": "Promotion publiée",
+      "img": "resort",
+      "verified": "2026-12-25 10:19 HE",
+      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "endAt": "2027-01-03T00:00:00-05:00",
+      "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
+    },
+    {
+      "kind": "promotion",
+      "source": "Vacances Air Canada",
+      "title": "Offres des Fêtes | Économisez avec Vacances Air Canada",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
+      "status": "Promotion publiée",
+      "img": "resort",
+      "verified": "2026-12-25 10:19 HE",
+      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "endAt": "2027-01-03T00:00:00-05:00",
+      "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
+    },
+    {
+      "kind": "promotion",
+      "source": "Club Med",
+      "title": "Offre spéciale vacances tout inclus | Séjour Club Med",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
+      "status": "Promotion publiée",
+      "img": "resort",
+      "verified": "2026-12-25 10:19 HE",
+      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "endAt": "2027-01-04T00:00:00-05:00",
+      "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)"
+    },
+    {
+      "kind": "promotion",
+      "source": "Vacances Air Canada",
+      "title": "Boxing Week Travel Deals | Save with Air Canada Vacations",
+      "desc": "Offre avec échéance publiée. Vérifiez le détail, les conditions et l’admissibilité chez l’organisateur.",
+      "url": "https://vacations.aircanada.com/en/all-deals/boxing-week-packages",
+      "status": "Promotion publiée",
+      "img": "resort",
+      "verified": "2026-12-25 10:19 HE",
+      "startAt": "2026-12-25T10:19:34.032129-05:00",
+      "endAt": "2027-01-03T00:00:00-05:00",
+      "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)"
+    }
+  ],
+  "report": [
+    {
+      "source": "Pièces d’auto Supra-Z",
+      "status": "confirmée"
+    },
+    {
+      "source": "Vacances Sunwing",
+      "status": "confirmée"
+    },
+    {
+      "source": "Vacances Air Canada",
+      "status": "confirmée"
+    },
+    {
+      "source": "Air Canada",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Air Transat",
+      "status": "non vérifiée",
+      "reason": "robots.txt interdit ou inaccessible"
+    },
+    {
+      "source": "Transat",
+      "status": "non vérifiée",
+      "reason": "robots.txt interdit ou inaccessible"
+    },
+    {
+      "source": "WestJet",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Flair Airlines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Porter",
+      "status": "non vérifiée",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "Allegiant",
+      "status": "non vérifiée",
+      "reason": "robots.txt interdit ou inaccessible"
+    },
+    {
+      "source": "Club Med",
+      "status": "confirmée"
+    },
+    {
+      "source": "Club Med Charlevoix",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "RedTag",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Voyages Bergeron",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Voyages Bergeron",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Les Voyages Simon Pelletier",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Groupe Voyages Québec",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Tourisme Laurentides",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "MIA × La Forfaiterie",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Rouge FM",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Voyages Gendron",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Vacances Sunwing",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Vacances Sunwing",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Vacances Air Canada",
+      "status": "confirmée"
+    },
+    {
+      "source": "WestJet",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "WestJet",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "RedTag",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "RedTag",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Voyages Bergeron",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Voyages Bergeron",
+      "status": "aucune offre datée clairement reconnue"
+    }
+  ]
+}
