@@ -1,5 +1,5 @@
 import datetime as dt, unittest
-from collect import Page,make_record,TZ
+from collect import Page,make_record,TZ,deduplicate,directory_links
 NOW=dt.datetime(2026,12,24,12,tzinfo=TZ)
 SRC={'name':'Source de test','kind':'contest'}
 def run(s,kind='contest'):
@@ -19,4 +19,18 @@ class Test(unittest.TestCase):
   d=run('<h2>Gagnez une croisière de rêve de 10 000 $ pour 2 personnes</h2><p>Aucun achat requis. Concours valide du 1er avril 2026 au 31 mars 2027.</p>')
   self.assertIsNotNone(d);self.assertIn('2027-03-31',d['endAt']);self.assertEqual(d['entry'],'Sans achat requis')
  def test_future_range(self):self.assertIsNone(run('<h2>Gagnez une croisière de rêve</h2><p>Concours valide du 1er janvier 2027 au 31 mars 2027.</p>'))
+ def test_godefroy(self):
+  r=run('<h2>Concours Séjour des Fêtes</h2><p>Courez la chance de gagner un séjour de 1200 $. Date limite pour inscription le 31 décembre 2026, à 11h59.</p>')
+  self.assertIsNotNone(r)
+ def test_stmethode(self):
+  r=run('<h2>Gagnez un séjour en chalet en famille</h2><p>Aucun achat requis. Participations acceptées jusqu’au 5 janvier 2027 à 23 h 59 (HNE).</p>')
+  self.assertIsNotNone(r);self.assertIn('23:59',r['endAt'])
+ def test_dedup_language(self):
+  a={'source':'Vacances Air Canada','title':'Boxing Week Travel Deals','url':'https://vacations.aircanada.com/en/all-deals/boxing-week-packages','endAt':'2027-01-03'}
+  b=dict(a,title='Solde des fêtes',url='https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits')
+  c=dict(a,title='Offre différente',url='https://vacations.aircanada.com/fr/offre-differente')
+  self.assertEqual(deduplicate([a,b,c]),[b,c])
+ def test_directory_candidates_not_offers(self):
+  p=Page();p.feed('<a href="/concours-gagnez-un-voyage/">Voyage</a><a href="/concours-gagnez-une-tv/">TV</a><a href="https://untrusted.test/concours-gagnez-un-voyage/">Voyage</a>')
+  self.assertEqual(directory_links(p,{'hosts':['directory.test']},'https://directory.test/'),['https://directory.test/concours-gagnez-un-voyage/'])
 if __name__=='__main__':unittest.main()
