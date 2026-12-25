@@ -157,6 +157,25 @@ def draw_date(page, end_at):
     dates={d for d in dates if d and d>=close}
     return next(iter(dates)).isoformat() if len(dates)==1 else None
 
+
+def participation_policy(page, source=""):
+    """Only explicit limits from the organizer. Unknown never triggers a repeat."""
+    t=norm(" ".join(page.text))
+    if source=="Groupe Voyages Québec" and re.search(r"une?\s*\(1\) participation par formulaire de participation par personne",t) and re.search(r"maximum\s+(?:de\s+)?(?:sept\s*\(7\)|7) participations",t):
+        return {"mode":"forms","max":7}
+    if source=="Pièces d’auto Supra-Z" and re.search(r"une seule participation sans achat est permise par personne",t):
+        return {"mode":"conditional"}
+    one=r"(?:une?\s*\(1\)|une? seule|une?|1|one\s*\(1\)|one|single)"
+    entry=r"(?:bulletin de participation(?: electronique)?|participation|inscription|entry)"
+    day=bool(re.search(r"\b"+one+r"\s+"+entry+r"\s+(?:par personne\s*,?\s*)?(?:par jour|per day|daily)\b",t) or re.search(r"\b"+one+r"\s+entry per (?:person|entrant) per day\b",t))
+    week=bool(re.search(r"\b"+one+r"\s+"+entry+r"\s+(?:par personne\s*,?\s*)?(?:par semaine|per week)\b",t))
+    once=bool(re.search(r"\b"+one+r"\s+"+entry+r"\s+(?:par personne|per (?:person|entrant))(?!\s*[,;]?\s*(?:par jour|par semaine|per day|per week))(?=\s*(?:[.,;]|est permise|pour toute|pendant toute|par adresse|during|for the|$))",t))
+    if sum((day,week,once))>1:return {"mode":"unknown"}
+    if day:return {"mode":"daily"}
+    if week:return {"mode":"weekly"}
+    if once:return {"mode":"once"}
+    return {"mode":"unknown"}
+
 def rule_record(page, rules, src, url, rule_url, now):
     """Only a curated official campaign whose identity is visible in BOTH documents."""
     marker=norm(src["campaign"])
@@ -258,7 +277,7 @@ def run():
                     report.append({"source":src["name"],"status":"règlement non vérifié","reason":str(e)[:140]})
             if row and row["kind"]=="contest":
                 draw=draw_date(draw_page,row["endAt"])
-                if not draw and not src.get("rules_url"):
+                if not src.get("rules_url"):
                     # Follow explicitly linked, reviewed official rules only.
                     ru=src.get("draw_rules_url")
                     links={urllib.parse.urljoin(final,h).split("#")[0] for h in page.links}
@@ -266,11 +285,12 @@ def run():
                         try:
                             if ru not in rule_cache:rule_cache[ru]=get_rules(ru,set(src["hosts"]))
                             rules,rule_final=rule_cache[ru]
-                            draw=draw_date(rules,row["endAt"])
+                            draw=draw or draw_date(rules,row["endAt"])
+                            draw_page=rules
                             if draw:row["rules"]=rule_final
                         except Exception as e:
                             report.append({"source":src["name"],"status":"tirage non vérifié","reason":str(e)[:140]})
-                if draw:row.update(draw=draw,drawAt=draw)
+                if draw:row.update(draw=draw,drawAt=draw,participation=participation_policy(draw_page,src["name"]))
                 else:
                     row=None
                     report.append({"source":src["name"],"status":"date de tirage non confirmée"})
