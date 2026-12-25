@@ -122,17 +122,6 @@
     "discover": false
   },
   {
-    "name": "La Boutique du Vin",
-    "kind": "contest",
-    "url": "https://www.lbv.vin/en/concoursheritagelaurentperrier",
-    "hosts": [
-      "www.lbv.vin",
-      "lbv.vin"
-    ],
-    "discover": false,
-    "img": "coach"
-  },
-  {
     "name": "Concours du Jour",
     "kind": "directory",
     "url": "https://www.concoursdujour.com/concours/voyages/",
@@ -522,5 +511,181 @@
     ],
     "discover": false,
     "img": "resort"
+  },
+  {
+    "name": "La Boutique du Vin — Laurent-Perrier",
+    "url": "https://www.lbv.vin/concoursheritagelaurentperrier",
+    "kind": "contest",
+    "hosts": [
+      "www.lbv.vin",
+      "lbv.vin"
+    ],
+    "discover": false,
+    "img": "coach",
+    "campaign": "laurent-perrier",
+    "label": "Concours : escapade gastronomique à Bromont de 1 000 $",
+    "rules_url": "https://www.lbv.vin/reglementsconcoursheritagelaurentperrier",
+    "rules_hosts": [
+      "www.lbv.vin",
+      "lbv.vin"
+    ],
+    "review": {
+      "required": [
+        "residents du quebec",
+        "aucun achat n.est requis",
+        "1 000 \\$",
+        "escapade gastronomique"
+      ],
+      "start": "concours debute le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "end": "se termine le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "draw": "tirage au sort sera effectue le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "time_confirmed": "se termine le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE} a 23 h 59 \\(he\\)",
+      "once": "une seule participation par personne est autorisee"
+    }
+  },
+  {
+    "name": "Chalets WOW",
+    "url": "https://woobox.com/qr7ha4/",
+    "kind": "contest",
+    "hosts": [
+      "woobox.com"
+    ],
+    "discover": false,
+    "img": "coach",
+    "campaign": "chalets wow",
+    "label": "Concours : trois nuits dans les Laurentides",
+    "rules_url": "https://woobox.com/qr7ha4/",
+    "rules_hosts": [
+      "woobox.com"
+    ],
+    "review": {
+      "required": [
+        "residents du quebec",
+        "aucun achat requis",
+        "escapade de 3 nuits"
+      ],
+      "start": "debute le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "end": "se termine le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "draw": "gagnant sera tire au sort.{0,100}?, le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}"
+    },
+    "exact_url": true
+  },
+  {
+    "name": "Halls — Mondelēz",
+    "url": "https://www.snackworks.ca/fr/hallsconcourshivernal/",
+    "kind": "contest",
+    "hosts": [
+      "www.snackworks.ca",
+      "snackworks.ca"
+    ],
+    "discover": false,
+    "img": "coach",
+    "campaign": "escapade hivernale par excellence halls",
+    "label": "Concours : gagnez un séjour de ski pour deux",
+    "rules_url": "https://assets.ctfassets.net/diamqz8bnhjo/7nwZ9ijw4shyjG36lCSso6/346aded75f7d0ababfa290cad58aaff0/Halls_Mondelez_Canada_FR.pdf",
+    "rules_hosts": [
+      "assets.ctfassets.net",
+      "snackworks.ca",
+      "www.snackworks.ca"
+    ],
+    "review": {
+      "required": [
+        "residant legalement au canada",
+        "aucun achat requis",
+        "forfait de remontees mecaniques"
+      ],
+      "start": "debute le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "end": "se termine le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "draw": "tirage au sort aura lieu le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE}",
+      "time_confirmed": "se termine le (?:lundi |mardi |mercredi |jeudi |vendredi |samedi |dimanche )?{DATE} a 23 h 59 min, he",
+      "once": "une \\(1\\) participation par personne pendant la periode",
+      "approx": "ou vers cette date"
+    }
+  },
+  {
+    "name": "Événements Attractions Québec — Microtel",
+    "url": "https://formulaires.satqfeq.com/mynetforms.php?fid=9D889E4B-6709-47B9-8F8A-A8F74D208BD1",
+    "kind": "contest",
+    "hosts": [
+      "formulaires.satqfeq.com"
+    ],
+    "discover": false,
+    "img": "coach",
+    "campaign": "un sejour inoubliable au microtel",
+    "label": "Concours : deux nuits au Microtel Mont-Tremblant",
+    "rules_url": "https://formulaires.satqfeq.com/reglements/Reglements_Concours_Microtel_Mont_Tremblant_12-2026.pdf",
+    "rules_hosts": [
+      "formulaires.satqfeq.com"
+    ],
+    "review": {
+      "required": [
+        "reside au canada",
+        "aucun achat n.est necessaire",
+        "deux nuitees"
+      ],
+      "start": "a compter du {DATE}",
+      "end": "jusqu.au {DATE}",
+      "draw": "tirage du prix sera effectue.{0,240}?, le {DATE}",
+      "time_confirmed": "jusqu.au {DATE} a 23 h 59 \\(he\\)"
+    },
+    "exact_url": true
+  },
+  {
+    "name": "Lafleur — Olymel",
+    "url": "https://ski.concoursolymel.com/",
+    "kind": "contest",
+    "hosts": [
+      "ski.concoursolymel.com"
+    ],
+    "discover": false,
+    "img": "coach",
+    "campaign": "ski lafleur",
+    "label": "Concours : séjour de ski à Bromont pour quatre",
+    "rules_url": "https://ski.concoursolymel.com/reglements",
+    "rules_hosts": [
+      "ski.concoursolymel.com"
+    ],
+    "review": {
+      "required": [
+        "resident du quebec",
+        "participation sans achat par personne",
+        "sejour de ski a bromont"
+      ],
+      "start": "concours debute le {DATE}",
+      "end": "recus au plus tard le {DATE}",
+      "draw": "tirage : le {DATE}",
+      "time_confirmed": "recus au plus tard le {DATE} a 23 h 59 \\(heure de l.est\\)",
+      "conditional": "limite d.une \\(1\\) participation sans achat par personne"
+    }
+  },
+  {
+    "name": "Canadiens de Montréal — Molson",
+    "url": "https://www.nhl.com/fr/canadiens/fans/contests/voyage-de-la-rivalite",
+    "kind": "contest",
+    "hosts": [
+      "www.nhl.com"
+    ],
+    "discover": false,
+    "img": "resort",
+    "campaign": "voyage de la rivalite molson",
+    "label": "Concours : voyage de hockey en Floride pour deux",
+    "rules_url": "https://media.d3.nhle.com/image/private/t_document/prd/x7tpltdbtxnxclxzifhf.pdf",
+    "rules_hosts": [
+      "www.nhl.com",
+      "media.d3.nhle.com"
+    ],
+    "review": {
+      "required": [
+        "residents legaux de la province de quebec",
+        "aucun achat",
+        "floride",
+        "21 ans"
+      ],
+      "start": "concours debute le {DATE}",
+      "end": "se termine le {DATE}",
+      "draw": "tirage au sort administre par l.organisateur, lequel aura lieu le {DATE}",
+      "time_confirmed": "se termine le {DATE} a 23h59 \\(hne\\)",
+      "once": "une \\(1\\) participation par personne au concours est permise"
+    }
   }
 ]
