@@ -11,6 +11,56 @@
     "img": "cruise"
   },
   {
+    "name": "Concours du Jour — nouveautés",
+    "kind": "directory",
+    "url": "https://www.concoursdujour.com/",
+    "hosts": [
+      "www.concoursdujour.com",
+      "concoursdujour.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Concours Québec Gratuits (.ca)",
+    "kind": "directory",
+    "url": "https://www.concoursquebecgratuits.ca/concours",
+    "hosts": [
+      "www.concoursquebecgratuits.ca",
+      "concoursquebecgratuits.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Québec Concours Gratuits (.com) — nouveautés",
+    "kind": "directory",
+    "url": "https://www.quebecconcoursgratuits.com/",
+    "hosts": [
+      "www.quebecconcoursgratuits.com",
+      "quebecconcoursgratuits.com"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Concours en ligne",
+    "kind": "directory",
+    "url": "https://concours-en-ligne.ca/concours-web/categories/voyages",
+    "hosts": [
+      "concours-en-ligne.ca",
+      "www.concours-en-ligne.ca"
+    ],
+    "discover": true
+  },
+  {
+    "name": "Groupe Voyages Québec — répertoire officiel",
+    "kind": "official_index",
+    "url": "https://gvq.ca/fr/concours",
+    "hosts": [
+      "gvq.ca",
+      "www.gvq.ca"
+    ],
+    "discover": true
+  },
+  {
     "name": "Auberge Godefroy",
     "kind": "contest",
     "url": "https://www.aubergegodefroy.com/fr/concours/",
