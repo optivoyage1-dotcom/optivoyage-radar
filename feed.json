@@ -416,6 +416,33 @@
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)",
       "lastVerifiedAt": "2026-12-25T11:30:18.939131-05:00",
       "verificationState": "confirmed"
+    },
+    {
+      "kind": "contest",
+      "source": "Rogers — Raptors",
+      "title": "Concours : deux voyages à Toronto pour les Raptors (3 500 $ chacun)",
+      "desc": "Deux voyages à Toronto avec hôtel et billets des Raptors. Premier tirage : 25 janvier; final : 22 mars 2027. Une seule participation, reportée si admissible. Clients : application MyRogers; non-clients : courriel selon la section 4 du règlement. Aucun achat requis.",
+      "url": "https://about.rogers.com/wp-content/uploads/Raptors-Contest-2026-RRs_EN.pdf",
+      "rules": "https://about.rogers.com/wp-content/uploads/Raptors-Contest-2026-RRs_EN.pdf",
+      "status": "Concours voyage",
+      "img": "coach",
+      "verified": "2026-12-25 11:50 HE",
+      "startAt": "2026-12-25T11:50:21.238052-05:00",
+      "endAt": "2027-03-21T23:59:00-04:00",
+      "deadline": "2027-03-21 à 23 h 59 HE",
+      "entry": "Sans achat requis (conditions au règlement)",
+      "draw": "2027-03-22",
+      "drawAt": "2027-03-22",
+      "drawDates": [
+        "2027-01-25",
+        "2027-03-22"
+      ],
+      "drawApprox": false,
+      "participation": {
+        "mode": "once"
+      },
+      "lastVerifiedAt": "2026-12-25T11:50:21.238052-05:00",
+      "verificationState": "confirmed"
     }
   ],
   "approvedUrls": [
@@ -449,7 +476,8 @@
     "https://www.nhl.com/fr/canadiens/fans/contests/voyage-de-la-rivalite",
     "https://www.snackworks.ca/fr/hallsconcourshivernal/",
     "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
-    "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/"
+    "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
+    "https://about.rogers.com/wp-content/uploads/Raptors-Contest-2026-RRs_EN.pdf"
   ],
   "report": [
     {
@@ -857,6 +885,10 @@
       "source": "Concours en ligne",
       "status": "fiche de découverte consultée",
       "candidates": 0
+    },
+    {
+      "source": "Rogers — Raptors",
+      "status": "confirmée — contrôle ciblé du règlement"
     }
   ],
   "discovery": [
@@ -913,11 +945,6 @@
     {
       "directory": "Contest Canada — Québec",
       "url": "https://www.contestcanada.net/2026/12/24/win-1-of-3-2-night-accommodation-packages-at-manoir-du-lac-william-in-quebec-with-activity-package-valued-at-1250/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Contest Canada — voyages",
-      "url": "https://www.contestcanada.net/2026/12/20/win-1-of-2-2-night-trips-to-toronto-with-flights-hotel-raptors-tickets-valued-at-3500-or-1-of-680-pairs-of-raptors-tickets-valued-at-500/",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
