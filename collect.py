@@ -109,7 +109,7 @@ def make_record(page,src,url,now):
     close=None
     for m in END.finditer(t):
         if parse_date(m.group(1))!=days[0]:continue
-        h=re.match(r"\s*[,()]?\s*(?:a\s+)?(\d{1,2})\s*h\s*(\d{2})\s*[,()]?\s*(?:heure (?:avancee |normale )?de l.est|he\b|hne\b|hae\b|heure du quebec)",t[m.end():])
+        h=re.match(r"\s*[,()]?\s*(?:a\s+)?(\d{1,2})\s*h\s*(\d{2})(?:\s*min\s*\d{1,2}\s*s)?\s*[,()]?\s*(?:heure (?:avancee |normale )?de l.est|he\b|hne\b|hae\b|heure du quebec)",t[m.end():])
         if h and int(h[1])<24 and int(h[2])<60:close=dt.time(int(h[1]),int(h[2]))
     for m in PERIOD_TIMED.finditer(t):
         if parse_date(m.group(2))!=days[0]:continue
@@ -181,7 +181,7 @@ def participation_policy(page, source=""):
     t=norm(" ".join(page.text))
     if source=="Groupe Voyages Québec" and re.search(r"une?\s*\(1\) participation par formulaire de participation par personne",t) and re.search(r"maximum\s+(?:de\s+)?(?:sept\s*\(7\)|7) participations",t):
         return {"mode":"forms","max":7}
-    if re.search(r"une seule participation sans achat est permise par personne",t):
+    if re.search(r"une seule participation sans achat est permise par personne|sans achat\s*:.{0,450}?limite d.une?\s*\(1\) participation par personne selon ce mode",t):
         return {"mode":"conditional"}
     one=r"(?:une?\s*\(1\)(?: seule)?|une? seule|une?|1|one\s*\(1\)|one|single)"
     entry=r"(?:bulletin de participation(?: electronique)?|participation|inscription|entry)"
@@ -199,7 +199,10 @@ def rule_record(page, rules, src, url, rule_url, now):
     marker=norm(src["campaign"])
     page_text=norm(" ".join(page.text))
     rule_text=norm(" ".join(rules.text))
-    if marker not in page_text or marker not in rule_text or INVALID.search(page_text) or QC_EXCLUDED.search(rule_text):
+    # A direct same-organizer link to this exact rule is corroboration even when
+    # the campaign name is rendered as an image rather than visible text.
+    linked_rule=any(urllib.parse.urljoin(url,h).split("#")[0].rstrip("/")==rule_url.rstrip("/") for h in page.links)
+    if (marker not in page_text and not linked_rule) or marker not in rule_text or INVALID.search(page_text) or QC_EXCLUDED.search(rule_text):
         return None
     if not (TRAVEL.search(rule_text) and PRIZE.search(rule_text)):
         return None
@@ -209,7 +212,7 @@ def rule_record(page, rules, src, url, rule_url, now):
     if not any(pattern.search(evidence) for pattern in (END,RANGE,PERIOD_TIMED)):return None
     verified=Page()
     verified.heads=[src["label"]]
-    verified.text=[src["label"],evidence, "aucun achat requis" if re.search(r"aucun achat (?:n.est )?requis|no purchase necessary",rule_text) else ""]
+    verified.text=[src["label"],evidence, "aucun achat requis" if re.search(r"aucun achat (?:n.est )?(?:requis|necessaire)|no purchase necessary",rule_text) else ""]
     result=make_record(verified,src,url,now)
     if result:
         result["rules"]=rule_url
