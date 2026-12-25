@@ -23,11 +23,11 @@ except ZoneInfoNotFoundError:
     # Windows without IANA zone data: timezone of the Quebec PC is used.
     TZ=dt.datetime.now().astimezone().tzinfo
 MAX_BYTES=2_000_000
-MAX_PAGES=30
+MAX_PAGES=38
 MONTHS={m:i for i,names in enumerate(["janvier janv january jan","fevrier fevr february feb","mars march mar","avril avr april apr","mai may","juin june jun","juillet juil july jul","aout august aug","septembre sept september sep","octobre oct october","novembre nov november","decembre dec december dec"],1) for m in names.split()}
 M="(?:"+"|".join(sorted(MONTHS,key=len,reverse=True))+")"
 DATE=r"(?:\d{1,2}\s*(?:er|st|nd|rd|th)?\s+"+M+r"\.?\s+20\d{2}|"+M+r"\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,)?\s+20\d{2})"
-END=re.compile(r"(?:se termine(?:ra)?(?:\s+le)?|prend fin(?:\s+le)?|date limite(?: d'inscription)?\s*:?|fin du concours\s*:?|reserv(?:ez|er)\s+(?:d(?:'|’)ici(?:\s+le)?|avant(?:\s+le)?|au plus tard(?:\s+le)?)|book\s+by|booking\s+deadline|ends?(?:\s+on)?|closes?(?:\s+on)?|jusqu(?:'|’)au|jusqu(?:'|’)a\s+(?:\d{1,2}\s*h\s*\d{0,2}\s*\([^)]*\)\s+)?le)\s*[:\-]?\s*("+DATE+r")",re.I)
+END=re.compile(r"(?:se termine(?:ra)?(?:\s+le)?|prend fin(?:\s+le)?|date limite(?:\s+(?:d'inscription|pour inscription|de participation))?(?:\s+le)?\s*:?|fin du concours\s*:?|reserv(?:ez|er)\s+(?:d(?:'|’)ici(?:\s+le)?|avant(?:\s+le)?|au plus tard(?:\s+le)?)|book\s+by|booking\s+deadline|ends?(?:\s+on)?|closes?(?:\s+on)?|jusqu(?:'|’)au|jusqu(?:'|’)a\s+(?:\d{1,2}\s*h\s*\d{0,2}\s*\([^)]*\)\s+)?le)\s*[:\-]?\s*("+DATE+r")",re.I)
 RANGE=re.compile(r"(?:concours|contest)\s+(?:valide|ouvert|valid|open)\s+(?:du|from)\s*("+DATE+r")\s+(?:au|to)\s*("+DATE+r")",re.I)
 START=re.compile(r"(?:debute(?:ra)?(?:\s+le)?|commence(?:\s+le)?|starts?(?:\s+on)?|begins?(?:\s+on)?)\s*("+DATE+")",re.I)
 # Travel/prize words must appear together with an explicit contest or sale headline.
@@ -84,7 +84,7 @@ def make_record(page,src,url,now):
     endings=[]
     for m in END.finditer(t):
         prefix=t[max(0,m.start()-55):m.start()]
-        if "jusqu" in m.group(0) and not re.search(r"(?:reservation|concours|offre|promotion|inscription|booking|book)\W{0,4}$",prefix):continue
+        if "jusqu" in m.group(0) and not re.search(r"(?:reservation|concours|offre|promotion|inscription|booking|book|participations? acceptees)\W{0,4}$",prefix):continue
         day=parse_date(m.group(1))
         if day:endings.append(day)
     ranges=list(RANGE.finditer(t)) if kind=="contest" else []
@@ -101,13 +101,16 @@ def make_record(page,src,url,now):
     close=None
     for m in END.finditer(t):
         if parse_date(m.group(1))!=days[0]:continue
-        h=re.match(r"\s+(?:a\s+)?(\d{1,2})\s*h\s*(\d{2})\s*\(?heure de l.est",t[m.end():])
+        h=re.match(r"\s*,?\s*(?:a\s+)?(\d{1,2})\s*h\s*(\d{2})\s*\(?(?:heure de l.est|he\b|hne\b|hae\b|heure du quebec)",t[m.end():])
         if h and int(h[1])<24 and int(h[2])<60:close=dt.time(int(h[1]),int(h[2]))
     if close:end=dt.datetime.combine(days[0],close,tzinfo=TZ)
     if end<=now:return None
     heads=[h for h in page.heads if 6<len(h)<180 and not GENERIC.match(norm(h))]
     if kind=="contest":
-        heads=[h for h in heads if CONTEST.search(norm(h)) and TRAVEL.search(norm(h)) and PRIZE.search(norm(h))]
+        def is_prize_heading(h):
+            nh=norm(h); pos=t.find(nh)
+            return bool(CONTEST.search(nh) and TRAVEL.search(nh) and (PRIZE.search(nh) or (pos>=0 and PRIZE.search(t[pos:pos+500]))))
+        heads=[h for h in heads if is_prize_heading(h)]
     else:
         heads=[h for h in heads if PROMO.search(norm(h)) and (TRAVEL.search(norm(h)) or re.search(r"\d+\s*(?:%|\$)",h))]
     if not heads:return None
@@ -143,8 +146,28 @@ def permitted(url):
             robots[origin]=True if e.code==404 else False
         except Exception:robots[origin]=False
     rp=robots[origin]; return rp if isinstance(rp,bool) else rp.can_fetch(UA,url)
+def deduplicate(records):
+    out={}; aliases={"/fr/toutes-les-offres/solde-des-fetes-forfaits":"acv-boxing-week","/en/all-deals/boxing-week-packages":"acv-boxing-week"}
+    for r in records:
+        u=urllib.parse.urlparse(r["url"]); path=u.path.rstrip("/")
+        campaign=aliases.get(path) if u.hostname=="vacations.aircanada.com" else None
+        key=(r["source"],campaign or norm(r["title"]),r["endAt"])
+        old=out.get(key)
+        if not old or ("/fr/" in path and "/fr/" not in urllib.parse.urlparse(old["url"]).path):out[key]=r
+    return list(out.values())
+def directory_links(page,src,base):
+    results={}
+    for href in page.links:
+        u=urllib.parse.urljoin(base,href).split("#")[0]
+        parsed=urllib.parse.urlparse(u)
+        if not valid_url(u) or parsed.hostname not in src["hosts"]:continue
+        if not re.search(r"concours-(?:gagnez|gagner|win)|concours-voyages/concours-",parsed.path.lower()):continue
+        if not TRAVEL.search(norm(parsed.path.replace("-"," "))):continue
+        results[u]=True
+        if len(results)>=20:break
+    return list(results)
 def run():
-    now=dt.datetime.now(TZ);queue=json.loads((ROOT/"sources.json").read_text(encoding="utf-8")); seen=set(); records=[];report=[]
+    now=dt.datetime.now(TZ);queue=json.loads((ROOT/"sources.json").read_text(encoding="utf-8")); seen=set(); records=[];report=[];discovery=[]
     while queue and len(seen)<MAX_PAGES:
         src=queue.pop(0); url=src["url"]
         if url in seen:continue
@@ -152,6 +175,11 @@ def run():
         try:
             if not permitted(url):raise ValueError("robots.txt interdit ou inaccessible")
             text,final=get_page(url,set(src["hosts"]));page=Page();page.feed(text)
+            if src["kind"]=="directory":
+                links=directory_links(page,src,final)
+                discovery.extend({"directory":src["name"],"url":u,"status":"À vérifier auprès de l’organisateur"} for u in links)
+                report.append({"source":src["name"],"status":"répertoire consulté","candidates":len(links)})
+                continue
             row=make_record(page,src,final,now)
             if row:records.append(row)
             report.append({"source":src["name"],"status":"confirmée" if row else "aucune offre datée clairement reconnue"})
@@ -169,9 +197,8 @@ def run():
                     if n>=2:break
         except Exception as e:report.append({"source":src["name"],"status":"non vérifiée", "reason":str(e)[:140]})
         time.sleep(1)
-    unique={}
-    for r in records:unique[(r["source"],norm(r["title"]),r["endAt"])]=r
-    feed={"version":1,"generatedAt":now.isoformat(),"sourcesChecked":len(seen),"offers":list(unique.values()),"report":report}
+    unique=deduplicate(records)
+    feed={"version":1,"generatedAt":now.isoformat(),"sourcesChecked":len(seen),"offers":unique,"report":report,"discovery":discovery}
     path=ROOT/"feed.json";temp=path.with_suffix(".tmp");temp.write_text(json.dumps(feed,ensure_ascii=False,indent=2),encoding="utf-8");temp.replace(path)
     print(f"{len(feed['offers'])} offres confirmées sur {len(seen)} pages; aucun tarif inventé.")
 if __name__=="__main__":run()
