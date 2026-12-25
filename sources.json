@@ -69,7 +69,8 @@
       "aubergegodefroy.com"
     ],
     "discover": true,
-    "img": "coach"
+    "img": "coach",
+    "draw_rules_url": "https://www.aubergegodefroy.com/fichiersUpload/fichiers/20261102112519-reoeglements-concours-2026-05-sejour-des-fetes.pdf"
   },
   {
     "name": "Boulangerie St-Méthode",
@@ -80,7 +81,8 @@
       "www.concoursstmethode.com"
     ],
     "discover": false,
-    "img": "coach"
+    "img": "coach",
+    "draw_rules_url": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf"
   },
   {
     "name": "Voyages en direct",
