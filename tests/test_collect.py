@@ -1,5 +1,5 @@
 import datetime as dt, unittest
-from collect import Page,make_record,TZ,deduplicate,directory_links,rule_record
+from collect import Page,make_record,TZ,deduplicate,directory_links,rule_record,draw_date
 NOW=dt.datetime(2026,12,24,12,tzinfo=TZ)
 SRC={'name':'Source de test','kind':'contest'}
 def run(s,kind='contest'):
@@ -52,4 +52,9 @@ class Test(unittest.TestCase):
   src=dict(SRC,campaign="Gagnez 2 billets d'avion Air Canada",label="Concours : gagnez 2 billets d’avion Air Canada")
   out=rule_record(p,r,src,"https://example.test/a","https://example.test/rules.pdf",NOW)
   self.assertIsNotNone(out);self.assertIn("23:59",out["endAt"])
+ def test_draw_date(self):
+  for sentence in ("Tirage le 31 mars 2027","Le tirage aura lieu le 31 mars 2027","Le 31 mars 2027, à 15 h HE, un (1) tirage au sort sera effectué","La personne gagnante sera pigée le mercredi 31 mars 2027"):
+   p=Page();p.text=[sentence];self.assertEqual(draw_date(p,"2027-03-30T00:00:00-04:00"),"2027-03-31")
+  p=Page();p.text=["Tirage le 31 mars 2027 et tirage le 1er avril 2027"];self.assertIsNone(draw_date(p,"2027-03-30T00:00:00-04:00"))
+  p.text=["Le gagnant doit voyager avant le 31 mars 2027"];self.assertIsNone(draw_date(p,"2027-03-30T00:00:00-04:00"))
 if __name__=='__main__':unittest.main()
