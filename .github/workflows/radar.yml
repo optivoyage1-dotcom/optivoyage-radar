@@ -34,4 +34,16 @@ jobs:
           git config user.name "OptiVoyage Radar"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add feed.json price_history.json
-          if ! git diff --cached --quiet; then git commit -m "Actualisation du radar"; git push; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Actualisation du radar"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "Publication concurrente : nouvelle collecte nécessaire."
+              exit 1
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
