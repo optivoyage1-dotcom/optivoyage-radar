@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T22:53:38.286653-05:00",
+  "generatedAt": "2027-01-01T06:40:40.559740-05:00",
   "sourcesChecked": 120,
   "offers": [
     {
@@ -11,8 +11,8 @@
       "url": "https://supraz.ca/concours-croisiere/",
       "status": "Concours voyage",
       "img": "cruise",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-03-31T00:00:00-04:00",
       "deadline": "2027-03-31 (heure non confirmée; retrait préventif à minuit)",
       "rules": "https://supraz.ca/concours-croisiere/",
@@ -23,7 +23,7 @@
       "participation": {
         "mode": "unknown"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -34,8 +34,8 @@
       "url": "https://concoursstmethode.com/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-05T23:59:00-05:00",
       "deadline": "2027-01-05 à 23 h 59 HE",
       "rules": "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
@@ -46,7 +46,7 @@
       "participation": {
         "mode": "daily"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -57,8 +57,8 @@
       "url": "https://labelleexcuse.com/fr/pages/concours",
       "status": "Concours voyage",
       "img": "europe",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-31T23:59:00-05:00",
       "deadline": "2027-01-31 à 23 h 59 HE",
       "rules": "https://labelleexcuse.com/fr/pages/contest-rules",
@@ -69,7 +69,7 @@
       "participation": {
         "mode": "once"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -80,8 +80,8 @@
       "url": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-15T23:59:00-05:00",
       "deadline": "2027-01-15 à 23 h 59 HE",
       "rules": "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
@@ -92,77 +92,7 @@
       "participation": {
         "mode": "once"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
-      "verificationState": "confirmed"
-    },
-    {
-      "kind": "contest",
-      "source": "Groupe Voyages Québec",
-      "title": "Concours : gagnez 2 billets d’avion Air Canada",
-      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
-      "url": "https://gvq.ca/fr/concours/529-gagnez-2-billets-d-avion-air-canada-video-7",
-      "status": "Concours voyage",
-      "img": "europe",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
-      "endAt": "2026-12-31T23:59:00-05:00",
-      "deadline": "2026-12-31 à 23 h 59 HE",
-      "rules": "https://cdn.ofsys.com/T/OFSYS/H/C1811/5319/x3Jwtb/reglement-concours-des-fetes-2-billets-avion-air-canada-a-gagner-dec26.pdf%20",
-      "entry": "Sans achat requis",
-      "draw": "2027-01-06",
-      "drawAt": "2027-01-06",
-      "drawApprox": false,
-      "participation": {
-        "mode": "forms",
-        "max": 7
-      },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
-      "verificationState": "confirmed"
-    },
-    {
-      "kind": "contest",
-      "source": "AIRA+ — chauffage et climatisation",
-      "title": "Concours : gagnez un crédit voyage de 5 000 $",
-      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
-      "url": "https://airaplus.ca/concours-voyage-2026/",
-      "status": "Concours voyage",
-      "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
-      "endAt": "2026-12-31T23:59:00-05:00",
-      "deadline": "2026-12-31 à 23 h 59 HE",
-      "rules": "https://airaplus.ca/concours-voyage-2026/reglements/",
-      "entry": "Sans achat requis",
-      "draw": "2027-01-29",
-      "drawAt": "2027-01-29",
-      "drawApprox": false,
-      "participation": {
-        "mode": "conditional"
-      },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
-      "verificationState": "confirmed"
-    },
-    {
-      "kind": "contest",
-      "source": "MIA Bijoux",
-      "title": "Concours : gagnez un voyage en Grèce de 10 000 $",
-      "desc": "Échéance vérifiée dans le règlement officiel. Consultez les conditions et le détail du prix.",
-      "url": "https://mia-bijoux.ca/fr/pages/contest",
-      "status": "Concours voyage",
-      "img": "europe",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
-      "endAt": "2026-12-31T23:59:00-05:00",
-      "deadline": "2026-12-31 à 23 h 59 HE",
-      "rules": "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
-      "entry": "Sans achat requis",
-      "draw": "2027-01-07",
-      "drawAt": "2027-01-07",
-      "drawApprox": false,
-      "participation": {
-        "mode": "conditional"
-      },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -173,8 +103,8 @@
       "url": "https://www.coca-cola.com/ca/fr/offres/portefeuille/the-des-fetes-2026",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-02T23:59:00-05:00",
       "deadline": "2027-01-02 à 23 h 59 HE",
       "rules": "https://www.coca-cola.com/ca/fr/legal/the-des-fetes-2026",
@@ -185,7 +115,7 @@
       "participation": {
         "mode": "daily"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -197,8 +127,8 @@
       "rules": "https://www.lbv.vin/reglementsconcoursheritagelaurentperrier",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-01T23:59:00-05:00",
       "deadline": "2027-01-01 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -211,7 +141,7 @@
       "participation": {
         "mode": "once"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -223,8 +153,8 @@
       "rules": "https://woobox.com/qr7ha4/",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-03-01T00:00:00-05:00",
       "deadline": "2027-03-01 (heure exacte non confirmée; retrait préventif à minuit)",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -237,33 +167,7 @@
       "participation": {
         "mode": "unknown"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
-      "verificationState": "confirmed"
-    },
-    {
-      "kind": "contest",
-      "source": "Halls — Mondelēz",
-      "title": "Concours : gagnez un séjour de ski pour deux",
-      "desc": "Prix, admissibilité, échéance et tirage contrôlés dans le règlement officiel.",
-      "url": "https://www.snackworks.ca/fr/hallsconcourshivernal/",
-      "rules": "https://assets.ctfassets.net/diamqz8bnhjo/7nwZ9ijw4shyjG36lCSso6/346aded75f7d0ababfa290cad58aaff0/Halls_Mondelez_Canada_FR.pdf",
-      "status": "Concours voyage",
-      "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
-      "endAt": "2026-12-31T23:59:00-05:00",
-      "deadline": "2026-12-31 à 23 h 59 HE",
-      "entry": "Sans achat requis (conditions au règlement)",
-      "draw": "2027-01-05",
-      "drawAt": "2027-01-05",
-      "drawDates": [
-        "2027-01-05"
-      ],
-      "drawApprox": true,
-      "participation": {
-        "mode": "once"
-      },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -275,8 +179,8 @@
       "rules": "https://formulaires.satqfeq.com/reglements/Reglements_Concours_Microtel_Mont_Tremblant_12-2026.pdf",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-03T23:59:00-05:00",
       "deadline": "2027-01-03 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -289,7 +193,7 @@
       "participation": {
         "mode": "unknown"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -301,8 +205,8 @@
       "rules": "https://ski.concoursolymel.com/reglements",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-13T23:59:00-05:00",
       "deadline": "2027-01-13 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -315,7 +219,7 @@
       "participation": {
         "mode": "conditional"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -327,8 +231,8 @@
       "rules": "https://media.d3.nhle.com/image/private/t_document/prd/x7tpltdbtxnxclxzifhf.pdf",
       "status": "Concours voyage",
       "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-11T23:59:00-05:00",
       "deadline": "2027-01-11 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -341,7 +245,7 @@
       "participation": {
         "mode": "once"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -353,8 +257,8 @@
       "rules": "https://about.rogers.com/wp-content/uploads/Raptors-Contest-2026-RRs_EN.pdf",
       "status": "Concours voyage",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-03-21T23:59:00-04:00",
       "deadline": "2027-03-21 à 23 h 59 HE",
       "entry": "Sans achat requis (conditions au règlement)",
@@ -368,7 +272,7 @@
       "participation": {
         "mode": "once"
       },
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -379,11 +283,11 @@
       "url": "https://www.selloffvacations.com/en/vacation-packages/boxing-week-deals",
       "status": "Forfait · Promotion",
       "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -394,11 +298,26 @@
       "url": "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA",
       "status": "Tout inclus · Promotion",
       "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-31T00:00:00-05:00",
       "deadline": "2027-01-31 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
+      "verificationState": "confirmed"
+    },
+    {
+      "kind": "promotion",
+      "source": "Celebrity Cruises",
+      "title": "Jusqu’à 800 $ US de rabais par cabine",
+      "desc": "Sur certaines croisières : montant selon catégorie de cabine et durée. Maximum pour certaines suites de 6 nuits et plus.",
+      "url": "https://www.celebritycruises.com/ca/terms-and-conditions/promotions",
+      "status": "Croisière · Promotion",
+      "img": "cruise",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
+      "endAt": "2027-01-04T00:00:00-05:00",
+      "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -409,11 +328,11 @@
       "url": "https://www.ncl.com/ca/en/cruise-deals/promotion-terms",
       "status": "Croisière · Promotion",
       "img": "cruise",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-06T23:59:00-05:00",
       "deadline": "2027-01-06 à 23 h 59 HE",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -424,11 +343,11 @@
       "url": "https://www.gadventures.com/terms-conditions/great-adventure-sale/",
       "status": "Circuit · Promotion",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-02-10T23:59:00-05:00",
       "deadline": "2027-02-10 à 23 h 59 HE",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -439,11 +358,11 @@
       "url": "https://legacy.cosmosvacations.ca/Special-Offers/",
       "status": "Circuit · Promotion",
       "img": "coach",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-02T00:00:00-05:00",
       "deadline": "2027-01-02 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -454,11 +373,11 @@
       "url": "https://www.hollandamerica.com/en/us/news/2026/December/news-12-18-wave-season-sale",
       "status": "Croisière · Promotion",
       "img": "cruise",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-02-25T00:00:00-05:00",
       "deadline": "2027-02-25 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -469,11 +388,11 @@
       "url": "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -484,11 +403,11 @@
       "url": "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -499,11 +418,11 @@
       "url": "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
       "status": "Promotion publiée",
       "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-04T00:00:00-05:00",
       "deadline": "2027-01-04 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     },
     {
@@ -514,36 +433,30 @@
       "url": "https://www.westjet.com/fr-ca/offres",
       "status": "Forfait · Promotion",
       "img": "resort",
-      "verified": "2026-12-31 22:53 HE",
-      "startAt": "2026-12-31T22:53:38.286653-05:00",
+      "verified": "2027-01-01 06:40 HE",
+      "startAt": "2027-01-01T06:40:40.559740-05:00",
       "endAt": "2027-01-03T00:00:00-05:00",
       "deadline": "2027-01-03 (heure non confirmée; retrait préventif à minuit)",
-      "lastVerifiedAt": "2026-12-31T22:53:38.286653-05:00",
+      "lastVerifiedAt": "2027-01-01T06:40:40.559740-05:00",
       "verificationState": "confirmed"
     }
   ],
   "approvedUrls": [
     "https://about.rogers.com/wp-content/uploads/Raptors-Contest-2026-RRs_EN.pdf",
-    "https://airaplus.ca/concours-voyage-2026/",
-    "https://airaplus.ca/concours-voyage-2026/reglements/",
-    "https://assets.ctfassets.net/diamqz8bnhjo/7nwZ9ijw4shyjG36lCSso6/346aded75f7d0ababfa290cad58aaff0/Halls_Mondelez_Canada_FR.pdf",
-    "https://cdn.ofsys.com/T/OFSYS/H/C1811/5319/x3Jwtb/reglement-concours-des-fetes-2-billets-avion-air-canada-a-gagner-dec26.pdf%20",
     "https://concoursstmethode.com/",
     "https://concoursstmethode.com/documents/reglement-concours-la-recolte-2026-fr.pdf",
     "https://formulaires.satqfeq.com/mynetforms.php?fid=9D889E4B-6709-47B9-8F8A-A8F74D208BD1",
     "https://formulaires.satqfeq.com/reglements/Reglements_Concours_Microtel_Mont_Tremblant_12-2026.pdf",
-    "https://gvq.ca/fr/concours/529-gagnez-2-billets-d-avion-air-canada-video-7",
     "https://labelleexcuse.com/fr/pages/concours",
     "https://labelleexcuse.com/fr/pages/contest-rules",
     "https://legacy.cosmosvacations.ca/Special-Offers/",
     "https://media.d3.nhle.com/image/private/t_document/prd/x7tpltdbtxnxclxzifhf.pdf",
-    "https://mia-bijoux.ca/fr/pages/contest",
-    "https://mia-bijoux.ca/fr/pages/terms-conditions-giveaway",
     "https://ski.concoursolymel.com/",
     "https://ski.concoursolymel.com/reglements",
     "https://supraz.ca/concours-croisiere/",
     "https://vacations.aircanada.com/fr/toutes-les-offres/solde-des-fetes-forfaits",
     "https://woobox.com/qr7ha4/",
+    "https://www.celebritycruises.com/ca/terms-and-conditions/promotions",
     "https://www.clubmed.ca/o/offre-speciale-sejour-famille?locale=fr-CA",
     "https://www.clubmed.ca/r/quebec-charlevoix/w?locale=fr-CA",
     "https://www.coca-cola.com/ca/fr/legal/the-des-fetes-2026",
@@ -555,7 +468,6 @@
     "https://www.ncl.com/ca/en/cruise-deals/promotion-terms",
     "https://www.nhl.com/fr/canadiens/fans/contests/voyage-de-la-rivalite",
     "https://www.selloffvacations.com/en/vacation-packages/boxing-week-deals",
-    "https://www.snackworks.ca/fr/hallsconcourshivernal/",
     "https://www.sunwing.ca/fr/promotion/packages/boxing-week-deals",
     "https://www.voyagesgendron.com/ski/concours/gagnez-un-voyage-de-ski-a-revelstoke-pour-deux-personnes/",
     "https://www.westjet.com/fr-ca/offres"
@@ -579,15 +491,15 @@
     },
     {
       "source": "Groupe Voyages Québec",
-      "status": "confirmée"
+      "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "AIRA+ — chauffage et climatisation",
-      "status": "confirmée"
+      "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "MIA Bijoux",
-      "status": "confirmée"
+      "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "Coca-Cola Canada",
@@ -603,7 +515,7 @@
     },
     {
       "source": "Halls — Mondelēz",
-      "status": "confirmée"
+      "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "Événements Attractions Québec — Microtel",
@@ -639,7 +551,7 @@
     },
     {
       "source": "Celebrity Cruises",
-      "status": "aucune offre datée clairement reconnue"
+      "status": "confirmée"
     },
     {
       "source": "Norwegian Cruise Line",
@@ -674,66 +586,6 @@
       "status": "confirmée"
     },
     {
-      "source": "Travelocity",
-      "status": "non vérifiée",
-      "reason": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "Globus",
-      "status": "non vérifiée",
-      "reason": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "Trafalgar",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Intrepid Travel",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Contiki",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Avalon Waterways",
-      "status": "non vérifiée",
-      "reason": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "Viking",
-      "status": "non vérifiée",
-      "reason": "robots.txt interdit ou inaccessible"
-    },
-    {
-      "source": "Royal Caribbean",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Princess Cruises",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Carnival",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "VIA Rail",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Orléans Express",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Megabus",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "G Adventures — offres",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
       "source": "Air Canada — offres",
       "status": "aucune offre datée clairement reconnue"
     },
@@ -742,13 +594,73 @@
       "status": "aucune offre datée clairement reconnue"
     },
     {
+      "source": "Flair Airlines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "WestJet Vacations",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "American Airlines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Delta Air Lines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "United Airlines",
+      "status": "non vérifiée",
+      "reason": "robots.txt interdit ou inaccessible"
+    },
+    {
+      "source": "Air France",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "KLM",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Lufthansa",
+      "status": "non vérifiée",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "British Airways",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Corsair",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "JetBlue",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Breeze Airways",
+      "status": "non vérifiée",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "Sun Country Airlines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Porter Airlines",
+      "status": "non vérifiée",
+      "reason": "HTTP Error 403: Forbidden"
+    },
+    {
       "source": "WestJet Vacations",
       "status": "confirmée"
     },
     {
       "source": "Concours du Jour — nouveautés",
       "status": "répertoire consulté",
-      "candidates": 3
+      "candidates": 2
     },
     {
       "source": "Concours Québec Gratuits (.ca)",
@@ -763,7 +675,7 @@
     {
       "source": "Concours en ligne",
       "status": "répertoire consulté",
-      "candidates": 14
+      "candidates": 11
     },
     {
       "source": "Groupe Voyages Québec — répertoire officiel",
@@ -872,7 +784,7 @@
     {
       "source": "Contest Canada — voyages",
       "status": "répertoire consulté",
-      "candidates": 6
+      "candidates": 8
     },
     {
       "source": "Contest Canada — Québec",
@@ -933,46 +845,6 @@
       "status": "confirmée"
     },
     {
-      "source": "Trafalgar",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Trafalgar",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Intrepid Travel",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Contiki",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Royal Caribbean",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "Royal Caribbean",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "VIA Rail",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "VIA Rail",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "G Adventures — offres",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
-      "source": "G Adventures — offres",
-      "status": "aucune offre datée clairement reconnue"
-    },
-    {
       "source": "Air Canada — soldes",
       "status": "aucune offre datée clairement reconnue"
     },
@@ -981,13 +853,44 @@
       "status": "aucune offre datée clairement reconnue"
     },
     {
-      "source": "Auberge Godefroy",
+      "source": "Flair Airlines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "WestJet Vacations",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Delta Air Lines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Delta Air Lines",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "British Airways",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "British Airways",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Corsair",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "Corsair",
+      "status": "aucune offre datée clairement reconnue"
+    },
+    {
+      "source": "JetBlue",
       "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "Auberge Godefroy",
-      "status": "non vérifiée",
-      "reason": "contenu non HTML"
+      "status": "aucune offre datée clairement reconnue"
     },
     {
       "source": "WestJet",
@@ -1026,37 +929,12 @@
       "status": "aucune offre datée clairement reconnue"
     },
     {
-      "source": "Concours en ligne",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
-      "source": "Contest Canada — voyages",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
-      "source": "Concours en ligne",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
-      "source": "Contest Canada — voyages",
-      "status": "fiche de découverte consultée",
-      "candidates": 0
-    },
-    {
       "source": "Québec Concours Gratuits",
       "status": "fiche de découverte consultée",
       "candidates": 0
     },
     {
       "source": "Québec Concours Gratuits",
-      "status": "fiche de découverte consultée",
-      "candidates": 1
-    },
-    {
-      "source": "Concours en ligne",
       "status": "fiche de découverte consultée",
       "candidates": 0
     },
@@ -1071,25 +949,50 @@
       "candidates": 0
     },
     {
-      "source": "Concours du Jour — nouveautés",
+      "source": "Québec Concours Gratuits",
       "status": "fiche de découverte consultée",
-      "candidates": 1
+      "candidates": 0
+    },
+    {
+      "source": "Contest Canada — voyages",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
+    },
+    {
+      "source": "Contest Canada — voyages",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
+    },
+    {
+      "source": "Concours Québec Gratuits (.ca)",
+      "status": "fiche de découverte consultée",
+      "candidates": 2
+    },
+    {
+      "source": "Contest Canada — voyages",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
+    },
+    {
+      "source": "Concours Québec Gratuits (.ca)",
+      "status": "fiche de découverte consultée",
+      "candidates": 0
+    },
+    {
+      "source": "Concours du Jour",
+      "status": "fiche de découverte consultée",
+      "candidates": 2
+    },
+    {
+      "source": "Auberge Godefroy",
+      "status": "non vérifiée",
+      "reason": "contenu non HTML"
     }
   ],
   "discovery": [
     {
       "directory": "Concours du Jour",
       "url": "https://www.concoursdujour.com/concours-gagnez-un-sejour-pour-deux-au-microtel-inn-suites-mont-tremblant/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours du Jour — nouveautés",
-      "url": "https://www.concoursdujour.com/concours-gagnez-un-voyage-de-10000-en-grece-avec-mia-bijoux/",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours du Jour — nouveautés",
-      "url": "https://www.concoursdujour.com/concours-gagnez-un-sejour-en-chalet-pour-8-personnes-de-5000-avec-boulangerie-st-methode/",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
@@ -1139,17 +1042,7 @@
     },
     {
       "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/35307_concours-gagnez-des-vacances-a-orlando",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
       "url": "https://concours-en-ligne.ca/concours-web/34864_concours-gagnez-un-sejour-pour-deux-a-la-jamaique-au-bahia-principe-escape-runaway-bay-5",
-      "status": "À vérifier auprès de l’organisateur"
-    },
-    {
-      "directory": "Concours en ligne",
-      "url": "https://concours-en-ligne.ca/concours-web/34322_concours-gagnez-un-voyage-en-train-panoramique-de-luxe-dans-les-rocheuses",
       "status": "À vérifier auprès de l’organisateur"
     },
     {
